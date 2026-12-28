@@ -1,0 +1,16 @@
+DSH Web UI screenshot capture record
+captured_at=2026-12-28 17:15:00 CST (approx; see file mtime)
+dsh_version=0.4.0-rc.1
+dsh_home=.tmp/dsh-web-home
+dsh_agents_home=.tmp/dsh-web-agents
+telemetry=disabled
+origin=http://127.0.0.1:<ephemeral-port>
+viewport=1440x900
+browser=Google Chrome 159.0.8154.113 via Playwright 1.55.0
+dialogs_after_dismiss=0
+preview_notice_visible=false
+get_started_visible=false
+token_left_in_url=false
+screenshot=chapters/01-quick-start/01-what-is-dsh/imges/dsh-web-ui-first-run.png
+actions=first launch showed Preview Notice; clicked Continue; closed Get started dialog; captured clean default workspace
+privacy=none: fresh isolated DSH_HOME; no account/key, private workspace, or token captured; launch token redacted in startup log

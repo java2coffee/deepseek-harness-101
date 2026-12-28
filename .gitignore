@@ -1,0 +1,63 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# 编辑器与 IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 构建与测试产物
+dist/
+build/
+coverage/
+
+# 本地环境与密钥
+.env
+.env.*
+!.env.example
+
+# 临时与备份文件
+*.tmp
+*.bak
+*.log
+
+# Archify 内部生成回执：公开版本只保留源 JSON、交互 HTML 与最终图片
+*.finalize.json
+*.finalize-summary.json
+*.delivery.json
+*.browser-check.json
+
+# 工具链运行目录与测试缓存
+.tmp/
+.dsh/
+.cache/
+test-results/
+playwright-report/
+
+# 内部项目记录与本地工作文档：不进入公开教程仓库
+/management/
+/AGENTS.md
+/BLOCKERS.md
+/PROJECT.md
+/SOURCES.md
+/VERSION.md
+
+# 注意：章节的 imges/ 目录属于教程交付物，必须纳入版本管理，不得忽略。
