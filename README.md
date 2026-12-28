@@ -2,7 +2,7 @@
 
 > 面向中文开发者的 DeepSeek Harness（DSH）从入门到实战的开源图文教程
 
-**当前进度：5 / 30 篇达到 READY。** [DSH-101 · 认识 DeepSeek Harness](chapters/01-quick-start/01-what-is-dsh/README.md)、[DSH-102 · 安装与首次启动](chapters/01-quick-start/02-install-and-launch/README.md)、[DSH-103 · 配置模型与凭据](chapters/01-quick-start/03-configure-models/README.md)、[DSH-104 · 工作区、会话与模式](chapters/01-quick-start/04-workspace-and-modes/README.md) 与 [DSH-105 · 第一个代码任务](chapters/01-quick-start/05-first-code-task/README.md) 已完成正文、真实配图、配套示例与可核对的证据，并通过独立质量验收；其余 25 篇已完成章节规划，正文待编写。
+**当前进度：11 / 30 篇达到 READY。** 模块一 DSH-101 至 DSH-105 与模块二 DSH-201 至 DSH-206 已完成正文、真实配图、配套示例或验证证据，并通过独立质量验收；其余 19 篇已完成章节规划，正文待编写。
 
 项目地址：<https://github.com/java2coffee/deepseek-harness-101>
 
@@ -33,7 +33,7 @@ DeepSeek Harness 101 是一套只讲 DeepSeek Harness 的中文图文教程。�
 
 ## 已完成章节与当前进度
 
-当前 30 篇中，5 篇已完成并通过独立质量验收，25 篇处于规划阶段。
+当前 30 篇中，11 篇已完成并通过独立质量验收，19 篇处于规划阶段。
 
 | 编号 | 章节 | 状态 | 配图 | 说明 |
 | --- | --- | --- | --- | --- |
@@ -42,9 +42,15 @@ DeepSeek Harness 101 是一套只讲 DeepSeek Harness 的中文图文教程。�
 | DSH-103 | [配置模型与凭据：DeepSeek、第三方提供商和自定义端点](chapters/01-quick-start/03-configure-models/README.md) | READY | 4 张 | 正文、凭据路径图、三张真实界面截图与本地测试示例已完成 |
 | DSH-104 | [工作区、会话与模式：把 DSH 带入真实项目](chapters/01-quick-start/04-workspace-and-modes/README.md) | READY | 5 张 | 正文、工作区与模式截图、多文件夹说明与只读探索证据已完成 |
 | DSH-105 | [第一个代码任务：让 DSH 修改、运行并验证](chapters/01-quick-start/05-first-code-task/README.md) | READY | 3 张 | 正文、最小 Node.js 示例、真实审批与差异/测试证据已完成 |
-| DSH-201 至 DSH-603 | [完整章节规划](ROADMAP.md#完整章节规划表) | 规划完成，正文未编写 | 计划中 | 共 25 篇，后续按模块推进 |
+| DSH-201 | [代码上下文与文件工具：read、grep、glob、edit 与 apply_patch](chapters/02-core/01-files-and-code-context/README.md) | READY | 3 张 | 正文、真实搜索/测试/差异截图与最小 Node.js 示例已完成 |
+| DSH-202 | [命令执行与后台任务：Bash、job_* 与终端工具](chapters/02-core/02-shell-and-jobs/README.md) | READY | 2 张 | 正文、真实 Job 轨迹截图与心跳示例已完成 |
+| DSH-203 | [长任务管理：计划模式、Goal 与待办清单](chapters/02-core/03-plan-goal-todo/README.md) | READY | 4 张 | 正文与真实计划评审、Goal、待办界面截图已完成 |
+| DSH-204 | [委派与协作：Subagent、Agent Teams 与共享任务板](chapters/02-core/04-subagents-and-agent-teams/README.md) | READY | 3 张 | 正文与真实子代理、Team 开关、共享任务板截图已完成 |
+| DSH-205 | [联网、视觉与 Office：网页检索、图像输入和文档处理](chapters/02-core/05-web-image-office/README.md) | READY | 3 张 | 正文与真实抓取、图像读取、Office 渲染工具详情已完成 |
+| DSH-206 | [Schedule 自动化：把提醒和重复任务交给 DSH](chapters/02-core/06-schedule-automation/README.md) | READY | 3 张 | 正文与真实任务规则、投递记录截图已完成 |
+| DSH-301 至 DSH-603 | [完整章节规划](ROADMAP.md#完整章节规划表) | 规划完成，正文未编写 | 计划中 | 共 19 篇，后续按模块推进 |
 
-本教程用 **READY** 表示文章已通过独立质量验收、达到文章级发布条件。前五篇均明确标注为“部分验证”：DSH-101 未逐项执行其功能概览中的全部能力，DSH-102 未验证自动打开浏览器、SSH、其他操作系统与模型调用，DSH-103 未使用真实模型密钥或完成真实推理，DSH-104 未使用真实模型且未逐项验证 `@` 引用、Git 面板、Native 选择器与其他预设，DSH-105 的模型侧使用脚本化受控测试模型而非真实推理。其余 25 篇只有规划，没有可运行的示例项目；请勿把规划内容当作已完成的教程。
+本教程用 **READY** 表示文章已通过独立质量验收、达到文章级发布条件。11 篇均明确标注为“部分验证”：DSH-101 未逐项执行其功能概览中的全部能力，DSH-102 未验证自动打开浏览器、SSH、其他操作系统与模型调用，DSH-103 未使用真实模型密钥或完成真实推理，DSH-104 未使用真实模型且未逐项验证 `@` 引用、Git 面板、Native 选择器与其他预设，DSH-105 的模型侧使用脚本化受控测试模型。模块二同样使用脚本化受控测试模型，且各有边界：DSH-201 未验证 `write`、`edit`、`read_image`；DSH-202 未验证 `terminal_*` 与其他平台；DSH-203 未验证 `/goal` 的暂停、恢复与清除；DSH-204 未验证 `subagent_fork`、消息发送与任务依赖；DSH-205 未验证搜索就绪与搜索调用、公网、真实视觉与文档转换；DSH-206 未验证真实到期触发、暂停/恢复与宿主重启。其余 19 篇只有规划，没有可运行的示例项目；请勿把规划内容当作已完成的教程。
 
 ## 完整章节目录
 
@@ -64,12 +70,12 @@ DeepSeek Harness 101 是一套只讲 DeepSeek Harness 的中文图文教程。�
 
 | 编号 | 文章 | 学习重点 | 状态 |
 | --- | --- | --- | --- |
-| DSH-201 | [代码上下文与文件工具：read、grep、glob、edit 与 apply_patch](chapters/02-core/01-files-and-code-context/README.md) | 定位文件、读取上下文、最小修改和可核对输出 | 规划完成，正文未编写 |
-| DSH-202 | [命令执行与后台任务：Bash、job_* 与终端工具](chapters/02-core/02-shell-and-jobs/README.md) | 前后台命令、输出收集、终止任务和终端扩展 | 规划完成，正文未编写 |
-| DSH-203 | [长任务管理：计划模式、Goal 与待办清单](chapters/02-core/03-plan-goal-todo/README.md) | `/plan` 评审、跨轮次 Goal、待办状态与停止条件 | 规划完成，正文未编写 |
-| DSH-204 | [委派与协作：Subagent、Agent Teams 与共享任务板](chapters/02-core/04-subagents-and-agent-teams/README.md) | 上下文隔离与继承、成员通信、任务认领和写入边界 | 规划完成，正文未编写 |
-| DSH-205 | [联网、视觉与 Office：网页检索、图像输入和文档处理](chapters/02-core/05-web-image-office/README.md) | 网页取证、图像输入、office 技能与渲染校验 | 规划完成，正文未编写 |
-| DSH-206 | [Schedule 自动化：把提醒和重复任务交给 DSH](chapters/02-core/06-schedule-automation/README.md) | 重复规则、投递目标、运行记录和宿主边界 | 规划完成，正文未编写 |
+| DSH-201 | [代码上下文与文件工具：read、grep、glob、edit 与 apply_patch](chapters/02-core/01-files-and-code-context/README.md) | 定位文件、读取上下文、最小修改和可核对输出 | READY |
+| DSH-202 | [命令执行与后台任务：Bash、job_* 与终端工具](chapters/02-core/02-shell-and-jobs/README.md) | 前后台命令、输出收集、终止任务和终端扩展 | READY |
+| DSH-203 | [长任务管理：计划模式、Goal 与待办清单](chapters/02-core/03-plan-goal-todo/README.md) | `/plan` 评审、跨轮次 Goal、待办状态与停止条件 | READY |
+| DSH-204 | [委派与协作：Subagent、Agent Teams 与共享任务板](chapters/02-core/04-subagents-and-agent-teams/README.md) | 上下文隔离与继承、成员通信、任务认领和写入边界 | READY |
+| DSH-205 | [联网、视觉与 Office：网页检索、图像输入和文档处理](chapters/02-core/05-web-image-office/README.md) | 网页取证、图像输入、office 技能与渲染校验 | READY |
+| DSH-206 | [Schedule 自动化：把提醒和重复任务交给 DSH](chapters/02-core/06-schedule-automation/README.md) | 重复规则、投递目标、运行记录和宿主边界 | READY |
 
 ### 模块三：DSH 扩展与定制（5 篇）
 
@@ -133,7 +139,7 @@ deepseek-harness-101/
 ├── .github/workflows/    # 文档检查工作流
 ├── assets/               # 项目级共享素材
 ├── chapters/             # 六个模块、30 篇文章
-├── docs/evidence/        # DSH-101 至 DSH-105 脱敏实测记录
+├── docs/evidence/        # DSH-101 至 DSH-206 脱敏实测记录
 ├── scripts/              # 文档检查器与自动测试
 ├── CHANGELOG.md          # 版本变更记录
 ├── CONTRIBUTING.md       # 贡献指南

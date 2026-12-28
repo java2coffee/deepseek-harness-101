@@ -1,0 +1,37 @@
+DSH-202 命令执行与后台任务：隔离实测记录
+核验日期：2026-12-28
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面
+
+隔离方式
+- 全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作目录和临时 Documents；关闭遥测。
+- 示例从 chapters/02-core/02-shell-and-jobs/examples 复制到临时目录 demo-workspace，并在该副本中执行 git init 与初始提交。
+- 未使用本机现有 profile，未读取或复制真实 API Key、登录态或已有会话。
+
+模型与测试夹具的边界
+- 本轮没有真实模型凭据。运行使用本机回环上的受控测试模型：脚本化 OpenAI Chat Completions 兼容端点，只按预设发出 bash、job_list、job_output、job_kill 等工具调用，不执行推理。
+- 受控模型使用占位凭据，UI 显示 Controlled Test Model。截图中的 assistant 文字是脚本内容，不是真实模型生成；命令、Job 运行时和界面状态由 DSH 实际执行。
+- 运行界面中的 Usage 0 tok 是因为受控端点没有返回 usage，不代表真实 token 消耗。
+
+示例本地运行
+- node --test：2 个测试，pass 2，fail 0，退出码 0。
+- node heartbeat.js demo 在直接运行时每秒输出 demo tick=N；2.4 秒后发送 SIGTERM，输出 demo started pid=…、demo tick=1、demo tick=2、demo stopping on SIGTERM，退出码 0。
+
+受控运行（Standard mode，Workspace Write）
+- 任务：先运行一次短测试，再启动 heartbeat 脚本作为后台任务，查看任务列表和运行中的进度输出，然后停止该任务并确认停止后的状态；不修改文件。
+- 界面结果：1 turns 8 steps；Session panel 显示 Background jobs 1。
+- 实际轨迹：
+  1. bash {"command":"node --test","description":"Run the short foreground tests"}：2 个测试通过，退出码 0。
+  2. bash {"command":"node heartbeat.js demo","description":"Start the heartbeat progress script","run_in_background":true}：返回 started background job bash-7929dab0262442d3。
+  3. job_list {}：bash-7929dab0262442d3 [bash] running — node heartbeat.js demo。
+  4. job_output {"job_id":"bash-7929dab0262442d3","wait":true,"timeout_ms":2500}：返回 demo started pid=58963、demo tick=1、demo tick=2、[status: running]。
+  5. job_kill {"job_id":"bash-7929dab0262442d3","reason":"教学演示已观察完毕"}：返回 requested cancellation of job bash-7929dab0262442d3。
+  6. job_output {"job_id":"bash-7929dab0262442d3","wait":true,"timeout_ms":2000}：返回 demo stopping on SIGTERM、[status: killed, killed before exit; 教学演示已观察完毕]。
+  7. job_list {}：bash-7929dab0262442d3 [bash] killed — node heartbeat.js demo。
+- 停止请求与最终状态被分别核对：job_kill 的返回是请求已接受；随后 job_output 与 job_list 才显示 killed。
+
+工具边界与未验证范围
+- 本次模型工具列表包含 bash、job_list、job_output、job_kill，不包含 terminal_*。terminal_* 属于实验性 tool-terminal 与终端面板的组合，不能以本次结果代替终端工具验证。
+- 未验证 Windows PowerShell、前台超时晋升为后台、完成通知、输出截断/spill、非零退出显示 [exit code: N]、继续向已结束后台任务发送输入、权限升级或其他平台。
+- 本次以 SIGTERM 结束心跳脚本；未验证不会响应 SIGTERM 的进程。运行结束后检查，没有发现本轮遗留的受控模型或 DSH 进程。
+- 参考：docs/tool-catalog.zh.md、packages/shell/tool-bash/README.zh.md、packages/jobs/tool-jobs/README.zh.md、packages/experimental/tool-terminal/README.zh.md、packages/terminal/terminal/README.zh.md（均对应上述 commit）。

@@ -1,0 +1,39 @@
+DSH-203 长任务管理：计划模式、Goal 与待办清单隔离实测记录
+核验日期：2026-12-28
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面
+
+隔离方式
+- 每次运行使用全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作目录和临时 Documents；关闭遥测。
+- 示例从 chapters/02-core/01-files-and-code-context/examples 复制到临时目录 demo-workspace，并在该副本中执行 git init 与初始提交。
+- 未使用本机现有 profile，未读取或复制真实 API Key、登录态或已有会话。
+
+模型与测试夹具的边界
+- 本轮没有真实模型凭据。运行使用本机回环上的受控测试模型：脚本化 OpenAI Chat Completions 兼容端点，依据会话和工具结果发出 exit_plan_mode、todo_write、create_goal 等预设调用，不执行推理。
+- 受控模型使用占位凭据，UI 显示 Controlled Test Model。截图中的 assistant 文字是脚本内容，不是真实模型生成；计划模式、Goal、待办状态和工具结果由 DSH 实际处理。
+- 运行界面中的 Usage 0 tok 是因为受控端点没有返回 usage，不代表真实 token 消耗。
+
+计划模式
+- 发送：/plan 请为这个仓库的 slugify 缺陷制定修复计划：先定位实现与测试，再给出最小修改和验收步骤。不要修改文件。
+- 界面显示 plan 命令徽章、Plan mode on. Use /plan off to leave.，进入计划评审状态。
+- 受控模型调用 exit_plan_mode，提交的 Markdown 计划标题为“修复 slugify 连续分隔符”，包含目标、5 个步骤与验收标准。
+- 本版本 Web UI 的实际评审按钮是 Request changes 与 Approve；官方 plan-mode README 写作 Keep planning / Approve。本文按实际界面记录，不以文档中的标签覆盖本次观察。
+- 点击 Approve 后，工具结果为：Plan approved — plan mode exited; carry out the plan starting with your next step.
+- 该运行界面为 1 turns 2 steps。计划正文与评审卡来自同一个隔离会话。
+
+待办清单
+- 发送：请为这次修复建立待办清单，列出三个步骤，然后只报告清单状态，不要修改文件。
+- 工具 todo_write 一次提交完整列表；结果：Updated todo list: 2 pending, 1 in progress, 0 completed.
+- 界面为 1 turns 2 steps；底部 To-dos 卡片显示 1 in progress · 2 pending，展开后的三项为“定位 slugify 缺陷”（in_progress）、“修复实现并补充回归测试”（pending）、“运行测试并核对差异”（pending）。
+- 本次只验证清单记录与显示；受控模型没有执行后续修改。待办不是权限审批，也不替代测试与差异验收。
+
+Goal
+- 发送：请创建一个最多 1 个自动续行轮次的持久目标：完成示例仓库的 slugify 修复并验证所有测试。只记录目标，不要修改文件。
+- 受控模型调用 create_goal，参数为 objective=完成示例仓库的 slugify 修复并验证所有测试、max_goal_rounds=1。
+- 工具结果：{"goal":{"id":"goal-84d03a2e-c206-4f58-b524-9bb8d933e35b","revision":1,"objective":"完成示例仓库的 slugify 修复并验证所有测试","phase":"active","roundsStarted":0,"maxGoalRounds":1},"activation":"armed"}。
+- 界面随即出现 Continuing goal 与第二次 Completed，最终为 2 turns 3 steps；composer 上方的 Goal 条带显示 Blocked Goal 及目标文本。该会话日志记录了 blockedReason.code=round-limit 与 message="Goal reached its configured limit of 1 rounds."；即驱动器在轮次上限处写入 blocker，而不是受控模型调用了 update_goal。受控模型也没有执行真实修复或调用 update_goal 完成目标。
+- 本次没有用 /goal 命令创建或操作 Goal，也没有验证 pause、resume、complete、clear、会话恢复后的重新启用及其他上限值。相关语义按官方文档说明。
+
+工具边界与未验证范围
+- 未验证 /plan off、Request changes 反馈回路、关闭评审窗口后的行为、从 /plan <message> 携带附件、Goal 的人工暂停/恢复/完成、Goal 恢复与 fork、update_goal 的 revision 冲突、PTC 组合与真实模型。
+- 参考：packages/plan/plan-mode/README.zh.md、packages/client/ui-plan/README.zh.md、packages/goal/goal/README.zh.md、packages/goal/tool-goal/README.zh.md、packages/goal/command-goal/README.zh.md、packages/client/ui-goal/README.zh.md、packages/todo/tool-todo/README.zh.md、docs/tool-catalog.zh.md（均对应上述 commit）。

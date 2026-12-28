@@ -1,0 +1,41 @@
+DSH-204 委派与协作：Subagent、Agent Teams 与共享任务板隔离实测记录
+核验日期：2026-12-28
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面
+
+隔离方式
+- 每次运行使用全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作目录和临时 Documents；关闭遥测。
+- 示例从章节示例复制到临时目录 demo-workspace，并在该副本中执行 git init 与初始提交；子代理未写入文件。
+- 未使用本机现有 profile，未读取或复制真实 API Key、登录态或已有会话。
+
+模型与测试夹具的边界
+- 本轮没有真实模型凭据。运行使用本机回环上的受控测试模型：脚本化 OpenAI Chat Completions 兼容端点，依据任务发出 subagent、wait_agent 或 team_task_* 预设调用，不执行推理。
+- 受控模型使用占位凭据，UI 显示 Controlled Test Model。父会话的 assistant 文字与子代理的 closing message 都由脚本给出；委派、成员目录、完成通知、共享任务板与 CAS revision 由 DSH 实际处理。
+- 运行界面中的 Usage 0 tok 是因为受控端点没有返回 usage，不代表真实 token 消耗。
+
+普通 Subagent
+- 发送：请把核对测试覆盖的工作委派给一个名为 reviewer 的子代理，等它完成后只汇报结论；主会话不要重复它的中间步骤。
+- 本次 Standard 会话模型工具列表包含 subagent、subagent_fork、list_agents、send_message、wait_agent；其中本次实际调用了 subagent 与 wait_agent。
+- 受控模型调用 subagent（name=reviewer，description=核对测试覆盖，prompt 为独立自含任务）；工具返回 started subagent reviewer。
+- 随后 wait_agent 返回 {"timedOut":false}；子代理完成后，父会话收到通知：
+  Background subagent reviewer finished and will do no further work unless you send it more.
+  Its closing message: 受控子代理 reviewer：已读取任务说明，未执行推理。结论：建议为连续分隔符与首尾修剪各保留明确断言。
+- 子代理只返回脚本化说明，没有调用文件工具；因此本次验证的是委派、等待、完成通知和成员面板，不是子代理实际完成代码审查的能力。
+- 界面为 1 turns 3 steps；Session panel 的 Subagents 分栏显示 1 / 1 total，成员为“核对测试覆盖”，旁边有 running/inactive 状态与导航箭头。
+- 未验证 subagent_fork、list_agents、send_message、interrupt_agent、继续向已结束子代理提问、多个子代理并行与容量上限。
+
+Agent Teams 与共享任务板
+- 在隔离的空白根会话中，打开模型菜单，选择 Agent teamwork，进入二级面板，把 Enable agent teamwork 从 Off 切换为 On；面板说明为 Coordinate work and progress across agents with a shared task board for better results on complex tasks, with correspondingly higher token costs.
+- 开关切换前 aria-checked=false，切换后 aria-checked=true；会话 composer 的模型按钮出现 Team 标记。模型请求的工具列表在 Team 开启后出现 team_task_create、team_task_get、team_task_list、team_task_update；普通 Subagent 运行的请求中没有 team_task_*。
+- 发送：请用共享任务板记录这次修复的两个工作包，认领只读核对任务，核对任务状态后只汇报任务板状态，不要修改文件。
+- 实际调用与结果：
+  1. team_task_create 两次：task-1“核对 slugify 的现有测试覆盖”（writeScopes ["test"]）、task-2“修复实现并补充回归测试”（writeScopes ["src","test"]）；结果均为 status=pending、revision=1、ready=true、writeScopeWarnings=[]。
+  2. team_task_list：返回两个任务；两条均为 pending，无 owner，blockedBy 为空。
+  3. team_task_update（task-1，expected_revision=1，action=claim）：返回 revision=2、status=in_progress、owner=lead、ready=false、writeScopeWarnings=[]。task-2 保持 pending。
+- 界面为 1 turns 4 steps；Session panel 的 Shared tasks 分栏显示 2 / 2 total 与两个任务标题。任务板截图与上述工具结果来自同一 Team 会话。
+- 本次没有修改两个任务的文件，也没有启动成员去执行任务；writeScopes 只是提示性范围，不是写入锁。Team 启用状态、共享任务是否持久以及关闭模式后的行为未在本轮逐项验证。
+
+工具边界与未验证范围
+- 未验证依赖（blocked_by）导致认领失败、多个进行中任务的写入范围警告、reassign/complete/release/reopen/delete、任务上限、Team 关闭后的确认对话框、默认值保存、共享检出目录下的并发编辑或成员崩溃恢复。
+- 官方说明：Team 在 subagent 树上增加共享任务板，不创建隔离工作目录、不跨进程协调、不自动释放任务所有者。子代理工具不接受目录参数，子级从调用者工作区启动。
+- 参考：docs/tool-catalog.zh.md、packages/subagent/tool-subagent/README.zh.md、packages/subagent/tool-subagent-control/README.zh.md、packages/subagent/subagent/README.zh.md、packages/team/agent-team/README.zh.md、packages/client/ui-agent-team/README.zh.md、docs/subsystems/agent-team.zh.md、docs/subsystems/subagent.zh.md（均对应上述 commit）。

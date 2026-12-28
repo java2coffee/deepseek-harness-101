@@ -1,0 +1,46 @@
+DSH-206 Schedule 自动化：隔离实测记录
+核验日期：2026-12-28
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面；浏览器与系统时区 Asia/Shanghai
+
+隔离方式
+- 本次运行使用全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作目录和临时 Documents；关闭遥测。
+- 提醒存储位于隔离 DSH_HOME 的 storages/schedule.json；没有写入本机真实 profile，也没有连接外部通知渠道。
+- 未使用本机现有 profile，未读取或复制真实 API Key、登录态或已有会话。
+
+模型与测试夹具的边界
+- 本轮没有真实模型凭据。运行使用本机回环上的受控测试模型：脚本化 OpenAI Chat Completions 兼容端点，依据任务发出 schedule_create、schedule_list 预设调用，不执行推理。
+- 受控模型使用占位凭据，UI 显示 Controlled Test Model。截图中的 assistant 文字是脚本内容；调度存储、Web 任务页、立即执行与投递记录由 DSH 实际处理。
+- 新会话收到定时投递的指令后，受控模型只回复“已收到定时投递的提醒指令”，并刻意不创建新提醒；它没有执行提醒中要求的测试检查。
+- 运行界面中的 Usage 0 tok 是因为受控端点没有返回 usage，不代表真实 token 消耗。
+
+创建任务
+- 发送：请在隔离环境中创建一个每天 09:00 的提醒，帮我们核对示例仓库的 slugify 测试状态；目标为首次运行时新建对话并在之后复用。只记录任务并读取任务列表，不要等待真实到期投递。
+- 受控模型调用 schedule_create：
+  title=每天核对 slugify 测试
+  prompt=请检查示例仓库的 slugify 测试状态，并给出不超过三行的提醒摘要。
+  rrule=DTSTART;TZID=Asia/Shanghai:20261229T090000
+  RRULE:FREQ=DAILY
+  target=new_once
+- 工具结果包含 id=schedule-218ab38f-5ed4-4cee-b47d-1386d3f03359、kind=rrule、scheduledAt=2026-12-29T01:00:00.000Z、scheduledAtLocal=2026-12-29T09:00:00+08:00、status=active、target.kind=new_once、agentPreset=standard。
+- 随后的 schedule_list 返回 total=1，列出同一任务。界面 Chat 出现“每天核对 slugify 测试 / Daily at 09:00 (UTC+08:00 · China Standard Time) / Open”卡片，1 turns 3 steps。
+
+自动化任务页与详情
+- 点击侧栏 Automation tasks 打开任务页；Enabled 过滤下显示“每天核对 slugify 测试”，摘要为 Daily at 09:00 · Next scheduled time: Dec 29, 2026, 09:00 (in 10 hours)。
+- 打开任务后显示 Rules / Records 页签；规则为 Next run Dec 29, 2026, 09:00，Session=Create and reuse，Workspace=demo-workspace，Repeat=Every day，Interval=1，Time=09:00，Time zone=UTC+08:00 · China Standard Time (system)，Linked session=Pending creation。
+- 右侧“…”菜单的 Automation task actions 提供 Run now 与 Delete task。
+- 本次没有验证 Pause/Resume、修改并保存、只运行一次的规则、任务搜索或状态过滤。
+
+立即执行与投递记录
+- 点击 Run now 后，任务详情中的 Session 变为 Current linked session，Linked session 变成一个名为“每天核对 slugify 测试”的可打开会话；侧栏出现同名未读会话。下一次计划时间仍为 2026-12-29 09:00。
+- 请求日志中新增一个来自投递会话的模型请求。受控模型收到调度指令后只回复确认，没有执行检查；这用于说明“已投递”与“已完成工作”不是同一件事。
+- 切换到 Records 后显示一条记录：Dec 28, 11:02 PM；标题“每天核对 slugify 测试”；保存的指令为“请检查示例仓库的 slugify 测试状态，并给出不超过三行的提醒摘要。”；底部提供同名 Linked session 按钮。
+- 记录时间是任务规则所用时区（Asia/Shanghai）下的 2026-12-28 23:02，对应立即执行的投递时刻；它不是任务下次计划时间，也不是模型完成时间。
+
+删除与清理
+- 通过 Automation task actions 选择 Delete task，确认对话框说明删除会停止后续触发并删除任务与已保存投递记录，但保留原会话与消息，且不撤回已排队消息；点击 Confirm deletion。
+- 界面提示 Task deleted.；隔离宿主的 storages/schedule.json 中 tasks 变为空对象，确认没有残留提醒。
+- 删除没有删除本次创建的新会话与其消息。本次确认删除并成功查询后，任务行消失，页面显示无活动任务的空态与推荐任务，并出现 Task deleted. 提示；官方说明宿主答复前详情保持显示，删除确认后、成功查询剩余任务前界面可能短暂保留该行。
+- 未验证宿主停止期间的调度、重启后的补投、最小投递间隔、多次投递的 new_once 复用、每次新建目标、时区/DST 边界、归档会话、子代理调用拒绝、保留窗口与分页。
+
+参考：docs/user/guide/schedule.zh.md、docs/tool-catalog.zh.md、packages/schedule/schedule/README.zh.md、packages/schedule/tool-schedule/README.zh.md、packages/client/ui-schedule/README.zh.md（均对应上述 commit）。

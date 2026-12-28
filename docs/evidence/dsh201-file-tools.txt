@@ -1,0 +1,46 @@
+DSH-201 代码上下文与文件工具：隔离实测记录
+核验日期：2026-12-28
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面
+
+隔离方式
+- 全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作目录和临时 Documents；关闭遥测。
+- 示例从 chapters/02-core/01-files-and-code-context/examples 复制到临时目录 demo-workspace，并在该副本中执行 git init 与初始提交。
+- 未使用本机现有 profile，未读取或复制真实 API Key、登录态或已有会话。
+
+模型与测试夹具的边界
+- 本轮没有真实模型凭据。运行使用本机回环上的受控测试模型：脚本化 OpenAI Chat Completions 兼容端点，只按预设发出 glob、grep、read、apply_patch、bash 等工具调用，不执行推理。
+- 受控模型使用占位凭据，UI 显示 Controlled Test Model。截图中的 assistant 文字是脚本内容，不是真实模型生成；工具执行、文件修改、测试和差异由 DSH 实际完成。
+- 运行界面中的 Usage 0 tok 是因为受控端点没有返回 usage，不代表真实 token 消耗。
+
+示例基线与独立参考验证
+- 起始仓库包含 package.json、src/slugify.js、src/posts.js、test/slugify.test.js、test/posts.test.js 与 README.md。
+- 起始状态在示例目录运行 node --test：7 个测试，2 个失败（collapses repeated separators、trims all leading and trailing separators），退出码 1。
+- 在临时副本中用独立参考实现修复实现并补充 slugify("A__B") 回归测试后：8 个测试全部通过，退出码 0。该参考实现不随示例提交。
+
+受控运行（Standard mode，Workspace Write）
+- 任务：先搜索实现、调用点和测试，再核对相关文件；只修改实现与必要的对应测试，并补充一个连续分隔符的回归测试；不引入外部依赖。
+- 界面结果：1 turns 6 steps；最终 Edited 2 files，+6 -2（src/slugify.js +2 -2，test/slugify.test.js +4 -0）。
+- 实际轨迹：
+  1. glob {"pattern":"**/*.js"}：返回 src/slugify.js、src/posts.js、test/slugify.test.js、test/posts.test.js 四个路径。
+  2. grep {"pattern":"slugify"}：Found 17 matches；命中实现、两个调用点、两份测试与 README。
+  3. read：依次读取 src/slugify.js、src/posts.js、test/slugify.test.js、test/posts.test.js。结果带绝对路径、行号与 End of file 提示。
+  4. apply_patch：只更新 src/slugify.js 与 test/slugify.test.js；工具返回 Success. Updated the following files。
+  5. bash：node --test; echo "exit=$?"。实际输出包含：
+     ✔ lowercases words and joins them with hyphens
+     ✔ keeps digits
+     ✔ collapses repeated separators
+     ✔ trims all leading and trailing separators
+     ✔ returns an empty string for empty input
+     ✔ collapses repeated separators through a new regression case
+     ℹ tests 8
+     ℹ pass 8
+     ℹ fail 0
+     exit=0
+  6. bash：git diff --stat && git diff。统计为 2 files changed, 6 insertions(+), 2 deletions(-)；实现改为 /[^a-z0-9]+/g 与 /^-+|-+$/g，测试新增 slugify("A__B") 断言。
+- Review 面板显示 src/slugify.js +2 -2、test/slugify.test.js +4 -0；Trajectory 中 read 结果后紧接着 apply_patch，随后才运行测试。
+
+工具边界与未验证范围
+- 本次运行没有出现审批提示，处于 Workspace Write。官方说明随发行版交付的组合默认禁用 fs-observation-policy；本次仍先读取再修改，但不能据此声称“先读后写”是强制策略。
+- 本次未调用 write、edit、read_image；未验证大文件分页、超限 spill、符号链接、拒绝修改、权限升级、其他平台或真实模型。
+- 参考：docs/tool-catalog.zh.md、docs/tool-execution-pipeline.zh.md、packages/fs/tool-fs/README.zh.md、packages/fs/tool-fs-search/README.zh.md、packages/fs/fs-observation-policy/README.zh.md（均对应上述 commit）。

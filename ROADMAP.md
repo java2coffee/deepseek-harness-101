@@ -1,9 +1,9 @@
 # ROADMAP
 
 > 最后更新：2026-12-28  
-> 当前阶段：M2 技术基线冻结与样章验证进行中；DSH-101 至 DSH-105 已通过独立质量验收并标记 READY  
-> 下一步：按模块顺序继续 DSH-201 等章节，并补齐可复用截图脚本  
-> 章节状态：DSH-101 至 DSH-105 为 READY；其余 25 篇为“规划完成，正文未编写”
+> 当前阶段：M2 技术基线冻结与样章验证进行中；DSH-101 至 DSH-105 与 DSH-201 至 DSH-206 已通过独立质量验收并标记 READY  
+> 下一步：按模块顺序继续 DSH-301 等章节，并补齐可复用截图脚本  
+> 章节状态：DSH-101 至 DSH-105 与 DSH-201 至 DSH-206 共 11 篇为 READY；其余 19 篇为“规划完成，正文未编写”
 
 ## 里程碑
 
@@ -19,7 +19,7 @@
 
 1. 在隔离的 `DSH_HOME` 或干净测试 profile 中验证 `@deepseek-ai/dsh@0.4.0-rc.1` 的实际表现，记录测试环境，不修改读者现有 profile。
 2. 冻结 DSH 版本与官方仓库 commit；后续每章继续记录对应版本和访问日期。
-3. DSH-101 至 DSH-105 已通过独立验收并标记 READY，入门闭环完成。下一步按模块顺序继续 `DSH-201` 等章节，并继续核对每章版本、截图、示例与来源。
+3. DSH-101 至 DSH-105 与 DSH-201 至 DSH-206 已通过独立验收并标记 READY，入门与核心功能闭环完成。下一步按模块顺序继续 `DSH-301` 等章节，并继续核对每章版本、截图、示例与来源。
 4. 按“模块一 → 模块二 → 模块三 → 模块四”的依赖顺序继续写作；模块五、六的资料核验可提前进行，但不得跳过事实验证。
 5. 技术图表统一使用已验证的 Archify 3.5.0 流程；正式图保留原生 JSON、HTML、最终 SVG 与必要的来源记录。
 6. 按 [CONTRIBUTING.md](CONTRIBUTING.md) 提交贡献；提交前运行 `python3 scripts/check_all.py` 与自动测试。文章只有通过独立质量验收后才能标记 READY，规划内容不得当作完成稿。
@@ -35,12 +35,12 @@
 | DSH-103 | 快速入门 | [配置模型与凭据：DeepSeek、第三方提供商和自定义端点](chapters/01-quick-start/03-configure-models/README.md) | `chapters/01-quick-start/03-configure-models` | DSH-102 | 2 | 有 | READY |
 | DSH-104 | 快速入门 | [工作区、会话与模式：把 DSH 带入真实项目](chapters/01-quick-start/04-workspace-and-modes/README.md) | `chapters/01-quick-start/04-workspace-and-modes` | DSH-102、DSH-103 | 2 | 无 | READY |
 | DSH-105 | 快速入门 | [第一个代码任务：让 DSH 修改、运行并验证](chapters/01-quick-start/05-first-code-task/README.md) | `chapters/01-quick-start/05-first-code-task` | DSH-104 | 2 | 有 | READY |
-| DSH-201 | 核心功能 | [代码上下文与文件工具：read、grep、glob、edit 与 apply_patch](chapters/02-core/01-files-and-code-context/README.md) | `chapters/02-core/01-files-and-code-context` | DSH-105 | 2 | 有 | 规划完成，正文未编写 |
-| DSH-202 | 核心功能 | [命令执行与后台任务：Bash、job_* 与终端工具](chapters/02-core/02-shell-and-jobs/README.md) | `chapters/02-core/02-shell-and-jobs` | DSH-105 | 2 | 有 | 规划完成，正文未编写 |
-| DSH-203 | 核心功能 | [长任务管理：计划模式、Goal 与待办清单](chapters/02-core/03-plan-goal-todo/README.md) | `chapters/02-core/03-plan-goal-todo` | DSH-105 | 2 | 无 | 规划完成，正文未编写 |
-| DSH-204 | 核心功能 | [委派与协作：Subagent、Agent Teams 与共享任务板](chapters/02-core/04-subagents-and-agent-teams/README.md) | `chapters/02-core/04-subagents-and-agent-teams` | DSH-105 | 2 | 无 | 规划完成，正文未编写 |
-| DSH-205 | 核心功能 | [联网、视觉与 Office：网页检索、图像输入和文档处理](chapters/02-core/05-web-image-office/README.md) | `chapters/02-core/05-web-image-office` | DSH-103、DSH-105 | 3 | 无 | 规划完成，正文未编写 |
-| DSH-206 | 核心功能 | [Schedule 自动化：把提醒和重复任务交给 DSH](chapters/02-core/06-schedule-automation/README.md) | `chapters/02-core/06-schedule-automation` | DSH-105 | 2 | 无 | 规划完成，正文未编写 |
+| DSH-201 | 核心功能 | [代码上下文与文件工具：read、grep、glob、edit 与 apply_patch](chapters/02-core/01-files-and-code-context/README.md) | `chapters/02-core/01-files-and-code-context` | DSH-105 | 2 | 有 | READY |
+| DSH-202 | 核心功能 | [命令执行与后台任务：Bash、job_* 与终端工具](chapters/02-core/02-shell-and-jobs/README.md) | `chapters/02-core/02-shell-and-jobs` | DSH-105 | 2 | 有 | READY |
+| DSH-203 | 核心功能 | [长任务管理：计划模式、Goal 与待办清单](chapters/02-core/03-plan-goal-todo/README.md) | `chapters/02-core/03-plan-goal-todo` | DSH-105 | 2 | 无 | READY |
+| DSH-204 | 核心功能 | [委派与协作：Subagent、Agent Teams 与共享任务板](chapters/02-core/04-subagents-and-agent-teams/README.md) | `chapters/02-core/04-subagents-and-agent-teams` | DSH-105 | 2 | 无 | READY |
+| DSH-205 | 核心功能 | [联网、视觉与 Office：网页检索、图像输入和文档处理](chapters/02-core/05-web-image-office/README.md) | `chapters/02-core/05-web-image-office` | DSH-103、DSH-105 | 3 | 无 | READY |
+| DSH-206 | 核心功能 | [Schedule 自动化：把提醒和重复任务交给 DSH](chapters/02-core/06-schedule-automation/README.md) | `chapters/02-core/06-schedule-automation` | DSH-105 | 2 | 无 | READY |
 | DSH-301 | 扩展与定制 | [Profile、Bundle 与插件管理：安装、启用和回退扩展](chapters/03-extension/01-profiles-and-plugin-management/README.md) | `chapters/03-extension/01-profiles-and-plugin-management` | DSH-102 | 2 | 有 | 规划完成，正文未编写 |
 | DSH-302 | 扩展与定制 | [插件开发入门：编写并挂载一个自定义工具插件](chapters/03-extension/02-first-plugin-and-tool/README.md) | `chapters/03-extension/02-first-plugin-and-tool` | DSH-201、DSH-301 | 2 | 有 | 规划完成，正文未编写 |
 | DSH-303 | 扩展与定制 | [Skills 与 Agent 预设：定制可复用流程和会话能力](chapters/03-extension/03-skills-and-agent-presets/README.md) | `chapters/03-extension/03-skills-and-agent-presets` | DSH-301 | 2 | 有 | 规划完成，正文未编写 |
@@ -61,11 +61,11 @@
 | DSH-602 | 最佳实践 | [模型与成本策略：主模型、辅助模型、推理等级与数据边界](chapters/06-best-practices/02-models-and-cost/README.md) | `chapters/06-best-practices/02-models-and-cost` | DSH-103、DSH-301 | 2 | 有 | 规划完成，正文未编写 |
 | DSH-603 | 最佳实践 | [安全与可复现交付：权限、沙箱、凭据和验收证据](chapters/06-best-practices/03-security-and-reproducibility/README.md) | `chapters/06-best-practices/03-security-and-reproducibility` | DSH-105、DSH-401、DSH-602 | 2 | 有 | 规划完成，正文未编写 |
 
-规划规模：**30 篇文章、30 个独立章节目录、30 个独立 `imges/` 目录、18 个 `examples/` 目录、61 项配图计划**。`DSH-101`、`DSH-102` 各交付 3 张配图，`DSH-103` 交付 4 张并落地本地测试示例，`DSH-104` 交付 5 张，`DSH-105` 交付 3 张并落地最小 Node.js 示例；五篇均通过独立验收，其余 25 篇状态不变。
+规划规模：**30 篇文章、30 个独立章节目录、30 个独立 `imges/` 目录、18 个 `examples/` 目录、61 项下限配图计划**。`DSH-101` 至 `DSH-105` 共交付 18 张配图，其中 `DSH-103`、`DSH-105` 落地示例；`DSH-201` 至 `DSH-206` 共交付 18 张真实界面截图，`DSH-201`、`DSH-202` 落地示例。11 篇 READY 共交付 36 张配图，其余 19 篇状态不变。
 
 ## 发布与推进原则
 
-- 当前 `DSH-101` 至 `DSH-105` 为 READY；其余 25 篇仍为规划，不以规划内容充当正文。
+- 当前 `DSH-101` 至 `DSH-105` 与 `DSH-201` 至 `DSH-206` 为 READY；其余 19 篇仍为规划，不以规划内容充当正文。
 - `READY` 是文章级质量状态，不等于整套教程已经完成，也不表示文章中提到的全部能力都已人工实测。
 - 每章在正文完成后必须补充对应版本、来源证据、真实配图和示例验证；未验证内容不能标为完成。
 - 章节状态必须与各章 README 一致；状态变更、验证范围和遗留问题都应可追溯。
