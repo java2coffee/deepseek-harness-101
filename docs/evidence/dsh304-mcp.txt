@@ -1,0 +1,53 @@
+DSH-304 MCP 扩展：隔离实测记录
+核验日期：2026-12-29
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Python 3.12；Google Chrome 159.0.8154.113；DSH Web UI 英文界面
+
+隔离方式
+- 使用全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作目录与临时 Documents；关闭遥测。
+- 未读取或复制本机真实 profile、真实 API Key、登录态或已有会话；未使用真实记忆服务。
+- DSH Web UI 运行在 127.0.0.1:8802；MCP 服务器由 DSH 通过 stdio 启动，不监听端口。
+
+模型与测试夹具的边界
+- 本轮没有真实模型凭据。模型侧是本机回环上的脚本化 OpenAI Chat Completions 兼容端点，不执行推理。
+- 受控脚本模型按预设发出 mcp__dshecho__remember 与 mcp__dshecho__recall 调用；assistant 文字为脚本内容，不是模型推理结果。
+- 文字回复中的说明由脚本拼接，不是独立核验；真实执行的是 DSH 的 MCP 客户端、工具调用与示例服务器的 JSON 写入。
+- 界面中的 Usage 0 tok 来自脚本端点固定返回的零 usage，不代表真实 token 消耗。
+
+示例依赖与本地服务器
+- 实测在示例目录执行 npm install，离线缓存安装成功（added 3 packages）；随后 node --check server.mjs 通过。
+- 示例使用 @modelcontextprotocol/server 2.2.0 与 zod（锁定文件解析为 4.6.7），只在本地实现 remember、recall 两个工具。
+- 用官方 MCP 客户端直接连接示例服务器：tools 返回 remember,recall；remember 返回 Stored validation-drink=oolong-fixture；recall 返回 Recalled validation-drink=oolong-fixture；不存在的键返回 Not found: absent。
+- 示例存储文件是普通 JSON，包含键 validation-drink、值 oolong-304a（验证结束后已删除）。
+
+DSH 加载与调用（最终示例）
+- 从章节目录启动 DSH 并应用 dsh-mcp.patch.yml：插入 @deepseek-ai/dsh-mcp-client，serverName=dshecho，transport=stdio，command=node，args=["server.mjs"]，cwd=!!js process.cwd()，failOnStartupError=true。
+- 模型请求的工具列表实际包含 mcp__dshecho__remember 与 mcp__dshecho__recall；请求同时包含 DSH 原生工具。
+- 会话 A 发送：请记住验证饮品是 oolong-304a。只调用本地 MCP 写入工具，给出简短确认，不要做其他操作。
+  实际调用：mcp__dshecho__remember，IN={"key":"validation-drink","value":"oolong-304a"}，OUT=Stored validation-drink=oolong-304a。
+  会话标题由脚本模型返回“MCP 写入验证”；受控脚本随后回复确认，没有执行额外操作。
+- 在同一 Host 中点击 New Session 新开会话 B（未复制会话 A 内容），发送：我的验证饮品是什么？请调用本地 MCP 召回工具查询，简短回答。
+  实际调用：mcp__dshecho__recall，IN={"key":"validation-drink"}，OUT=Recalled validation-drink=oolong-304a。
+  会话标题为“MCP 跨会话召回”；assistant 文本为脚本回复，包含召回结果。
+- 隔离工作目录中示例的 data/memory.json 记录了同一值：{"validation-drink":{"value":"oolong-304a","updatedAt":"2026-12-28T17:12:25.463Z"}}。
+- 本次没有调用 list_mcp_resources、list_mcp_resource_templates 或 read_mcp_resource；示例也没有注册资源。
+- 没有测试服务器崩溃、断线重连、重新加载配置、按需加载或重启 Host 后的持久化。
+
+图片
+- 01-mcp-write-tool.png：820×595，来自 1440×1100 的 DSH Web UI 会话截图，裁切盒 (300,45,1120,640)，未缩放；显示写入工具 IN/OUT 与脚本拒绝执行推理的说明。
+- 02-mcp-recall-tool.png：820×575，来自 1440×1100 的 DSH Web UI 会话截图，裁切盒 (300,45,1120,620)，未缩放；显示新会话中的召回工具 IN/OUT。
+- 两张图均为真实界面局部裁切，无拼接、无重绘；PNG 无额外文本元数据。图注中的 assistant 文字均注明为脚本内容；Usage 0 tok 非真实消耗。
+
+未验证范围
+- Streamable HTTP、headers、OAuth、凭据模板展开、凭据引用与密钥轮换。
+- 官方列出的 Memorix、MCP Reference Memory、Engram 的安装、版本兼容与真实数据。
+- MCP 资源列表/模板/读取、服务器 instructions 长度上限与提示词影响、图片/音频结果。
+- 初始连接失败的 failOnStartupError 行为、重连次数与退避、崩溃后的工具注销、进程清理细节。
+- 并发写入、文件锁、多服务器命名冲突、远程 HTTP 服务生命周期。
+- 其他操作系统、其他 DSH 版本与真实模型。
+
+清理
+- 验证结束后停止 DSH 与脚本网关，移除示例 node_modules 与 data/memory.json。
+- 按进程号复核，本次启动的 DSH、脚本网关与 MCP 子进程均已退出；8802、8808 无监听且无遗留的匹配进程。未修改真实 profile。
+
+参考：docs/user/guide/mcp-memory.zh.md、packages/mcp/mcp-client/README.zh.md、packages/mcp/mcp-resources/README.zh.md、docs/tool-catalog.zh.md（均对应上述 commit）。

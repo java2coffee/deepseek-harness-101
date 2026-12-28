@@ -1,0 +1,9 @@
+# Apply only to an isolated profile:
+# dsh web --patch dsh-cua-policy.patch.yml
+#
+# This disables the optional system mouse and keyboard request route. It does
+# not disable getCapabilities() and it does not grant any application access.
+- id: ui-cua
+  name: "@deepseek-ai/dsh-cua"
+  config:
+    blockSystemInput: true

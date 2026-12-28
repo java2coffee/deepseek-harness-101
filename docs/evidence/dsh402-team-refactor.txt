@@ -1,0 +1,49 @@
+DSH-402 项目二：用 Agent Teams 完成跨模块重构——隔离实测记录
+核验日期：2026-12-29
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面
+
+隔离方式
+- 每次运行使用全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作目录与临时 Documents；关闭遥测。
+- 工作区由 chapters/04-projects/02-team-refactor/examples 复制到临时目录；在该副本中初始化 Git 并做一次基线提交，仅用于产生 diff，重构过程没有再提交。
+- 未使用本机现有 profile，未读取或复制真实 API Key、登录态或已有会话。受控模型走本机回环 127.0.0.1:8803，不连接外部模型服务。
+
+模型与测试夹具的边界
+- 本轮没有真实模型凭据。运行使用本机回环上的受控测试模型：脚本化 OpenAI Chat Completions 兼容端点，按预设发出 team_task_*、read、bash、apply_patch 调用，不执行推理。
+- 受控模型使用占位凭据，UI 显示 Controlled Test Model。assistant 文字为脚本内容；Team 开关、任务板、依赖判断、CAS revision、文件修改、测试执行与差异由 DSH 与 shell 实际处理。
+- 运行界面中的 Usage 0 tok 是因为受控端点没有返回 usage，不代表真实 token 消耗。
+- 本次没有启动额外的 Team 成员；两个任务都由根会话依次认领和执行，因此没有验证多成员并行写入。
+
+Team 开启与工具
+- 在隔离的空白根会话中打开模型菜单，进入 Agent teamwork 二级面板：Enable agent teamwork 的 aria-checked 从 false 切到 true。官方 ui-agent-team README 说明启用时显示 Team 标记；本轮未单独保留该标记的截图样本。
+- 开启后，模型请求的工具列表出现 team_task_create、team_task_get、team_task_list、team_task_update。开启前未留存普通会话的请求样本；官方 tool-agent-team README 说明这些 Team 工具只提供给开启 Team 的根会话。
+
+任务板
+- 发送：请用共享任务板记录并完成这次跨模块金额重构：先建立共享 money 模块并迁移 report.js，再迁移 invoice.js；保持基线行为，补充共享模块测试，最后只汇报任务板与测试结果。
+- 受控模型创建两个任务：
+  1. task-1“建立共享 money 模块并迁移 report.js”，writeScopes ["src/money.js","src/report.js","test/money.test.js"]；返回 revision=1、status=pending、ready=true。
+  2. task-2“迁移 invoice.js 到共享 money 模块”，writeScopes ["src/invoice.js"]；返回 revision=1、status=pending、ready=true。
+- 读取任务板后，以 expected_revision=1 对 task-2 执行 set_dependencies，blocked_by=["task-1"]；对 task-1 执行 claim。task-1 返回 revision=2、status=in_progress、owner=lead；task-2 返回 revision=2、status=pending、blockedBy=["task-1"]。
+- task-1 迁移并测试通过后，以 expected_revision=2 执行 complete，返回 revision=3、status=completed；随后对 task-2 执行 claim，返回 revision=3、status=in_progress、owner=lead。
+- task-2 迁移并测试通过后，以 expected_revision=3 执行 complete，返回 revision=4、status=completed。最终 task-1 与 task-2 均为 completed；task-1 的 blockedBy 为空，task-2 保留 blockedBy ["task-1"]。
+- 已验证：任务创建、列表、设置依赖、认领、完成与 revision 递增。未验证：release、reopen、reassign、delete、revision 冲突、多成员同时更新。
+
+重构与测试
+- 基线（README 与仓库测试）：12 个测试，全部通过；ledger 7、report 2、invoice 3。
+- task-1：新增 src/money.js，导出 formatMoney(cents)；迁移 src/report.js 删除本地 formatMoney 并改为导入；新增 test/money.test.js 4 个用例（零、分、千分位、负数）。执行 node --test; echo "exit=$?"：16 个测试、16 个通过、0 个失败。
+- task-2：迁移 src/invoice.js，删除本地 formatInvoiceMoney，renderInvoice 与 renderInvoiceTotal 改用共享 formatMoney。再次执行 node --test; echo "exit=$?"：16 个测试、16 个通过、0 个失败，exit=0。
+- 会话 Edited 4 files 卡片列出 src/invoice.js（+3 -9）、src/money.js（+7 -0）、src/report.js（+1 -8）、test/money.test.js（+19 -0），合计 +30 -17。
+- git diff --stat 只显示已跟踪文件：src/invoice.js 与 src/report.js，2 files changed, 4 insertions(+), 17 deletions(-)。新增的 src/money.js 与 test/money.test.js 未 git add，不在该 diff 中；需要用 git status --short 或 Edited files 卡片核对。本次 DSH 会话没有执行 git add 或 git commit。
+
+图片（全部为真实 DSH Web UI 局部裁切，宽度不超过 1000px，PNG 无额外元数据）
+- imges/01-enable-agent-teamwork.png：team-enabled.png，裁切盒 (440,465,1230,635)，790×170；模型菜单二级面板的 Enable agent teamwork 开关与说明。
+- imges/02-team-tasks-and-edits.png：final.png，裁切盒 (300,20,1440,800)，缩至 1000×684；Shared tasks 显示任务数 2，两项均带完成勾选；Edited 4 files 卡片。裁切只显示计数 2，不含 total。
+- imges/03-refactor-diff.png：tool-expanded.png，裁切盒 (440,130,1440,970)，1000×840；最终 git diff 详情。
+- imges/04-final-tests-16.png：tool-2-expanded.png，同裁切盒，1000×840；迁移 invoice.js 后的 16 个测试通过结果，Raw result 的 exitCode 为 0。
+
+工具边界与未验证范围
+- 已验证：Team 开关与工具出现、两个任务的创建/依赖/认领/完成、真实文件迁移、两次测试通过、最终差异范围。
+- 未验证：多成员并行写入、写入范围警告、revision 冲突重试、任务重新打开或重新分配、成员崩溃/恢复、Team 关闭后的确认行为、跨进程协调、任务持久化边界。
+- 官方说明：Team 在 subagent 树上增加共享任务板，不创建隔离工作目录、不跨进程协调、不自动释放任务所有者；writeScopes 只是提示性范围，不是写入锁。
+- 运行后确认没有遗留的 DSH 或受控模型进程；示例仓库只存在于隔离临时目录，没有创建 Schedule 任务。
+- 参考：docs/tool-catalog.zh.md、docs/subsystems/agent-team.zh.md、packages/team/agent-team/README.zh.md、packages/client/ui-agent-team/README.zh.md（均对应上述 commit）。

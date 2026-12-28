@@ -1,0 +1,15 @@
+{
+  "name": "dsh-mcp-demo-memory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal local stdio MCP server fixture for DSH-304",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.2.0",
+    "zod": "^4.2.0"
+  }
+}

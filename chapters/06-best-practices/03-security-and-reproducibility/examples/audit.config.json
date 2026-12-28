@@ -1,0 +1,6 @@
+{
+  "allowedChangedPaths": [
+    "src/mask.js",
+    "test/mask.test.js"
+  ]
+}

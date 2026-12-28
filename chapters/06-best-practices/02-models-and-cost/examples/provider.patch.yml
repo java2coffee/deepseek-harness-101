@@ -1,0 +1,29 @@
+# Scripted local provider for an isolated profile. No real credential.
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      controlled-test:
+        displayName: Controlled Test Gateway
+        apiKeyEnv: CONTROLLED_TEST_MODEL_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:8808/v1
+        models:
+          - id: primary-demo
+            name: Controlled Primary
+            contextWindow: 64000
+            maxTokens: 4096
+            input: [text]
+            reasoningEfforts:
+              off:
+              low: low
+              high: high
+          - id: aux-demo
+            name: Controlled Auxiliary
+            contextWindow: 64000
+            maxTokens: 4096
+            input: [text]
+            reasoningEfforts:
+              off:
+              low: low
+              high: high

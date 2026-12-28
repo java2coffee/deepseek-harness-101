@@ -1,0 +1,11 @@
+{
+  "name": "dsh-chapter301-hello-bundle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH-301 minimal bundle: contributes one startup log line through a patch layer.",
+  "main": "index.js",
+  "files": ["index.js", "cordis.patch.yml"],
+  "engines": { "dsh": ">=0.4.0-rc.1 <0.5.0" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

@@ -1,0 +1,9 @@
+# Example overlay. The plugin path must be absolute; run
+#   node scripts/write-overlay.mjs cordis.local.yml "Hi there"
+# to generate a ready-to-use file, then start DSH with
+#   dsh web --patch ./cordis.local.yml
+- insert:
+    - id: greet-tool
+      name: '/absolute/path/to/examples/greet-plugin/src/greet-tool.ts'
+      config:
+        greeting: 'Hi there'

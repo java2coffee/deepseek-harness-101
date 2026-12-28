@@ -1,0 +1,27 @@
+{
+  "project": "ledger-toolkit",
+  "week": "2026-W52",
+  "period": "2026-12-21 至 2026-12-27",
+  "owner": "林周",
+  "generated": "2026-12-27",
+  "summary": "本周完成 5 项任务，2 项进行中，1 项阻塞；累计投入 27 小时，占预估 35 小时的 77.1%，剩余 8 小时。",
+  "risks": [
+    "发布前链接检查（T-108）处于 Blocked，等待评审环境恢复。",
+    "周报的 Office 渲染与 PDF 归档（T-106）尚未完成人工复核。"
+  ],
+  "next_week": [
+    "完成周报 DOCX 与指标工作簿的渲染复核，并把 DOCX 转为 PDF 归档。",
+    "解除 T-108 的阻塞，补齐发布前链接检查证据。",
+    "基于本周测试结果整理 v0.4 文档发布清单。"
+  ],
+  "tasks": [
+    {"id": "T-101", "title": "修复空账本汇总", "owner": "林周", "status": "Done", "estimate": 4, "actual": 5, "note": "补充空输入断言"},
+    {"id": "T-102", "title": "补充缺失金额回归测试", "owner": "苏晴", "status": "Done", "estimate": 3, "actual": 3, "note": "先失败后修复"},
+    {"id": "T-103", "title": "迁移 report.js 金额格式化", "owner": "苏晴", "status": "Done", "estimate": 5, "actual": 4, "note": "共享 formatMoney"},
+    {"id": "T-104", "title": "迁移 invoice.js 金额格式化", "owner": "林周", "status": "Done", "estimate": 4, "actual": 4, "note": "16 项测试通过"},
+    {"id": "T-105", "title": "文件搜索与读取实测", "owner": "陈珂", "status": "Done", "estimate": 6, "actual": 5, "note": "记录工具证据"},
+    {"id": "T-106", "title": "加载 office 并渲染周报", "owner": "陈珂", "status": "In Progress", "estimate": 6, "actual": 4, "note": "待人工复核"},
+    {"id": "T-107", "title": "整理共享任务板", "owner": "林周", "status": "In Progress", "estimate": 3, "actual": 2, "note": "依赖与写入范围"},
+    {"id": "T-108", "title": "发布前链接检查", "owner": "苏晴", "status": "Blocked", "estimate": 4, "actual": 0, "note": "等待评审环境"}
+  ]
+}

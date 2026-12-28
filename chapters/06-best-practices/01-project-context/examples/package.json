@@ -1,0 +1,8 @@
+{
+  "name": "dsh-601-project-context-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

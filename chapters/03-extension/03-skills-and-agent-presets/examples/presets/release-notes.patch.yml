@@ -1,0 +1,11 @@
+# Minimal custom Agent preset for DSH-303.
+# Inserted through --patch into an isolated profile; it is not installed globally.
+- insert:
+    - id: preset-release-notes
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: release
+        name: Release Notes
+        description: Minimal DSH-303 preset with no child plugins.
+        order: 90
+        plugins: []

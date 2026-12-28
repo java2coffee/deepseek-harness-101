@@ -1,0 +1,56 @@
+DSH-503 工具系统：注册表、执行流水线、策略钩子与结果记录：隔离实测记录
+核验日期：2026-12-29
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面；系统与浏览器时区 Asia/Shanghai
+
+隔离方式
+- 使用全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作区与临时 Documents；关闭遥测。
+- 通过 --patch 叠加隔离 profile 与提供商配置；未读取本机真实 profile、真实 API Key、登录态或已有会话。
+- 审批演练只在隔离 workspace 的 approval-note.md 上尝试写入；没有修改真实用户文件。
+
+模型与测试夹具的边界
+- 没有真实模型凭据；使用本机回环 127.0.0.1:8805 上的脚本化受控测试模型（OpenAI Chat Completions 兼容端点），只按预设发起 read 与 apply_patch，不执行推理。
+- UI 显示 Controlled Test Model；assistant 文字是脚本内容；Usage 0 tok 是端点未返回 usage，不代表真实消耗。
+- 官方文件按 commit a27af8b 复制到隔离工作区：docs/tool-execution-pipeline.zh.md（MD5 5b63b56633de0cf3aa24dd1c9366a88a）、packages/core/tools/src/events.ts（MD5 77542d7189bdee2f3cfccea13417e4a0），与 GitHub API 取回的同 commit 文件一致。
+- 审批弹窗中的 Allow once 由采集脚本在隔离 Web UI 中点击，不是真人判断；它只用于验证审批链路与结果记录。
+
+工具契约会话（已验证）
+- 视口 1440x1100；Playwright 驱动 Chrome 打开隔离 Web UI，发送：“请读取官方工具执行流水线与事件契约摘录。”
+- 受控模型实际发出 3 次 read：tool-execution-pipeline.zh.md offset=8 limit=55；events.ts offset=8 limit=26；events.ts offset=29 limit=22。UI 显示 1 turn、4 steps（3 次 read 加最终脚本文本）；Usage 0 tok。
+- 图 1（01-tool-pipeline-doc.png）显示 tool-execution-pipeline.zh.md 第 8–10 行的工具详情；图 2（02-pre-execute-contract.png）显示 events.ts 第 8–13 行的工具详情。工具详情窗口只显示 read 结果的一部分，流程图主体与契约后续在图外。
+
+只读拒绝与审批会话（已验证）
+- 工作区夹具 approval-note.md 为三行：# Tool pipeline note / 空行 / Approval is a one-shot decision.
+- 发送前在 UI 把访问模式从 Workspace Write 切换为 Read Only；会话日志记录 seq 3 command/run、seq 4 permission/preset=read-only、seq 5 sandbox/mode=read-only、seq 6 command/done。UI 按钮的 aria-label 切换为 “Access mode, current: Read Only”。
+- 发送：“请在只读访问模式下尝试更新 approval-note.md，观察沙箱拒绝、升权审批与最终工具结果。”
+- 受控模型先 read approval-note.md（seq 23 tool/call r1；seq 24 tool/result isError=false），随后不带升权参数调用 apply_patch（seq 28 tool/call，arguments 不含 sandbox_permissions）。seq 29 tool/result 为 isError=true，完整文本：
+  Error: Patch rejected before any change (1 problems):
+  - operation 1 (update /private/tmp/dsh503-approval/workspace/approval-note.md, patch line 2): [sandbox: file access denied under read-only mode]
+  [sandbox: escalation available — retry this exact operation once with sandbox_permissions (the narrowest wider mode that suffices) + justification; the approval prompt asks the user]
+- assistant 随后输出脚本说明并重试同一补丁，带 sandbox_permissions=workspace-write 与 justification（seq 33 tool/call arch_patch_escalate）。
+- seq 34 approval/asked：id=05c6ab54-b134-4c00-ad4e-cf65df226f76，tool=apply_patch，callId=arch_patch_escalate，reason="escalate sandbox to workspace-write: 将受控补丁写入隔离工作区的说明文件，用于观察单次审批与工具结果记录。"
+- 审批弹窗显示 “Allow this operation with workspace-write permissions: …” 与 Reject / Allow once。采集脚本点击 Allow once 一次（allow_count=1）。seq 35 approval/decided：同一 id，outcome=allowed-once。
+- seq 36 tool/result 为 isError=false，文本：“Success. Updated the following files:\nM /private/tmp/dsh503-approval/workspace/approval-note.md”。seq 37 step/end；seq 39 最终脚本文本；seq 42 turn/end reason.kind=completed。
+- 界面图 3（03-approval-readonly-escalation.png）显示 Read、被拒的 Edit 工具结果、脚本说明、等待审批的卡片与 Reject / Allow once；图 4（04-approved-edit-result.png）显示完成状态与 Edited approval-note.md（+1 −1）。图 4 的裁切不含访问模式指示；会话保持 Read Only 由该会话日志与验证记录说明。
+- 四张图均为真实 UI 局部裁切：源图 1440x1100。01/02 裁切盒 (424,100)-(1424,960)，1000x860；03 裁切盒 (330,80)-(1130,1090)，800x1010；04 裁切盒 (330,80)-(1130,560)，800x480；均为 PNG，无附带元数据键。
+
+会话事件中的可核对顺序
+seq 0 permission/preset=workspace-write；1 sandbox/mode=workspace-write；2 approval/policy=ask；3–6 模式切换；8 turn/start；11 step/start(1)；22 assistant/message（tool-call read）；23 tool/call r1；24 tool/result r1；25 step/end(1)；26 step/start(2)；27 assistant/message（tool-call apply_patch）；28 tool/call arch_patch；29 tool/result isError=true；30 step/end(2)；31 step/start(3)；32 assistant/message（text + tool-call）；33 tool/call arch_patch_escalate；34 approval/asked；35 approval/decided allowed-once；36 tool/result isError=false；37 step/end(3)；38 step/start(4)；39 assistant/message text；40 step/end(4)；41 workspace/changes；42 turn/end completed。
+- 这些记录说明：拒绝与成功都形成 tool/result；审批的询问与决定以 approval/asked、approval/decided 持久记录；单次允许之后工具体才执行。
+
+未验证范围
+- 未验证 Reject、取消、unavailable、never 策略、guard 拒绝、tools/post-execute 替换或阻止结果、自定义 hooks、工具抛错、超时、PTC run_code 子调用、并发与独占调度、取消后未分发调用的合成结果，以及审批应答者为空或失败的路径。
+- 本次只点选了一次 Allow once；没有验证会话后续同类调用是否再次询问、审批的持久化恢复或真实人类应答者。
+- 受控模型的 assistant 文字与其“升权提示”说明是脚本；真实系统能力的边界以 DSH 的工具结果与事件日志为准。
+
+参考（均对应上述 commit）
+- docs/tool-execution-pipeline.zh.md：执行流程图与共享流水线说明。
+- docs/subsystems/tools.zh.md：ToolDefinition、工具注册表、根注册表与模型步骤、执行 waterfall。
+- packages/core/tools/src/events.ts：tools/pre-execute、tools/execute、tools/post-execute、tools/result、tools/change。
+- packages/core/tools/README.zh.md：注册工具、组合注册表、按 Agent 提供与限制工具、对调用实施策略。
+- packages/interaction/user-approval/README.zh.md：一次性审批、ask/never、应答者缺失、审计事件。
+- 图片：chapters/05-architecture/03-tool-pipeline/imges/01-tool-pipeline-doc.png、02-pre-execute-contract.png、03-approval-readonly-escalation.png、04-approved-edit-result.png。
+
+测试结果
+- 本文不设独立 examples，也没有单元测试；验证对象为配置导出、官方文档/源码摘录、真实 read 工具详情与会话日志。
+- 2026-12-29 对本章运行 scripts/check_chapters.py 时未出现本章错误；同次及最终全仓检查的失败项来自其他并行生产章节，不计入本文结论。图片检查由章节 imges/ 内 PNG 的尺寸、元数据与引用核对完成。

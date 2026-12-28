@@ -1,0 +1,61 @@
+DSH-404 用 Schedule 搭建每日项目巡检：隔离实测记录
+核验日期：2026-12-29
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面；系统与浏览器时区 Asia/Shanghai
+
+隔离方式
+- 使用全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作区与临时 Documents；关闭遥测；日志采集只使用 /tmp 下的临时目录。
+- 未使用本机真实 profile、真实凭据或已有会话。任务只写入隔离 DSH_HOME 的 storages/schedule.json；未连接外部通知渠道。
+- 巡检示例项目复制到隔离工作区；仓库中的 project-audit-demo 未修改。
+
+模型与测试夹具的边界
+- 本轮没有真实模型凭据。运行使用本机回环 127.0.0.1:8804 上的脚本化 OpenAI Chat Completions 兼容端点，只按预设发出 schedule_create、schedule_list 与 bash 调用，不执行推理。
+- 受控模型使用占位凭据，界面显示 Controlled Test Model。assistant 文字是脚本内容；调度存储、任务页、立即执行、新会话、bash 工具执行与工具结果由 DSH 实际处理。
+- 新会话收到调度指令后，脚本化模型调用真实 bash 工具运行 node scripts/audit.mjs；最终摘要是脚本根据该工具 JSON 输出组织的，不是模型推理结论。
+- 界面显示 Usage 0 tok，原因是受控端点未返回 usage，不代表真实 token 消耗。
+
+离线验证示例
+- 在 Node.js v26.14.0 上，于 project-audit-demo 运行 node --test --test-reporter=tap，输出 # tests 3、# pass 3、# fail 0，退出码 0。
+- 运行 node scripts/audit.mjs，退出码 0；JSON 报告 requiredFiles 4/4 存在，todoMarkers.count=2，tests.exitCode=0、tests=3、passed=3、failed=0。待办标记来自 README.md 中两条文本。
+
+创建任务
+- 发送：在隔离环境中创建一个每个工作日 09:00 的只读项目巡检任务，目标为每次运行都新建会话，工作区使用当前项目。只创建并列出任务，不要等待真实到期投递。
+- 受控模型调用 schedule_create：
+  title=每个工作日项目巡检
+  prompt=请对 project-audit-demo 运行只读巡检：执行 node scripts/audit.mjs，读取真实输出，并给出不超过五行的结论。不要修改文件、不要提交。
+  rrule=DTSTART;TZID=Asia/Shanghai:20261230T090000
+        RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
+  target=new
+- 工具返回与存储记录：id=schedule-edbb673e-fced-4571-a6a2-fd704ca9b030；scheduledAt=2026-12-30T01:00:00.000Z；scheduledAtLocal=2026-12-30T09:00:00+08:00；target.kind=new；status=active。随后 schedule_list 返回 total=1。
+- task.target.create 记录目标 Workspace project-audit-demo 的 workspaceId 与 agentPreset=standard。本次没有验证任务编辑或暂停。
+
+自动化任务页与规则
+- 侧栏 Automation tasks 的 Enabled 列表显示“每个工作日项目巡检”，摘要为 Weekly on Mon, Tue, Wed, Thu, Fri at 09:00 · Next scheduled time: Dec 30, 2026, 09:00 (in 2 days)。
+- 打开任务后的 Rules：Session=New for every run；Workspace=project-audit-demo；Repeat=Monday to Friday；Interval=1；Weekday 为 Mon–Fri；Time=09:00；Time zone=UTC+08:00 · China Standard Time (system)；Minimum run interval: 1 minute。
+- “…”菜单为 Automation task actions，包含 Run now 与 Delete task。
+
+立即执行、投递记录与会话
+- 点击 Run now 后，任务详情底部出现 Latest run session：每个工作日项目巡检 · 2026-12-29 01:09；侧栏出现同名 Unread 会话；下一次计划时间仍为 Dec 30, 2026, 09:00。
+- 切换到 Records，出现一条记录：Dec 29, 1:09 AM；标题“每个工作日项目巡检 · 2026-12-29 01:09”；保存的指令为任务 prompt；底部提供同名的 Latest run session 按钮。记录时间对应立即执行的投递时刻，不是下次计划时间，也不是模型完成时间。
+- 打开该会话：用户消息标记为 Automation task。模型调用 bash，命令为 node scripts/audit.mjs。工具结果为 JSON：project=project-audit-demo、readOnly=true、requiredFiles 4/4、todoMarkers.count=2、tests.exitCode=0、tests=3、passed=3、failed=0。最终脚本化摘要为“必需文件 4/4 存在；TODO/FIXME 标记 2 个；测试退出码 0，3 个通过、0 个失败。以上数字取自 node scripts/audit.mjs 的工具输出。”
+- 会话页脚显示 Workspace Write。只读由任务指令与脚本行为约束，并不是 Schedule 或权限系统强制提供的只读策略；本次没有测试越出工作区的写入。
+
+删除与清理
+- 通过 Automation task actions 选择 Delete task，确认框说明：删除会停止后续触发并删除任务与已保存的投递记录，原会话与消息保留，已排队消息不撤回。点击 Confirm deletion。
+- 界面显示 Task deleted.；Enabled 列表显示 No active automation tasks。隔离 DSH_HOME 的 storages/schedule.json 中 tables.tasks 变为空对象。
+- 删除没有删除本次创建的两个会话：创建任务的会话与“每个工作日项目巡检 · 2026-12-29 01:09”巡检会话仍在侧栏。没有残留任务。
+
+公开证据与图片
+- 真实 Web UI 局部裁切，视口 1440x1100，系统时区 Asia/Shanghai：
+  imges/01-schedule-rule-and-target.png（1000x782）：任务 Rules，含指令、New for every run、工作区与周一至周五 09:00。
+  imges/02-delivery-record.png（1000x364）：Records 中的一条投递记录与指令；Latest run session 按钮在裁切下方，见任务详情与图 3 会话。
+  imges/03-scheduled-audit-session.png（840x330）：Automation task 消息、脚本化摘要与 Usage 0 tok。
+  imges/04-audit-tool-detail.png（1000x517）：bash 命令 node scripts/audit.mjs、JSON 结果、Schema 与计时。
+  imges/05-task-deleted.png（1000x382）：Task deleted.、空任务列表与仍保留的两个会话。
+- 图片均为真实界面裁切后等比缩放至宽度不超过 1000px，PNG 无附加元数据；未拼接、未重绘。裁切盒与来源见内部 step28-validation/README.md。
+
+未验证
+- 真实模型与真实凭据、真实 09:00 到期触发、宿主停机与重启补投、暂停/恢复、修改保存、失败路径与重试、审批交互、越出工作区的写入、跨天/跨周投递、每次新建目标的多轮并行、保留窗口与分页、其他时区与 DST、归档会话、副代理调用拒绝、外部通知渠道。
+- 没有执行节点之外的项目修改；受控模型脚本没有分析或决策能力，不能据此评价模型巡检质量。
+
+参考：docs/user/guide/schedule.zh.md、docs/subsystems/schedule.zh.md、packages/schedule/tool-schedule/README.zh.md、packages/client/ui-schedule/README.zh.md、docs/tool-catalog.zh.md（均对应上述 commit）。

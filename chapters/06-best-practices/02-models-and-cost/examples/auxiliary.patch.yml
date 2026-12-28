@@ -1,0 +1,11 @@
+# Shared auxiliary model plus an explicit task override for session titles.
+- id: auxiliary-model
+  config:
+    model:
+      provider: controlled-test
+      model: aux-demo
+    reasoningEffort: low
+- id: auxiliary-model-session-title
+  config:
+    model: auxiliary
+    reasoningEffort: low

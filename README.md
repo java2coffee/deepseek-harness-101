@@ -2,7 +2,7 @@
 
 > 面向中文开发者的 DeepSeek Harness（DSH）从入门到实战的开源图文教程
 
-**当前进度：11 / 30 篇达到 READY。** 模块一 DSH-101 至 DSH-105 与模块二 DSH-201 至 DSH-206 已完成正文、真实配图、配套示例或验证证据，并通过独立质量验收；其余 19 篇已完成章节规划，正文待编写。
+**当前进度：30 / 30 篇达到 READY。** 六个模块 30 篇文章均已完成正文、真实配图、配套示例或验证证据，并通过独立质量验收。
 
 项目地址：<https://github.com/java2coffee/deepseek-harness-101>
 
@@ -33,7 +33,7 @@ DeepSeek Harness 101 是一套只讲 DeepSeek Harness 的中文图文教程。�
 
 ## 已完成章节与当前进度
 
-当前 30 篇中，11 篇已完成并通过独立质量验收，19 篇处于规划阶段。
+当前 30 篇全部完成并通过独立质量验收，没有规划中或待复核章节。
 
 | 编号 | 章节 | 状态 | 配图 | 说明 |
 | --- | --- | --- | --- | --- |
@@ -48,9 +48,28 @@ DeepSeek Harness 101 是一套只讲 DeepSeek Harness 的中文图文教程。�
 | DSH-204 | [委派与协作：Subagent、Agent Teams 与共享任务板](chapters/02-core/04-subagents-and-agent-teams/README.md) | READY | 3 张 | 正文与真实子代理、Team 开关、共享任务板截图已完成 |
 | DSH-205 | [联网、视觉与 Office：网页检索、图像输入和文档处理](chapters/02-core/05-web-image-office/README.md) | READY | 3 张 | 正文与真实抓取、图像读取、Office 渲染工具详情已完成 |
 | DSH-206 | [Schedule 自动化：把提醒和重复任务交给 DSH](chapters/02-core/06-schedule-automation/README.md) | READY | 3 张 | 正文与真实任务规则、投递记录截图已完成 |
-| DSH-301 至 DSH-603 | [完整章节规划](ROADMAP.md#完整章节规划表) | 规划完成，正文未编写 | 计划中 | 共 19 篇，后续按模块推进 |
 
-本教程用 **READY** 表示文章已通过独立质量验收、达到文章级发布条件。11 篇均明确标注为“部分验证”：DSH-101 未逐项执行其功能概览中的全部能力，DSH-102 未验证自动打开浏览器、SSH、其他操作系统与模型调用，DSH-103 未使用真实模型密钥或完成真实推理，DSH-104 未使用真实模型且未逐项验证 `@` 引用、Git 面板、Native 选择器与其他预设，DSH-105 的模型侧使用脚本化受控测试模型。模块二同样使用脚本化受控测试模型，且各有边界：DSH-201 未验证 `write`、`edit`、`read_image`；DSH-202 未验证 `terminal_*` 与其他平台；DSH-203 未验证 `/goal` 的暂停、恢复与清除；DSH-204 未验证 `subagent_fork`、消息发送与任务依赖；DSH-205 未验证搜索就绪与搜索调用、公网、真实视觉与文档转换；DSH-206 未验证真实到期触发、暂停/恢复与宿主重启。其余 19 篇只有规划，没有可运行的示例项目；请勿把规划内容当作已完成的教程。
+| DSH-301 | [Profile、Bundle 与插件管理：安装、启用和回退扩展](chapters/03-extension/01-profiles-and-plugin-management/README.md) | READY | 2 张 | 正文、真实 Plugins 页面截图与本地 hello-bundle 安装/移除示例已完成 |
+| DSH-302 | [插件开发入门：编写并挂载一个自定义工具插件](chapters/03-extension/02-first-plugin-and-tool/README.md) | READY | 2 张 | 正文、真实 greet 工具调用截图与可挂载的本地插件示例已完成 |
+| DSH-303 | [Skills 与 Agent 预设：定制可复用流程和会话能力](chapters/03-extension/03-skills-and-agent-presets/README.md) | READY | 3 张 | 正文、真实 Skill 与预设设置截图及项目 Skill/overlay 示例已完成 |
+| DSH-304 | [MCP 扩展：接入外部工具、资源与项目记忆](chapters/03-extension/04-mcp-integration/README.md) | READY | 2 张 | 正文、真实 MCP 写入与召回截图及最小 stdio 服务器示例已完成 |
+| DSH-305 | [自动电脑操作：让 DSH 在授权桌面应用中执行任务](chapters/03-extension/05-computer-use/README.md) | READY | 4 张 | 正文、真实 CUA 权限与能力截图及只读能力查询示例已完成 |
+| DSH-401 | [项目一：接手陌生仓库，完成可复现的缺陷修复](chapters/04-projects/01-bugfix-and-regression/README.md) | READY | 5 张 | 正文、计划/失败/回归/通过/差异截图与 ledger-demo 示例已完成 |
+| DSH-402 | [项目二：用 Agent Teams 完成跨模块重构](chapters/04-projects/02-team-refactor/README.md) | READY | 4 张 | 正文、Team 任务/差异/测试截图与 ledger-refactor-demo 示例已完成 |
+| DSH-403 | [项目三：用 Office 技能生成并校验项目周报](chapters/04-projects/03-office-weekly-report/README.md) | READY | 5 张 | 正文、Word/Excel 渲染、重算与 PDF 截图及周报示例已完成 |
+| DSH-404 | [项目四：用 Schedule 搭建每日项目巡检](chapters/04-projects/04-scheduled-project-audit/README.md) | READY | 5 张 | 正文、定时规则/投递/巡检会话截图与项目巡检示例已完成 |
+| DSH-405 | [项目五：开发并验证一个可安装的插件包](chapters/04-projects/05-plugin-package/README.md) | READY | 3 张 | 正文、插件安装与工具调用截图及 dsh-greeting-bundle 示例已完成 |
+| DSH-406 | [项目六：用 Python SDK 将 DSH 接入自动化流水线](chapters/04-projects/06-python-sdk-pipeline/README.md) | READY | 3 张 | 正文、SDK 会话与工具截图及 Python 流水线示例已完成 |
+| DSH-501 | [整体架构：Cordis 插件树、Profile 与 Bundle](chapters/05-architecture/01-cordis-profile-bundle/README.md) | READY | 4 张 | 正文与真实配置、核心包、层顺序、Profile/Bundle 模板截图已完成；无 examples |
+| DSH-502 | [Agent Loop：一个轮次如何组装请求、调用工具并推进](chapters/05-architecture/02-agent-loop-turn/README.md) | READY | 3 张 | 正文与真实轮次、轨迹、请求准备截图已完成；无 examples |
+| DSH-503 | [工具系统：注册表、执行流水线、策略钩子与结果记录](chapters/05-architecture/03-tool-pipeline/README.md) | READY | 4 张 | 正文与真实流水线、契约、审批、结果截图已完成；无 examples |
+| DSH-504 | [会话日志与持久化：模型可见即已记录](chapters/05-architecture/04-session-persistence/README.md) | READY | 4 张 | 正文与真实恢复会话、原始日志、请求详情截图已完成；无 examples |
+| DSH-505 | [多智能体运行时：Subagent、Agent Teams 与协作边界](chapters/05-architecture/05-multi-agent-runtime/README.md) | READY | 4 张 | 正文与真实成员、运行轨迹、Team 任务板截图已完成；无 examples |
+| DSH-601 | [项目上下文设计：用 AGENTS.md、工作区与 Skills 建立稳定协作边界](chapters/06-best-practices/01-project-context/README.md) | READY | 4 张 | 正文、指令基线与 Skill 截图及项目上下文夹具完成 |
+| DSH-602 | [模型与成本策略：主模型、辅助模型、推理等级与数据边界](chapters/06-best-practices/02-models-and-cost/README.md) | READY | 4 张 | 正文、辅助模型设置/上传开关/上下文截图与本地测试网关示例已完成 |
+| DSH-603 | [安全与可复现交付：权限、沙箱、凭据和验收证据](chapters/06-best-practices/03-security-and-reproducibility/README.md) | READY | 4 张 | 正文、权限/审批/审计截图与可运行安全审计示例已完成 |
+
+本教程用 **READY** 表示文章已通过独立质量验收、达到文章级发布条件。当前 30 篇均为 READY，但都只做了各章声明范围内的“部分验证”：入门与核心功能章节的边界见各章正文与公开证据；模块三至模块六同样按章标注了已实测与未验证范围。例如 DSH-302 使用已安装 npm 包与 Node 类型擦除加载插件，未走官方源码 checkout；DSH-305 只做 CUA 权限与能力查询，没有执行桌面输入；DSH-406 实际安装 PyPI SDK 0.3.0rc2，与 0.4.0-rc.1 文档基线存在版本差；DSH-501 至 DSH-505 以固定 commit 的官方资料和局部运行验证为主。多数章节的模型侧使用本机回环的脚本化受控测试模型，不代表真实模型能力；请勿把某章示例或局部实测当作 DSH 全部能力都已人工验证。
 
 ## 完整章节目录
 
@@ -81,40 +100,40 @@ DeepSeek Harness 101 是一套只讲 DeepSeek Harness 的中文图文教程。�
 
 | 编号 | 文章 | 学习重点 | 状态 |
 | --- | --- | --- | --- |
-| DSH-301 | [Profile、Bundle 与插件管理：安装、启用和回退扩展](chapters/03-extension/01-profiles-and-plugin-management/README.md) | Profile 分层、Bundle 安装、兼容性检查和配置回退 | 规划完成，正文未编写 |
-| DSH-302 | [插件开发入门：编写并挂载一个自定义工具插件](chapters/03-extension/02-first-plugin-and-tool/README.md) | Cordis `apply`、依赖注入、`defineTool` 和本地加载 | 规划完成，正文未编写 |
-| DSH-303 | [Skills 与 Agent 预设：定制可复用流程和会话能力](chapters/03-extension/03-skills-and-agent-presets/README.md) | 项目级技能、加载优先级、调用策略与预设选择 | 规划完成，正文未编写 |
-| DSH-304 | [MCP 扩展：接入外部工具、资源与项目记忆](chapters/03-extension/04-mcp-integration/README.md) | stdio 与 Streamable HTTP、工具发现、记忆验证和安全边界 | 规划完成，正文未编写 |
-| DSH-305 | [自动电脑操作：让 DSH 在授权桌面应用中执行任务](chapters/03-extension/05-computer-use/README.md) | 系统权限、应用授权、PTC 操作和失败边界 | 规划完成，正文未编写 |
+| DSH-301 | [Profile、Bundle 与插件管理：安装、启用和回退扩展](chapters/03-extension/01-profiles-and-plugin-management/README.md) | Profile 分层、Bundle 安装、兼容性检查和配置回退 | READY |
+| DSH-302 | [插件开发入门：编写并挂载一个自定义工具插件](chapters/03-extension/02-first-plugin-and-tool/README.md) | Cordis `apply`、依赖注入、`defineTool` 和本地加载 | READY |
+| DSH-303 | [Skills 与 Agent 预设：定制可复用流程和会话能力](chapters/03-extension/03-skills-and-agent-presets/README.md) | 项目级技能、加载优先级、调用策略与预设选择 | READY |
+| DSH-304 | [MCP 扩展：接入外部工具、资源与项目记忆](chapters/03-extension/04-mcp-integration/README.md) | stdio 与 Streamable HTTP、工具发现、记忆验证和安全边界 | READY |
+| DSH-305 | [自动电脑操作：让 DSH 在授权桌面应用中执行任务](chapters/03-extension/05-computer-use/README.md) | 系统权限、应用授权、PTC 操作和失败边界 | READY |
 
 ### 模块四：DSH 项目实战（6 篇）
 
 | 编号 | 文章 | 学习重点 | 状态 |
 | --- | --- | --- | --- |
-| DSH-401 | [项目一：接手陌生仓库，完成可复现的缺陷修复](chapters/04-projects/01-bugfix-and-regression/README.md) | 复现、定位、回归测试、最小修复和验收证据 | 规划完成，正文未编写 |
-| DSH-402 | [项目二：用 Agent Teams 完成跨模块重构](chapters/04-projects/02-team-refactor/README.md) | 任务拆分、共享任务板、集成复核和测试回归 | 规划完成，正文未编写 |
-| DSH-403 | [项目三：用 Office 技能生成并校验项目周报](chapters/04-projects/03-office-weekly-report/README.md) | 本地项目数据、Word 周报、渲染预览和交付校验 | 规划完成，正文未编写 |
-| DSH-404 | [项目四：用 Schedule 搭建每日项目巡检](chapters/04-projects/04-scheduled-project-audit/README.md) | 定时投递、检查清单、运行记录和清理策略 | 规划完成，正文未编写 |
-| DSH-405 | [项目五：开发并验证一个可安装的插件包](chapters/04-projects/05-plugin-package/README.md) | Bundle 清单、工具注册、版本兼容、安装和卸载验证 | 规划完成，正文未编写 |
-| DSH-406 | [项目六：用 Python SDK 将 DSH 接入自动化流水线](chapters/04-projects/06-python-sdk-pipeline/README.md) | 隔离 Home、`DeepSeekHarness`、会话复用和结果验收 | 规划完成，正文未编写 |
+| DSH-401 | [项目一：接手陌生仓库，完成可复现的缺陷修复](chapters/04-projects/01-bugfix-and-regression/README.md) | 复现、定位、回归测试、最小修复和验收证据 | READY |
+| DSH-402 | [项目二：用 Agent Teams 完成跨模块重构](chapters/04-projects/02-team-refactor/README.md) | 任务拆分、共享任务板、集成复核和测试回归 | READY |
+| DSH-403 | [项目三：用 Office 技能生成并校验项目周报](chapters/04-projects/03-office-weekly-report/README.md) | 本地项目数据、Word 周报、渲染预览和交付校验 | READY |
+| DSH-404 | [项目四：用 Schedule 搭建每日项目巡检](chapters/04-projects/04-scheduled-project-audit/README.md) | 定时投递、检查清单、运行记录和清理策略 | READY |
+| DSH-405 | [项目五：开发并验证一个可安装的插件包](chapters/04-projects/05-plugin-package/README.md) | Bundle 清单、工具注册、版本兼容、安装和卸载验证 | READY |
+| DSH-406 | [项目六：用 Python SDK 将 DSH 接入自动化流水线](chapters/04-projects/06-python-sdk-pipeline/README.md) | 隔离 Home、`DeepSeekHarness`、会话复用和结果验收 | READY |
 
 ### 模块五：DSH 技术架构与源码分析（5 篇）
 
 | 编号 | 文章 | 学习重点 | 状态 |
 | --- | --- | --- | --- |
-| DSH-501 | [整体架构：Cordis 插件树、Profile 与 Bundle](chapters/05-architecture/01-cordis-profile-bundle/README.md) | 一切皆插件、服务、可逆副作用和配置分层 | 规划完成，正文未编写 |
-| DSH-502 | [Agent Loop：一个轮次如何组装请求、调用工具并推进](chapters/05-architecture/02-agent-loop-turn/README.md) | Turn、Step、请求组装、工具循环和恢复边界 | 规划完成，正文未编写 |
-| DSH-503 | [工具系统：注册表、执行流水线、策略钩子与结果记录](chapters/05-architecture/03-tool-pipeline/README.md) | 作用域、Schema、三段流水线、审批与结果持久化 | 规划完成，正文未编写 |
-| DSH-504 | [会话日志与持久化：模型可见即已记录](chapters/05-architecture/04-session-persistence/README.md) | 追加日志、事件回放、投影、压缩与会话恢复 | 规划完成，正文未编写 |
-| DSH-505 | [多智能体运行时：Subagent、Agent Teams 与协作边界](chapters/05-architecture/05-multi-agent-runtime/README.md) | 提供方接口、成员关系、共享任务板与并发边界 | 规划完成，正文未编写 |
+| DSH-501 | [整体架构：Cordis 插件树、Profile 与 Bundle](chapters/05-architecture/01-cordis-profile-bundle/README.md) | 一切皆插件、服务、可逆副作用和配置分层 | READY |
+| DSH-502 | [Agent Loop：一个轮次如何组装请求、调用工具并推进](chapters/05-architecture/02-agent-loop-turn/README.md) | Turn、Step、请求组装、工具循环和恢复边界 | READY |
+| DSH-503 | [工具系统：注册表、执行流水线、策略钩子与结果记录](chapters/05-architecture/03-tool-pipeline/README.md) | 作用域、Schema、三段流水线、审批与结果持久化 | READY |
+| DSH-504 | [会话日志与持久化：模型可见即已记录](chapters/05-architecture/04-session-persistence/README.md) | 追加日志、事件回放、投影、压缩与会话恢复 | READY |
+| DSH-505 | [多智能体运行时：Subagent、Agent Teams 与协作边界](chapters/05-architecture/05-multi-agent-runtime/README.md) | 提供方接口、成员关系、共享任务板与并发边界 | READY |
 
 ### 模块六：DSH 最佳实践（3 篇）
 
 | 编号 | 文章 | 学习重点 | 状态 |
 | --- | --- | --- | --- |
-| DSH-601 | [项目上下文设计：用 AGENTS.md、工作区与 Skills 建立稳定协作边界](chapters/06-best-practices/01-project-context/README.md) | 指令链、嵌套加载、Skills 分工和上下文预算 | 规划完成，正文未编写 |
-| DSH-602 | [模型与成本策略：主模型、辅助模型、推理等级与数据边界](chapters/06-best-practices/02-models-and-cost/README.md) | 辅助模型路由、推理等级、上下文计量和日志上传 | 规划完成，正文未编写 |
-| DSH-603 | [安全与可复现交付：权限、沙箱、凭据和验收证据](chapters/06-best-practices/03-security-and-reproducibility/README.md) | 权限预设、审批、沙箱边界、凭据保护和验收证据 | 规划完成，正文未编写 |
+| DSH-601 | [项目上下文设计：用 AGENTS.md、工作区与 Skills 建立稳定协作边界](chapters/06-best-practices/01-project-context/README.md) | 指令链、嵌套加载、Skills 分工和上下文预算 | READY |
+| DSH-602 | [模型与成本策略：主模型、辅助模型、推理等级与数据边界](chapters/06-best-practices/02-models-and-cost/README.md) | 辅助模型路由、推理等级、上下文计量和日志上传 | READY |
+| DSH-603 | [安全与可复现交付：权限、沙箱、凭据和验收证据](chapters/06-best-practices/03-security-and-reproducibility/README.md) | 权限预设、审批、沙箱边界、凭据保护和验收证据 | READY |
 
 ## 学习路线
 
@@ -139,7 +158,7 @@ deepseek-harness-101/
 ├── .github/workflows/    # 文档检查工作流
 ├── assets/               # 项目级共享素材
 ├── chapters/             # 六个模块、30 篇文章
-├── docs/evidence/        # DSH-101 至 DSH-206 脱敏实测记录
+├── docs/evidence/        # 全部 30 篇的脱敏实测记录
 ├── scripts/              # 文档检查器与自动测试
 ├── CHANGELOG.md          # 版本变更记录
 ├── CONTRIBUTING.md       # 贡献指南
@@ -180,7 +199,7 @@ python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
 - 提交前运行 `python3 scripts/check_all.py` 和自动测试；新增或修改检查规则时要补测试。
 - 不要提交 API Key、Token、Cookie、账号信息、私有工作区内容或本机配置。
 - 截图必须来自实际运行的 DSH，先脱敏；图片放入对应章节的 `imges/`。
-- 不要自行把规划章节改为 READY；质量状态变更由维护者根据验收结果处理。
+- 章节状态变更由维护者根据独立验收结果处理，不要自行修改 READY 状态。
 
 ## 许可证
 

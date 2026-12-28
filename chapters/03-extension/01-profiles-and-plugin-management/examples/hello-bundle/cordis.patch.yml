@@ -1,0 +1,4 @@
+# Bundle layer: this file is applied when a profile lists the bundle.
+- insert:
+    - id: chapter301-hello
+      name: dsh-chapter301-hello-bundle

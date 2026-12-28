@@ -1,0 +1,16 @@
+# Start DSH from this directory after `npm install`.
+# DSH launches this stdio server itself; no HTTP port is opened.
+- insert:
+    - id: mcp-dshecho
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        serverName: dshecho
+        transport: stdio
+        command: node
+        args: ["server.mjs"]
+        cwd: !!js process.cwd()
+        env:
+          DSH_MCP_DEMO_STORE: ./data/memory.json
+        toolCallTimeoutMs: 10000
+        startupTimeoutMs: 15000
+        failOnStartupError: true

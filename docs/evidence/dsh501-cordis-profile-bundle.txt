@@ -1,0 +1,71 @@
+DSH-501 整体架构：Cordis 插件树、Profile 与 Bundle：隔离实测记录
+核验日期：2026-12-29
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面；系统与浏览器时区 Asia/Shanghai
+
+隔离方式
+- 配置导出使用全新 HOME、DSH_HOME、DSH_AGENTS_HOME 与临时工作目录；关闭遥测。
+- Web 会话使用全新隔离 HOME、DSH_HOME、DSH_AGENTS_HOME、临时工作区与临时 Documents，通过 --patch 叠加隔离 profile 与提供商配置。
+- 全程未读取本机现有 profile、真实 API Key、登录态或已有会话，未向真实环境创建任何持久任务。
+
+模型与测试夹具的边界
+- 本轮没有真实模型凭据。Web 会话使用本机回环 127.0.0.1:8805 上的脚本化受控测试模型（OpenAI Chat Completions 兼容端点），只按任务发出 read 调用，不执行推理。
+- 受控模型使用占位凭据；UI 显示 Controlled Test Model；界面与最终回复中的 assistant 文字是脚本内容；Usage 0 tok 是因为该端点不返回 usage，不代表真实 token 消耗。
+- 官方文件摘录按固定 commit 复制到隔离工作区：docs/architecture.zh.md、docs/user/develop/basic/publish.zh.md、packages/util/official-bundles/src/bundles.ts。经 GitHub API 以同一 commit 取回的同路径文件 MD5 分别为 0df04394d8e74a963a33195cefee168b、516faff732c0a4975e59a627eb825591、c858e0d728a8cd054d3510cc65296566，与工作区文件一致。
+
+配置导出（已验证）
+- 在隔离环境执行：
+  env -u DEEPSEEK_API_KEY -u OPENAI_API_KEY -u ANTHROPIC_API_KEY HOME=/tmp/dsh501-dump/home DSH_HOME=/tmp/dsh501-dump/dsh-home DSH_AGENTS_HOME=/tmp/dsh501-dump/agents DSH_TELEMETRY_DISABLED=1 dsh --profile web --dump-config
+- 退出码 0；stdout 1416 行；stderr 为空。
+- 输出首行：# == @deepseek-ai/dsh-base。来源注释同时包含 # == @deepseek-ai/dsh-base 与 # == @deepseek-ai/dsh-base, patched by @deepseek-ai/dsh-web-app。
+- 与实际运行核对的片段：
+  # == @deepseek-ai/dsh-base, patched by @deepseek-ai/dsh-web-app
+  - id: tool-web
+    name: '@deepseek-ai/dsh-tool-web'
+    config:
+      fetch: true
+      searchTimeoutMs: 60000
+    disabled: true
+  # == @deepseek-ai/dsh-base
+  - id: tools
+    name: '@deepseek-ai/dsh-tools'
+  - id: tool-registry-native
+    name: '@deepseek-ai/dsh-tool-registry-native'
+  - id: tool-registry-ptc
+    name: '@deepseek-ai/dsh-tool-registry-ptc'
+    disabled: true
+  # == @deepseek-ai/dsh-base, patched by @deepseek-ai/dsh-web-app
+  - id: system-prompt
+    name: '@deepseek-ai/dsh-system-prompt'
+    config:
+      personaPrefix: You are a coding agent powered by the {{model}} model.
+  # == @deepseek-ai/dsh-base
+  - id: agent-loop
+    name: '@deepseek-ai/dsh-agent-loop'
+- 配置行与其他关键服务行的对应：tools → @deepseek-ai/dsh-tools（ctx.tools）；system-prompt → @deepseek-ai/dsh-system-prompt（ctx.systemPrompt）；agent-loop → @deepseek-ai/dsh-agent-loop（ctx.agentLoop）；session → @deepseek-ai/dsh-session-store（ctx.sessions）；llm → @deepseek-ai/dsh-llm（ctx.llm）。
+- 输出既含顶层插件行，也含 agent preset 内部的嵌套插件行（例如 preset-standard 的 plugins 列表）；1416 行不是插件数量。
+
+Web 会话与工具详情（已验证）
+- 页面视口 1440x1100；Playwright 驱动 Chrome 打开隔离 DSH Web UI。发送：“请读取官方架构与源码摘录，主题为 Cordis 插件树、Profile 与 Bundle。”
+- 受控模型实际发出 4 次 read：architecture.zh.md offset=7 limit=5；architecture.zh.md offset=56 limit=4；publish.zh.md offset=118 limit=20；bundles.ts offset=9 limit=14。会话 UI 显示 1 turn、5 steps（4 次 read 加最终脚本文本），assistant 最终文本为“受控测试模型：已收到 4 个 read 工具结果；未执行推理。”状态栏为 Usage 0 tok。
+- 工具详情窗口只显示读取结果的一部分；完整 read 结果保存在本次探测的 state.json（内部验证记录）。图 1 至图 4 使用的是窗口内可见内容：
+  1) 01-cordis-all-plugins.png：architecture.zh.md 第 7–11 行，Cordis 段落与“不存在需要打补丁的特权内核”句。
+  2) 02-core-packages.png：architecture.zh.md 第 56–59 行，核心包表 agent、agent-loop、scope、llm 四行；可见“(Showing lines 56–59 of 172. Use offset=60 to continue.)”。
+  3) 03-config-layer-order.png：publish.zh.md 的 read Payload 为 offset=118、limit=20，工具结果窗口可见第 118–124 行；加载顺序的其余层次在图外。
+  4) 04-profile-bundle-templates.png：bundles.ts 第 9–15 行，PROFILE_TEMPLATES 中 acp 与 web 的 bundles。
+- 四张图均为真实 UI 局部裁切：源图 1440x1100，裁切盒 (424,100)-(1424,960)，输出 1000x860，PNG，无附带元数据键；未拼接、未重绘。
+
+未验证范围
+- 未验证 HMR 热更新、dsh plugin add/remove 后的层变化、插件管理器写入、桌面端 Electron profile、运行时动态注册，以及真实模型 provider 与凭据。
+- --dump-config 只描述导出的配置树，不代表运行时全部动态状态；本次未把它当作性能或插件数量证据。
+
+参考（均对应上述 commit）
+- docs/architecture.zh.md：Cordis、Profile 与组合包、应用启动、桌面应用、核心包、事件、能力 seam。
+- docs/user/develop/basic/publish.zh.md：两个概念两种 manifest、加载顺序。
+- packages/util/official-bundles/src/bundles.ts：PROFILE_TEMPLATES。
+- packages/util/official-bundles/README.zh.md：随附 profile 模板的权威列表。
+- 公开图片：chapters/05-architecture/01-cordis-profile-bundle/imges/01-cordis-all-plugins.png、02-core-packages.png、03-config-layer-order.png、04-profile-bundle-templates.png。
+
+测试结果
+- 本文不设独立 examples，也没有单元测试；验证对象为配置导出、官方文档/源码摘录、真实 read 工具详情与会话日志。
+- 2026-12-29 对本章运行 scripts/check_chapters.py 时未出现本章错误；同次及最终全仓检查的失败项来自其他并行生产章节，不计入本文结论。图片检查由章节 imges/ 内 PNG 的尺寸、元数据与引用核对完成。

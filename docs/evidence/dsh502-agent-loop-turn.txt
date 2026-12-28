@@ -1,0 +1,78 @@
+DSH-502 Agent Loop：一个轮次如何组装请求、调用工具并推进：隔离实测记录
+核验日期：2026-12-29
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面；系统与浏览器时区 Asia/Shanghai
+
+隔离方式
+- 使用全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作区与临时 Documents；关闭遥测。
+- 通过 --patch 叠加隔离 profile 与提供商配置；未读取本机真实 profile、真实 API Key、登录态或已有会话。
+
+模型与测试夹具的边界
+- 没有真实模型凭据；使用本机回环 127.0.0.1:8805 上的脚本化受控测试模型（OpenAI Chat Completions 兼容端点），只按预设发起 read，不执行推理。
+- UI 显示 Controlled Test Model；界面的 assistant 文本、最终回复以及标题都是脚本内容；Usage 0 tok 是端点未返回 usage，不代表真实消耗。
+- 官方文件按 commit a27af8b 复制到隔离工作区：docs/agent-lifecycle.zh.md（MD5 fc8b773fd991ae9d4a3438b7d4bb8835）、packages/core/agent-loop/src/agent.ts（MD5 4e41adcf166cfd31040366e8c7d4ea03），与 GitHub API 取回的同 commit 文件一致。
+
+Web 会话（已验证）
+- 视口 1440x1100；Playwright 驱动 Chrome 打开隔离 Web UI。发送：“请读取官方 Agent 生命周期与源码摘录，说明 Turn、Step、持久事件与请求准备顺序。”
+- 受控模型实际发出 3 次 read：agent-lifecycle.zh.md offset=20 limit=75；agent.ts offset=340 limit=65；agent.ts offset=630 limit=55。UI 显示 1 turn、4 steps（3 次 read 加最终脚本文本）；最终文本为“受控测试模型：已收到 3 个 read 工具结果；未执行推理。”；Usage 0 tok。
+- 工具详情窗口只显示 read 结果的一部分；图 1 与图 3 是窗口内可见部分。图 2 是同一会话的 Trajectory 视图（3 次 read 调用与最后回复）。
+- 三张图为真实 UI 局部裁切：源图 1440x1100。01-turn-lifecycle-sequence.png 与 03-request-prep.png 裁切盒 (424,100)-(1424,960)，1000x860；02-trajectory-four-steps.png 裁切盒 (289,100)-(1289,560)，1000x460；均为 PNG，无附带元数据键。
+
+真实会话日志（已解压并核对）
+- 会话文件位于隔离 DSH_HOME 的 sessions/<workspace>/<session-id>/session.v4.jsonl.zstd；用 zstd 解压为 JSONL。首个事件为 session 头（含 id、createdAt、cwd、agentPreset 等，无 seq），随后 36 条事件 seq 0–35。
+- seq 0–35 的类型与关键字段（字段裁剪，省略大字段内容）：
+    - session
+    0 permission/preset            preset=workspace-write
+    1 sandbox/mode                 mode=workspace-write
+    2 approval/policy              policy=ask
+    3 agent/inbox/spliced          target=next-turn inserted=1
+    4 turn/start                   turn=1
+    5 agent/inbox/spliced          target=next-turn removed=1 inserted=0
+    6 environment/change
+    7 step/start                   turn=1 step=1
+    8 system/message               content=20 个 text 块
+    9 user/message                 content=用户输入
+   10 user/message                 content=system-reminder（会话与环境）
+   11 user/message                 content=system-reminder（技能）
+   12 user/message                 content=system-reminder（时间）
+   13 request/header               reason=initial tools=32 model=controlled-test-model
+   14 request/context              provider=controlled-test model=controlled-test-model contextWindow=1000000
+   15 session/title                source=fallback
+   16 session/title-llm-request    titleProvider=session-title-first-prompt-llm
+   17 assistant/message            content=[tool-call] names=read
+   18 tool/call                    callId=r1 name=read arguments=agent-lifecycle.zh.md offset=20 limit=75
+   19 session/title                source=provider
+   20 tool/result                  callId=r1 isError=False
+   21 step/end                     turn=1 step=1
+   22 step/start                   turn=1 step=2
+   23 assistant/message            content=[tool-call] names=read
+   24 tool/call                    callId=r2 name=read arguments=agent.ts offset=340 limit=65
+   25 tool/result                  callId=r2 isError=False
+   26 step/end                     turn=1 step=2
+   27 step/start                   turn=1 step=3
+   28 assistant/message            content=[tool-call] names=read
+   29 tool/call                    callId=r3 name=read arguments=agent.ts offset=630 limit=55
+   30 tool/result                  callId=r3 isError=False
+   31 step/end                     turn=1 step=3
+   32 step/start                   turn=1 step=4
+   33 assistant/message            content=[text]（脚本最终文本）
+   34 step/end                     turn=1 step=4
+   35 turn/end                     reason.kind=completed
+- 可以核对：1 turn 4 steps；3 个 read 调用各在 assistant/message 之后、tool/result 之前；step/end 在结果之后；request/header 先于第一个 assistant/message；未出现 assistant/attempt、step 失败或取消。
+- 会话中的标题（“读取官方架构与源码摘录”）由脚本化标题请求产生，不代表真实模型推理。
+
+未验证范围
+- 未验证真实模型与真实凭据、agent/request-finish 的 retry、assistant/attempt、取消与 ABORTED_BEFORE_DISPATCH、工具失败补记结果、turn/end 的其他原因、恢复/fork、session title 之外的真实辅助模型路由。
+- 本次只观察完整成功的单轮路径；不把 36 条事件当作所有会话的固定事件数。
+
+参考（均对应上述 commit）
+- docs/architecture.zh.md：Turn Flow、Events、Session Logs。
+- docs/agent-lifecycle.zh.md：Agent 轮次与步骤生命周期时序。
+- packages/core/agent-loop/src/agent.ts：turn() 约 329/353/380/415 行，agent/request 约 633–648 行，buildRequest() 约 666 行起。
+- packages/core/agent-loop/README.zh.md：一个步骤做什么、请求 header 与适配器默认值、轮次与步骤流程、失败与取消。
+- docs/tool-execution-pipeline.zh.md：tool/call 与 tool/result 的位置。
+- 图片：chapters/05-architecture/02-agent-loop-turn/imges/01-turn-lifecycle-sequence.png、02-trajectory-four-steps.png、03-request-prep.png。
+
+测试结果
+- 本文不设独立 examples，也没有单元测试；验证对象为配置导出、官方文档/源码摘录、真实 read 工具详情与会话日志。
+- 2026-12-29 对本章运行 scripts/check_chapters.py 时未出现本章错误；同次及最终全仓检查的失败项来自其他并行生产章节，不计入本文结论。图片检查由章节 imges/ 内 PNG 的尺寸、元数据与引用核对完成。

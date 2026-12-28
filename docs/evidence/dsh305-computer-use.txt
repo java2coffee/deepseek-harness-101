@@ -1,0 +1,56 @@
+DSH-305 自动电脑操作：只读权限与配置验证记录
+核验日期：2026-12-29
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面
+
+隔离方式与安全边界
+- 使用全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作区与临时 Documents；关闭遥测。
+- 未读取或复制本机真实 profile、真实 API Key、登录态或已有会话。
+- 本轮没有用终端或 AppleScript 控制桌面，没有调用 screenshot、click、typeText、pressKey、drag、getApp 或任何应用操作。
+- 没有点击 Request permission，没有打开系统设置修改授权，没有选择或授权任何应用。
+- DSH Web UI 运行在 127.0.0.1:8802；模型侧是本机回环上的脚本化测试模型，不执行推理。assistant 文字为脚本，Usage 0 tok 不是真实消耗。
+- 模型请求中实际出现 cua_run_code；本次只有两次 CUA 操作：getCapabilities。脚本模型只负责发出这两次调用并生成确认文字。
+
+插件页面观察（默认状态）
+- 打开 Plugins → Built-in → Computer use。页面顶部按钮为 Disable，说明隔离实例中插件启用。
+- System permissions：Accessibility 显示 Allowed；Screen Recording 显示 Request permission。
+- Preferences 中 Allow requests to use the system mouse and keyboard 默认开启。
+- Saved application permissions 显示 No saved application permissions。
+- 隔离 DSH_HOME 的 CUA 权限存储中 applications 为空对象；未选择应用，因此应用审批卡未出现。
+
+第一次只读能力查询（开启系统输入偏好）
+- Standard 模式会话中，脚本模型调用 cua_run_code，程序为：
+  const caps = await cua.getCapabilities();
+  inspect(caps);
+- 工具详情 IN：{"method":"getCapabilities","params":{}}。
+- 工具详情 OUT（完整 JSON，与被截断的截图一致）：
+  {"permissions":{"accessibility":true,"screenRecording":false},"sessionLocked":false,"platform":"macos","systemInput":true,"methods":["activate","click","drag","findApps","getActionSchema","getApp","getCapabilities","getState","invoke","launchApp","listActions","listApps","listWindows","mouseMove","paste","performAction","pressKey","screenshot","scroll","selectText","sendKeyEvent","setValue","show","toggleMouse","typeText"],"appLevelAccessibility":true,"keyboard":["app"],"browser":false,"coordinateSpace":"screenshot-pixels"}
+- 脚本模型随后回复：“已收到只读权限查询结果（不执行推理）。本轮只调用 getCapabilities，没有选择应用、截图或发送输入。”该句是脚本，不采纳为额外事实。
+
+关闭偏好并复核
+- 在插件详情页点击 Allow requests to use the system mouse and keyboard 开关，界面值由 true 变为 false。
+- 隔离 profile 的 cordis.patch.yml 出现：id=ui-cua，name="@deepseek-ai/dsh-cua"，config.blockSystemInput=true。
+- 新建会话再次调用同一程序，OUT 除 systemInput 变为 false 外，permissions、sessionLocked、platform、methods、appLevelAccessibility、keyboard、browser 与 coordinateSpace 保持一致：systemInput=false。
+- 另起独立实例，以示例 readonly-check/cua-policy.patch.yml 通过 --patch 启动；同一查询同样返回 systemInput=false。该 patch 仅设置 ui-cua.blockSystemInput=true。
+- 示例 readonly-check/check-capabilities.py 对两次归档 JSON 实际运行通过，输出两行摘要与 OK；该脚本不连接桌面。
+
+图片
+- 01-cua-permissions.png：880×695，1440×1100 原始截图裁切盒 (520,50,1400,745)，未缩放；显示插件标题、Disable、System permissions（Accessibility Allowed、Screen Recording Request permission）。裁切到 Screen Recording 行为止，偏好开关与 Saved application permissions 不在图内；它们的状态由图 2、控制面板文本与内部 state 记录。
+- 02-cua-system-input-preference.png：880×200，裁切盒 (520,750,1400,950)，未缩放；显示系统鼠标键盘偏好关闭。
+- 03-cua-capabilities-allowed.png：780×730，裁切盒 (340,50,1120,780)，未缩放；显示 getCapabilities 的工具详情与 systemInput=true。
+- 04-cua-capabilities-blocked.png：780×730，裁切盒 (340,50,1120,780)，未缩放；显示关闭偏好后的 systemInput=false。
+- 四张图均为真实 DSH Web UI 局部裁切，无拼接、无重绘；PNG 无额外文本元数据。截图中的 assistant 说明为脚本内容；工具输出 JSON 在面板内被界面截断，完整值见本文件与示例归档。
+
+未验证范围
+- 应用选择、应用访问审批、允许/拒绝/记住选择、会话级授权、已保存授权重置与撤销。
+- 窗口截图（Screen Recording 未允许，未尝试）、点击、输入、滚动、拖拽、系统鼠标键盘实际发送、剪贴板、长按与按键保持。
+- 桌面锁屏或 UAC、macOS 14 最低版本行为、Windows 11 x64、WSL、管理员权限应用、不同应用兼容性。
+- PTC、Creator、Minimal、Chat 与自定义预设的入口差异；子代理授权共享；MCP 形态的电脑操作。
+- 重新编译辅助程序、签名变化后的重新授权、偏好变更对进行中会话或已保存应用授权的影响。
+- 本次没有验证任何应用任务完成情况，也没有验证系统权限撤销。
+
+清理
+- 验证结束后停止隔离 DSH 与脚本网关；未点击任何系统授权；临时目录不属于仓库。
+- 按进程号复核，本次启动的进程已退出；8802、8808 无监听且无遗留的匹配进程。未修改真实 profile。
+
+参考：docs/user/guide/computer-use.zh.md、packages/computer-use/cua/README.zh.md、packages/computer-use/cua-macos/README.zh.md（均对应上述 commit）。

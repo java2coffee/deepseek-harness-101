@@ -1,0 +1,44 @@
+DSH-301 Profile、Bundle 与插件管理：隔离实测记录
+核验日期：2026-12-29
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 对应 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；pnpm 10.27.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面
+
+隔离方式
+- 使用全新 DSH_HOME、DSH_AGENTS_HOME 和临时 HOME；Profile 名为 chapter301，由 `--from-default-profile web` 从随附模板建立。未读取本机现有 Profile 或凭据。
+- Bundle 复制到 /tmp/dsh301-bundle 后安装，避免在界面与证据中暴露个人工作目录。
+- Web 会话使用本机回环 127.0.0.1:8801 上的脚本化受控测试模型，只产生固定会话文字，不执行推理；界面 Usage 0 tok 表示端点未返回用量，不是真实消耗。插件管理页面、配置层和 Profile 清单由 DSH 实际产生，不依赖模型推理。
+- 未连接外部通知渠道，未创建持久 Schedule 任务，未安装第三方插件或运行远程构建脚本。
+
+示例结构
+- examples/hello-bundle/package.json 声明 name=dsh-chapter301-hello-bundle、engines.dsh=">=0.4.0-rc.1 <0.5.0"、dsh.bundle.patch="./cordis.patch.yml"。
+- cordis.patch.yml 用 `- insert:` 插入 id=chapter301-hello、name=dsh-chapter301-hello-bundle 的插件行。
+- index.js 导出 name 与 apply(ctx)，加载时打印 `[dsh-chapter301-hello] bundle plugin loaded`，并用 ctx.effect 注册卸载日志。
+- `node --test tests/manifest.test.mjs`：3 项测试通过，检查 bundle 声明、insert 行与 apply 导出。
+
+配置层与移除
+- 执行 `dsh plugin --profile chapter301 add /tmp/dsh301-bundle` 后退出码为 0。Profile package.json 的 dependencies 出现 dsh-chapter301-hello-bundle 指向 link:/tmp/dsh301-bundle，dsh.profile.bundles 依次为 @deepseek-ai/dsh-base、@deepseek-ai/dsh-web-app、dsh-chapter301-hello-bundle。
+- `dsh --profile chapter301 --dump-config` 出现独立层：
+  1417:# == dsh-chapter301-hello-bundle
+  1418:- id: chapter301-hello
+  1419:  name: dsh-chapter301-hello-bundle
+- 执行 `dsh plugin --profile chapter301 remove dsh-chapter301-hello-bundle` 后退出码为 0；Profile 的 dependencies 字段消失，dsh.profile.bundles 恢复为 @deepseek-ai/dsh-base 与 @deepseek-ai/dsh-web-app；重新执行 dump-config 并用 grep -c 计数得到 0。
+- 上述命令与输出保存在内部验证记录的 commands.log，公开结论以本节列出的实际输出为准。
+
+Web 插件页
+- 在隔离 Profile 启动 Web UI，视口 1440x1100，打开 Plugins 页面：左侧导航有 Plugins，列表出现 Installed 分组和 dsh-chapter301-hello-bundle 行；页面下方为 Built-in 分组。列表行因列宽被界面省略号截断。
+- 点击该行进入详情：显示 dsh-chapter301-hello-bundle、v0.1.0、描述、Disable 按钮、Settings/Overview 页签、Components 1 total。
+- 唯一组件显示 dsh-chapter301-hello-bundle、chapter301-hello、Running；Version information 显示 Current version 0.1.0、Code source link:/tmp/dsh301-bundle、Package name dsh-chapter301-hello-bundle。
+- 同一进程的启动输出包含 `[dsh-chapter301-hello] bundle plugin loaded`；停止进程时输出 `[dsh-chapter301-hello] bundle plugin unloaded`。
+- 这说明该 Bundle 的配置层、组件加载与界面状态相互对应；Running 只代表当前进程已加载，不等同于所有会话都已使用该能力。
+
+图片
+- imges/01-plugin-bundle-installed.png：Plugins 页面 500x380 裁切，来源完整截图 plugins.png，裁切盒 (0,0,500,380)，PNG 无附加元数据。
+- imges/02-plugin-bundle-detail.png：Bundle 详情 870x660 裁切，来源完整截图 plugin-detail.png，裁切盒 (520,60,1390,720)，PNG 无附加元数据。
+- 两张图均为真实 DSH Web UI 局部裁切，未拼接、未重绘、未使用占位图。原始截图为 1440x1100。
+
+已验证与未验证
+- 已验证：本地 Bundle 的 manifest 与结构测试；隔离 Profile 初始化；dsh plugin add/remove；Profile 清单变化；dump-config 中层的出现与消失；Web Plugins 页面 Installed、详情 Running、Code source；进程加载/卸载日志；配置层被后续 Profile patch 覆盖的规则来自官方文档。
+- 未验证：Web 页面中的 Disable/启用开关与在线 HMR、`plugin_manager` 工具调用、版本兼容拒绝与 compatibility.json 豁免、远程 Git/npm/tarball 安装、构建脚本批准、自定义插件索引或在线市场、其他 Profile 与平台、并发修改与失败回滚。没有使用真实模型凭据。
+
+官方依据
+docs/user/develop/basic/publish.zh.md、docs/user/develop/basic/index.zh.md、packages/util/official-bundles/README.zh.md、packages/boot/plugin-manager/README.zh.md、packages/client/ui-plugin-manager/README.zh.md、docs/user/guide/plugin-market.zh.md（均对应上述固定 commit）。

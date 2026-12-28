@@ -1,0 +1,57 @@
+DSH-505 多智能体运行时隔离实测记录
+核验日期：2026-12-29
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面
+
+隔离方式
+- 每次运行使用全新的隔离 DSH_HOME、DSH_AGENTS_HOME、HOME、临时工作区与临时 Documents；关闭遥测。
+- 示例从仓库章节示例复制到临时目录 demo-workspace，并在该副本中执行 git init 与初始提交；未修改本机现有 profile，未读取真实模型凭据、登录态或已有会话。
+- 受控模型端点只监听本机回环 8806；收集脚本和隔离 patch 只存在于本地临时研究目录。DSH 由 --port 0 启动，实际地址与 token 不在本记录中保留。
+
+模型与测试夹具的边界
+- 本轮没有真实模型凭据。受控模型是脚本化的 OpenAI Chat Completions 兼容端点，按预设发出 subagent、subagent_fork、list_agents、send_message、wait_agent、team_task_* 调用，不执行推理。父会话、子代理与 Team 会话的 assistant 文字均由脚本给出；界面中的 Usage 0 tok 不代表真实 token 消耗。
+- 委派、成员目录、名称分配、子会话创建、消息入队、等待与完成通知、Team 模式开关、工具注入、任务板 CAS 与日志持久化均由 DSH 实际处理。
+- 本次隔离 web profile 的配置转储显示 tool-subagent-control 的 config.interrupt=false；模型请求工具列表中也没有 interrupt_agent。包 README 记录该配置的默认值为 true，因此“中断工具是否出现”取决于部署配置，不能默认它存在。
+
+运行 A：普通 Subagent（spawn 与 fork 并行）
+- 任务：请并行委派两个只读子任务，一个使用全新上下文的 subagent，一个使用继承已完成步骤的 subagent_fork；核对成员树与容量后汇总结果。
+- 界面结果：1 turns 5 steps；最终状态 Usage 0 tok。
+- 模型请求工具列表 32 项，包含 subagent、subagent_fork、list_agents、send_message、wait_agent；不包含 team_task_* 与 interrupt_agent。
+- 实际调用与结果：
+  1. subagent（name=reviewer，description=全新上下文核对）返回 started subagent reviewer。
+  2. subagent_fork（name=forked，description=继承上下文核对）返回 started subagent forked。
+  3. list_agents 返回：Subagent capacity: running=2, limit=8。下一行列出 lead [running] — root agent、reviewer [running] — 全新上下文核对、forked [running] — 继承上下文核对。此时两个子代理都停在各自的 wait_agent 调用中。
+  4. send_message 发往 reviewer，返回 message delivered to agent reviewer；发往 forked，返回 message delivered to agent forked。
+  5. wait_agent(timeout_ms=30000) 返回 {"timedOut":false}。父级随后收到两条完成通知：Background subagent reviewer finished... Its closing message: 受控子代理 reviewer：已读取任务说明与后续消息，未执行推理。结论：成员树中的名称路径可用于寻址。以及 Background subagent forked finished... Its closing message: 受控子代理 forked：继承了已完成步骤后收到任务与消息；未执行推理。结论：复用上下文时仍需在任务里写清新增要求。
+- 子会话持久事实：父会话日志的 subagent/catalog 在 seq 21 记录 childId=098d4404-...、name=reviewer、mode=continuable、label=全新上下文核对；seq 23 记录 childId=ba03d431-...、name=forked、mode=continuable、label=继承上下文核对。父会话初次运行共 52 个事件；重新打开后追加一个 seq 52 的 session/end-seed，共 53 个事件。
+- reviewer 子会话共 27 个事件，header delegationDepth=1、isSeeded=false，descriptor 为 provider=spawn、mode=continuable、label=全新上下文核对；forked 子会话共 36 个事件，header delegationDepth=1、isSeeded=true，descriptor 为 provider=fork、mode=continuable、label=继承上下文核对。fork 子会话在 descriptor 前包含从父级复制的 turn/start 等 7 个事件。
+- 两个子会话都记录了父代理发来的 Agent lead sent a message 任务文本和后续消息；reviewer 在 seq 17、forked 在 seq 26 调用 wait_agent，消息到达后完成并各自返回 closing message。
+- Session panel 显示 Subagents 2，两个成员“继承上下文核对”与“全新上下文核对”带完成勾选；面板展示的是描述标签，名称与提供方来源以工具结果、catalog 与子会话 descriptor 为准。
+
+运行 B：开启 Agent teamwork 后的共享任务板
+- 在隔离空白根会话的模型菜单中打开 Agent teamwork，将 Enable agent teamwork 从 Off 切换为 On；界面请求工具列表随后从普通运行的 32 项变为 36 项，新增 team_task_create、team_task_get、team_task_list、team_task_update。
+- 任务：请用共享任务板记录这次修复的两个工作包，认领只读核对任务，核对任务状态后只汇报任务板状态，不要修改文件。
+- 界面结果：1 turns 4 steps；最终状态 Usage 0 tok；Session panel 的 Shared tasks 显示任务数 2（图中未显示已完成数或 total）。
+- 工具结果：
+  1. team_task_create 两次：task-1 标题“核对 slugify 的现有测试覆盖”，writeScopes=["test"]；task-2 标题“修复实现并补充回归测试”，writeScopes=["src","test"]；两者均返回 revision=1、status=pending、blockedBy=[]。
+  2. team_task_list 返回两个 pending 任务，均无 owner。
+  3. team_task_update 以 task_id=task-1、expected_revision=1、action=claim 更新，返回 revision=2、status=in_progress。
+- 根会话日志持久事实：team/mode 位于 seq 3，data.enabled=true；team/task 事件位于 seq 21、24、35。seq 21 的 task-1 为 revision 1 pending、writeScopes=["test"]；seq 24 的 task-2 为 revision 1 pending、writeScopes=["src","test"]；seq 35 的 task-1 为 revision 2 in_progress、ownerId=根会话 id、ownerName=lead、writeScopes=["test"]、blockedBy=[]。
+- 重新打开该 Team 会话后，日志共 43 个事件，末条 seq 42 为 session/end-seed；Shared tasks 仍显示两项，展开第一项仍可见任务描述与 Owner: lead。说明任务板与所有者来自根会话日志重放，而不是页面缓存。
+- 本次只由根代理认领任务，没有让子成员认领，也没有执行任务描述中的文件改动。
+
+图片与页面
+- 所有源截图由真实 DSH Web UI 在 1440×1100 视口采集，再按局部裁切，不拼接、不重绘。
+- 图 1：Session panel 的 Subagents 分栏。裁切为 360×260；可见 Subagents 2、两个描述标签与完成勾选。
+- 图 2：Subagent 运行 Trajectory。裁切为 1000×660；可见 subagent、subagent_fork、list_agents 的 capacity running=2 limit=8、两次 send_message 的 delivered 结果、wait_agent 的 {"timedOut":false} 与两条 finished 通知。
+- 图 3：Team 会话的 Shared tasks。裁切为 680×440；可见 Shared tasks 2、第一项描述与 Owner: lead、第二项任务标题。
+- 图 4：Team 运行 Trajectory。裁切为 1000×490；可见两次 team_task_create、team_task_list 与 team_task_update 后 task-1 的 revision 2 返回；长参数与长结果在裁切边缘被截断，完整结果见上面的工具结果与日志快照。
+- 四张 PNG 宽度均不超过 1000，保存后重新打开检查无附加文本元数据（仅 PNG 标准图像块）。
+
+已验证
+- subagent 与 subagent_fork 并行启动、命名、子会话独立持久化；spawn 的 isSeeded=false 与 fork 的 isSeeded=true；父级 catalog 与子级 descriptor；list_agents 的整树与容量输出；运行中子代理的 send_message 投递；wait_agent 返回与两条完成通知；重启后 Subagents 成员面板。
+- 通过模型菜单开启 Team；team_task_* 工具注入；两次创建、一次列表、一次 claim 与 revision 1→2；共享任务板与 Owner 在重启后的显示。
+- interrupt_agent 在本次 web profile 的工具列表中缺失。
+
+未验证
+- 真实模型推理与真实 usage；嵌套孙代理与名称路径 reviewer/checker；容量达到 8 后的 ACTIVATION_LIMIT_REACHED；maxDepth 默认值下的更深委派；任务上限 256；blocked_by 阻塞、complete、release、reopen、delete、edit、set_dependencies、reassign；子成员认领任务；任务完成后继续消息或冷恢复子代理；子代理实际写文件与共享目录并发冲突；跨进程协调；interrupt_agent 的启用与效果；Team 关闭后的行为；默认值保存。

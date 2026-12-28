@@ -1,0 +1,47 @@
+DSH-303 Skills 与 Agent 预设：隔离实测记录
+核验日期：2026-12-29
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 对应 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；pnpm 10.27.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面
+
+隔离方式与模型边界
+- 使用全新 DSH_HOME、DSH_AGENTS_HOME 与临时 HOME；示例工作区由 examples/release-notes-workspace 复制到 /tmp 后单独 git init 并提交，使工作区自身成为项目根；未读取本机 Profile 或真实凭据。
+- 模型侧使用本机回环 127.0.0.1:8801 上的脚本化受控测试模型：assistant 文字与工具调用由脚本产生，不执行推理；界面 Usage 0 tok 表示端点未返回用量，不是真实消耗。
+- 技能目录注入、skill 工具读取与调用策略拒绝、预设注册表、设置页展示由 DSH 实际处理；脚本模型没有执行 Skill 正文里的发布说明任务。
+
+示例与结构测试
+- release-notes-workspace/.dsh/skills/release-note-helper/SKILL.md：frontmatter name=release-note-helper，description 为从真实 git 变更起草发布说明的说明，正文包含读取 git status/log/diff、分类、引用来源文件、单列验证结果、不修改文件等约束。
+- release-notes-workspace/.agents/skills/shadowed-example/SKILL.md：frontmatter name 同样为 release-note-helper，rank 200，仅用于验证项目来源优先级。
+- release-notes-workspace/.dsh/skills/demo-user-only.md：扁平文件，user-invocable=true、disable-model-invocation=true。
+- presets/release-notes.patch.yml：`- insert:` 插入 id=preset-release-notes、name=@deepseek-ai/dsh-agent-preset，config.id=release、name=Release Notes、description=Minimal DSH-303 preset with no child plugins.、order=90、plugins: []。
+- `node --test tests/example.test.mjs`：4 项测试通过，检查 Skill frontmatter 与唯一一级标题、同名 .agents 副本、调用策略字段、preset overlay 的 insert 形状。
+
+Skill 发现、优先级与按需加载
+- 在 Web UI（视口 1440x1100）新建标准模式会话，发送“请按项目约定准备一次发布说明草稿。”，用户消息没有点名 Skill。
+- 首轮模型请求的消息内容包含 release-note-helper（来自会话提供的技能目录），不包含 demo-user-only；该会话显示标准预设与 Controlled Test Model。
+- 受控模型按脚本调用 skill，参数为 name=release-note-helper。DSH 返回 `<skill_content name="release-note-helper">`，其中 `<skill_resources>` 的资源基目录为 /private/tmp/dsh303-skill-ui/demo-workspace/.dsh/skills/release-note-helper，正文为 Release note helper 指令。
+- 资源目录指向 .dsh/skills 而不是 .agents/skills，说明同名项目来源按 rank 选择 .dsh。TOOL 详情的 Payload、Result 与 Schema 与上述结果一致。
+- 运行结束后在工作区执行 git status --short，输出为空，说明本次 Skill 加载没有改动文件。受控模型也按脚本明确没有执行 Skill 里的发布说明任务。
+
+模型调用策略拒绝
+- 另起一轮，发送“请尝试加载一个仅用户可调用的示例 Skill。”；请求的消息中不包含 demo-user-only。
+- 脚本模型调用 skill({name:"demo-user-only"}) 后，工具结果为 `Error: skill "demo-user-only" is not available for model invocation`。这验证 disable-model-invocation=true 会把该 Skill 从模型目录和模型加载器中排除。
+- 该 Skill 仍声明 user-invocable=true；本文没有验证它在用户侧命令或界面的入口，也没有验证 user-invocable=false 的相反情况。
+
+自定义 Agent 预设
+- 通过 `dsh web --patch <absolute path>/presets/release-notes.patch.yml` 启动隔离 Web。首次尝试时 patch 写成 `- id: preset-release-notes`（没有 insert），DSH 输出 `patch: entry "preset-release-notes" not found`；改为在 `- insert:` 下声明后重新启动成功。
+- 打开 Settings → Agent presets：Built-in 分组列出 Standard mode、Chat mode、PTC mode、Minimal mode、Creator mode；Standard mode 卡片带 New task default 标记，id 为 standard。
+- Custom 分组出现 Release Notes，带 Custom 标记，id 为 release，描述 Minimal DSH-303 preset with no child plugins.。这验证 overlay 中的声明被注册并显示在设置页。
+- 该 overlay 仅作用于本次启动，没有写回 Profile 的包配置；没有在设置页选择该预设作为默认项，也没有用它运行会话。plugins 为空意味着该预设不挂载工具与 Skill。
+
+图片
+- imges/01-skill-tool-detail.png：TOOL 详情局部 1000x479，裁切盒 (270,170,1440,730)，来源 tool-expanded.png，PNG 无附加元数据。
+- imges/02-agent-preset-default.png：Agent presets 设置页上部 815x830，裁切盒 (320,130,1135,960)，来源 presets.png，PNG 无附加元数据。
+- imges/03-custom-agent-preset.png：设置页 Custom 分组 815x310，裁切盒 (320,610,1135,920)，来源 presets-scrolled.png，PNG 无附加元数据。
+- 三张图均为真实 DSH Web UI 局部裁切，未拼接、未重绘、未使用占位图；原始截图为 1440x1100。
+
+已验证与未验证
+- 已验证：项目级 Skill 的发现与目录注入；.dsh 与 .agents 同名项的优先级；skill 工具按需读取正文；disable-model-invocation 对模型目录与加载的排除；Skill 加载不改动文件；最小 Agent 预设通过 overlay 注册并在设置页显示；无 insert 的覆盖写法会因找不到条目而失败。
+- 未验证：真实模型推理与凭据；用户侧 Skill 调用入口与 user-invocable 的两种取值；Skill 正文执行效果；预设在设置页的编辑、保存、默认项修改与持久化；选择并运行自定义预设；预设更新只影响新 Agent 的动态过程；内置 dsh-doc 或其他内置 Skill 的覆盖；符号链接、缺失技能根恢复、嵌套目录不支持、跨平台行为。没有使用真实账户或生产 Profile。
+
+官方依据
+docs/subsystems/skills.zh.md、packages/skill/skill-filesystem/README.zh.md、packages/skill/tool-skill/README.zh.md、packages/skill/skill/README.zh.md、packages/preset/agent-preset/README.zh.md、packages/preset/agent-preset-registry/README.zh.md、packages/bundle/web-app/README.zh.md（均对应上述固定 commit）。

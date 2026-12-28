@@ -1,0 +1,85 @@
+DSH-601 项目上下文与 Skill 加载：隔离实测记录
+核验日期：2026-12-29
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面
+
+隔离方式
+- 全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作目录与临时 Documents；关闭遥测。
+- 示例从 chapters/06-best-practices/01-project-context/examples 复制到临时目录 demo-workspace，并在副本中执行 git init 与初始提交。
+- 主运行使用 /tmp/dsh601-run；刷新演练使用另一个全新实例 /tmp/dsh601-refresh。两者互不复用 DSH_HOME 或会话。
+- 用户全局指令夹具 user-global-AGENTS.md 仅复制到隔离的 DSH_AGENTS_HOME/AGENTS.md；未读取本机真实的 ~/.dsh、~/.agents、已有会话、登录态或真实 API Key。
+- 两个运行都以脚本化受控测试模型代替真实模型；未创建 Schedule 任务，也未向真实用户环境写入任何文件。
+
+模型与工具边界
+- 本轮没有真实模型凭据。模型侧是本机回环上的受控测试模型：一个脚本化 OpenAI Chat Completions 兼容端点，只按预设发出 read、edit、bash、skill 等工具调用，不执行推理。
+- UI 模型选择器显示 Controlled Test Model，凭据环境变量为占位值。截图中的 assistant 文字由脚本产生；DSH 实际执行工具、注入指令、读取文件与记录请求。
+- 受控端点返回 usage 0，界面显示 Usage 0 tok；这不代表真实 token 消耗。
+- 主运行的模型 POST 共 4 次（含 1 次标题请求），首个任务请求包含 32 个工具定义；刷新运行 POST 共 5 次（含 1 次标题请求）。完整请求正文只保存在本地验证目录，未写入公开仓库。
+
+示例夹具与实际自测
+- 夹具路径：chapters/06-best-practices/01-project-context/examples。
+- 文件：AGENTS.md；packages/demo/AGENTS.md；packages/demo/src/demo.js；packages/demo/CHANGELOG.md；.agents/skills/release-note-helper/SKILL.md；user-global-AGENTS.md；package.json；test/demo.test.js；.gitignore；README.md。
+- 在示例目录运行 node --test：tests 3、pass 3、fail 0，退出码 0。
+- 根 AGENTS.md 要求运行 node --test、不引第三方依赖、修改留在 packages/demo、不得复制密钥/Token/本地 profile，并要求在发布说明任务中使用 release-note-helper。
+- packages/demo/AGENTS.md 要求保持 src/demo.js 无依赖，仅导出命名函数，行为变化时更新 CHANGELOG.md，并使用 release-note-helper。
+- SKILL.md 位于项目根的 .agents/skills/release-note-helper/，frontmatter 名为 release-note-helper，正文要求读取 CHANGELOG.md 与源码、只列用户可见变化、按 Added/Changed/Fixed 三段写作并引用文件路径。
+
+主运行：加载基线与嵌套指令（/tmp/dsh601-run，场景 project_context）
+- 会话：全新隔离 DSH Web，工作区为复制后的 demo-workspace，Standard mode，权限默认 Workspace Write。任务：读取 packages/demo/src/demo.js，列出当前适用的 AGENTS.md，再按 release-note-helper Skill 的步骤起草发布说明（只描述仓库真实内容）。实际没有修改文件。
+- 请求索引 1（首个任务请求，索引 0 是标题请求）的基线原文包含：
+  Instructions from: $DSH_AGENTS_HOME/AGENTS.md
+  （其正文为 # isolated user-global instructions 与两条规则）
+  Instructions from: AGENTS.md
+  （其正文为 # dsh-601 fixture instructions 与五条规则）
+- 基线中不包含 packages/demo/AGENTS.md，也没有 Additional instructions from 文本。
+- 同一请求的 <available_skills> 已列出 `release-note-helper`: Draft a concise release note for packages/demo. Use when a task asks for release notes or a changelog entry. 这说明 Skill 目录只提供名称与描述。
+- 受控模型的第一个工具调用：read {"file_path":"packages/demo/src/demo.js"}。工具结果返回该文件内容，路径在 /private/tmp/dsh601-run/demo-workspace/packages/demo/src/demo.js。
+- 请求索引 2 的原文新增：
+  <system-reminder>
+  Additional instructions from: packages/demo/AGENTS.md
+  These instructions apply to work under `packages/demo`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+  （随后是 packages/demo/AGENTS.md 的四条规则）
+  </system-reminder>
+- 随后受控模型在一次响应中调用：read {"file_path":"AGENTS.md"}、read {"file_path":"packages/demo/AGENTS.md"}、skill {"name":"release-note-helper"}。工具结果包含两份 AGENTS.md 内容与完整 Skill 正文。
+- 请求索引 3 已包含：
+  <skill_content name="release-note-helper">
+  <skill_resources>
+  Base directory for this skill: /private/tmp/dsh601-run/demo-workspace/.agents/skills/release-note-helper
+  Resolve relative paths mentioned by this skill against the base directory before using them. Load referenced resources only as needed.
+  </skill_resources>
+  <skill_instructions>
+  # release-note-helper
+  1. Read `packages/demo/CHANGELOG.md` and `packages/demo/src/demo.js` before writing.
+  2. List only user-visible changes; skip internal refactors and dependency updates.
+  3. Write three sections: "Added", "Changed", "Fixed". Use "None" for an empty section.
+  4. Cite the file paths you used at the end of the note.
+  </skill_instructions>
+  </skill_content>
+- Trajectory 中对应的 CONTEXT 行来源显示为 Agent-instructions；打开 Details 能看到基线或附加指令的完整正文。Chat 显示的最终 assistant 文字为受控脚本输出（“上下文读取完成……”），不作为加载事实的依据。
+- 界面结果：1 turns 3 steps；没有出现审批；没有 Edit。
+
+刷新运行：更新与移除通知（/tmp/dsh601-refresh，场景 project_refresh）
+- 全新隔离实例，同一夹具，Standard mode，Workspace Write。任务要求读取子目录文件、编辑 packages/demo/AGENTS.md 追加规则、删除该文件并再次读取子目录文件。
+- 请求索引 1 的基线同样含用户全局与项目根 AGENTS.md，不含子目录指令。
+- 第一次 read {"file_path":"packages/demo/src/demo.js"} 后，请求索引 2 出现 Additional instructions from: packages/demo/AGENTS.md。
+- edit 工具成功更新 packages/demo/AGENTS.md 后，请求索引 3 出现：
+  Updated instructions from: packages/demo/AGENTS.md
+  This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+  （正文新增 “Refresh check: rule marker v2.”）
+- 随后同一批工具调用为 bash {"command":"rm packages/demo/AGENTS.md","description":"Remove nested instructions for refresh test"} 与 read {"file_path":"packages/demo/src/demo.js"}；bash 输出为空，read 成功返回文件内容。
+- 请求索引 4 出现：
+  Instructions removed: packages/demo/AGENTS.md
+  The previously loaded instructions from this file no longer apply.
+- 界面结果：1 turns 4 steps；没有出现审批。删除由 bash 执行，但这次变化可见发生在随后成功的 read 之后。
+
+截图（真实 DSH Web UI 局部裁切，均位于本章 imges/）
+- 01-instruction-baseline.png：1000×705。来源 1440×1100 的 Trajectory 与 CONTEXT 详情；裁切 (283,160)-(1396,945) 后等比缩至宽 1000。可见 Agent-instructions 来源、用户全局与项目根 AGENTS.md、左列的 read/skill 调用；没有 Additional 子目录指令。
+- 02-nested-instruction.png：1000×526。来源同一运行的 context-additional 对比图；裁切 (283,160)-(1396,745) 后等比缩至宽 1000。可见 Additional instructions from: packages/demo/AGENTS.md 与右侧完整规则文本。
+- 03-project-skill-menu.png：800×189。来源输入 /release 后的补全菜单；裁切 (455,476)-(1255,665)。只列出项目 Skill release-note-helper 与描述，下方为 /release、Workspace Write 与 Controlled Test Model。
+- 04-skill-tool-detail.png：1000×800。来源 skill 工具详情；裁切 (396,160)-(1396,960)。可见 Payload {"name":"release-note-helper"}、Result 的 skill_content/skill_resources 与正文前两行、Schema 与 Timing。正文后半段因抽屉高度未在裁切内完整显示，完整结果见上。
+- 截图未拼接、未重绘、未添加占位界面；可见的 /private/tmp 路径是隔离测试路径，不含用户名或用户家目录；启动 URL 的 token 在日志中已脱敏。受控模型与 Usage 0 tok 边界如实显示。
+
+已验证与未验证
+- 已验证：首轮基线包含隔离用户全局与项目根规则；读取子目录文件后下一次请求新增子目录指令；Skill 目录只含名称与描述；skill 工具返回完整正文与资源基址；edit 后出现 Updated；bash 删除加成功 read 后出现 Removed；界面 Trajectory 的 CONTEXT 详情与文本可见。
+- 未验证：真实模型及其是否遵循规则、嵌套深度超过一章范围、内容去重、CLAUDE.md 与 AGENTS.local.md/CLAUDE.local.md overlay、65,536 字节预算截断与预算通知、符号链接指令文件、切换工作目录/执行宿主、恢复会话对账、用户显式 /name 注入、项目 Skill 与用户/内置 Skill 同名冲突、其他操作系统或 DSH 版本。
+- 受控脚本不代表真实模型能力；本记录只证明 DSH 的加载、刷新与 Skill 工具流水线和界面呈现。

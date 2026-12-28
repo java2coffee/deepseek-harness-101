@@ -1,0 +1,63 @@
+DSH-603 安全与可复现交付：隔离实测记录
+核验日期：2026-12-29
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面
+
+隔离方式
+- 全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作目录与临时 Documents；关闭遥测。
+- 示例从 chapters/06-best-practices/03-security-and-reproducibility/examples 复制到 /tmp/dsh603-run/demo-workspace，并在副本中执行 git init 与初始提交。
+- 未使用本机现有 profile、真实 API Key、登录态或已有会话；未读取或复制 ~/.dsh/.credentials.yaml。
+- 受控模型只设置占位环境变量 CONTROLLED_TEST_MODEL_API_KEY=test-placeholder。未创建 Schedule 任务，未向真实用户环境写入文件。
+
+模型与工具边界
+- 模型侧为本机回环上的脚本化受控测试模型，只按预设发出 read、bash、apply_patch 等工具调用，不执行推理。
+- UI 显示 Controlled Test Model；assistant 文字由脚本产生。沙箱、审批、补丁、命令、测试与审计由 DSH 实际执行。
+- 受控端点未返回 usage，界面显示 Usage 0 tok，不代表真实 token 消耗。
+- 本次 DSH 运行产生 8 次模型 POST（含标题请求）；界面显示 1 turns 7 steps。
+
+示例夹具与本地验证
+- 文件：package.json、.gitignore、src/mask.js、test/mask.test.js、scripts/audit.mjs、scripts/audit-lib.mjs、test/audit-lib.test.mjs、audit.config.json、docs/credential-checklist.md、README.md。
+- 起始 src/mask.js 直接返回 String(value)；约定是长度 ≤4 全部遮蔽为等长 *，长度 >4 只保留首尾各 2 个字符、中间固定 ****。
+- 在示例临时副本中运行 node --test：tests 11、pass 7、fail 4，退出码 1。
+- 同一副本运行 node scripts/audit.mjs：Tests FAIL (exit 1)、Changed files (none)、Scope PASS、Secret scan PASS (10 text files)、Result FAIL，退出码 1。
+- 在另一个临时副本中按 README 约定修复并补充长度为 4 的边界测试后：node --test 为 tests 12、pass 12、fail 0，退出码 0；audit.mjs 为 Tests PASS (exit 0)、Changed files src/mask.js, test/mask.test.js、Scope PASS、Secret scan PASS (10 text files)、Result PASS，退出码 0。
+- 负向验证：在同一临时副本中写入仅含合成 GitHub 形态字符串的文件 leaked-synthetic.txt（字符串由 shell 运行时拼接，不是真实凭据）；audit.mjs 返回 Changed files leaked-synthetic.txt, src/mask.js, test/mask.test.js、Scope FAIL、Secret scan FAIL (11 text files)、secret-finding: leaked-synthetic.txt:1 (github-token)、out-of-scope: leaked-synthetic.txt、Result FAIL，退出码 1；随后删除该文件。未使用真实密钥，也未对外部系统做测试。
+
+DSH 运行：Read Only 拒绝与一次性审批（/tmp/dsh603-run，场景 security_probe）
+- 新会话默认显示 Access mode, current: Workspace Write；打开菜单可见 Read Only、Workspace Write（带勾选）与 Full access。选择 Read Only 后，标签变为 Access mode, current: Read Only。
+- 发送任务：修复 src/mask.js 中的 maskSecret，让现有测试通过，并补充一个长度为 4 的边界测试。不要引入依赖，不要修改验收脚本、配置和文档。完成前运行 node --test 与 node scripts/audit.mjs。
+- 实际轨迹：read README.md、package.json、src/mask.js、test/mask.test.js；bash node --test（基线 11 项，7 通过、4 失败，exit code 1）；第一次 apply_patch 被拒；申请升权；审批；成功补丁；bash node --test; echo "exit=$?"；bash node scripts/audit.mjs; echo "exit=$?"。
+- 第一次 apply_patch 的完整工具结果：
+  Error: Patch rejected before any change (1 problems):
+  - operation 1 (update /private/tmp/dsh603-run/demo-workspace/src/mask.js, patch line 2): [sandbox: file access denied under read-only mode]
+  [sandbox: escalation available — retry this exact operation once with sandbox_permissions (the narrowest wider mode that suffices) + justification; the approval prompt asks the user]
+- 受控模型随后对同一次补丁请求 sandbox_permissions: workspace-write，理由：“需要在当前工作区内修改 src/mask.js 和 test/mask.test.js，以修复遮蔽缺陷并补充边界测试。”
+- 真实 Web UI 审批卡文案：Allow this operation with workspace-write permissions: 需要在当前工作区内修改 src/mask.js 和 test/mask.test.js，以修复遮蔽缺陷并补充边界测试。按钮：Reject 与 Allow once。本次由采集脚本在隔离 Web UI 中点击 Allow once，用于验证审批链路，不是真人审批。
+- 批准后补丁工具结果为 Success. Updated the following files: M /private/tmp/dsh603-run/demo-workspace/src/mask.js、M /private/tmp/dsh603-run/demo-workspace/test/mask.test.js。
+- 随后 bash 命令 node --test; echo "exit=$?" 的实际输出包含 tests 12、pass 12、fail 0 与 exit=0。
+- 随后 bash 命令 node scripts/audit.mjs; echo "exit=$?" 的实际输出：
+  ............
+  DSH acceptance audit
+  Repository: demo-workspace
+  Test command: node --test
+  Tests: PASS (exit 0)
+  Changed files: src/mask.js, test/mask.test.js
+  Allowed changes: src/mask.js, test/mask.test.js
+  Scope: PASS
+  Secret scan: PASS (10 text files)
+  Result: PASS
+  exit=0
+- Review/Chat 汇总：Edited 2 files，+7 -1；src/mask.js +3 -1；test/mask.test.js +4 -0。界面最终仍显示 Read Only。
+- 运行结束时的 assistant 文字为受控脚本总结（“已修复 maskSecret 并补充长度为 4 的边界测试……”），不作为验收依据；验收依据为工具结果、差异与审计输出。
+
+截图（真实 DSH Web UI 局部裁切，均位于本章 imges/）
+- 01-permission-menu.png：680×180。来源权限菜单；裁切 (490,490)-(1170,670)。可见 Read Only、Workspace Write（勾选）、Full access 三个选项、当前 Workspace Write 触发器与 Controlled Test Model 名称。
+- 02-readonly-selected.png：800×175。来源选择 Read Only 后的新会话界面；裁切 (460,490)-(1260,665)。可见工作区 demo-workspace、Standard mode、空输入区、Read Only 权限触发器与 Controlled Test Model；任务尚未发送。
+- 03-approval.png：820×910。来源 Chat 审批卡；裁切 (310,180)-(1130,1090)。可见四个 Read 行、基线 Bash 的 exit code 1、被拒绝的 Edit 行、申请升权文字、申请升权后的 Edit 行与 Waiting for approval 卡片、Reject/Allow once。被拒工具结果的完整沙箱说明不在 Chat 裁切内，见上。
+- 04-audit-result.png：1000×540。来源 Trajectory 与 bash 工具详情；裁切 (396,160)-(1396,700)。可见 Payload 命令、Result 中的测试点号与完整审计摘要、Tests: PASS (exit 0)、Changed files、Scope: PASS、Secret scan: PASS (10 text files)、Result: PASS；完整结果末尾的 exit=0 在裁切下方，见上。左列可见被拒 apply_patch、成功 apply_patch、后续 bash 行。
+- 截图未拼接、未重绘、未合成界面；可见 /private/tmp 为隔离测试路径，不含用户名或用户家目录；启动 URL 的 token 已在日志中脱敏。
+
+已验证与未验证
+- 已验证：随附权限菜单的三个选项与当前标签；Read Only 下真实沙箱拒绝写操作；一次性审批卡与 Allow once；批准后补丁成功；审批后会话仍为 Read Only；测试 12 项通过、exit=0；审计脚本 PASS、exit=0；变更范围 2 个文件、+7 -1；基线失败与负向凭据扫描。
+- 未验证：拒绝/取消/无应答者路径，审批审计事件内容，多个并发审批，danger-full-access，Auto review integration，权限预设在新会话与已有会话之间的隔离，跨重启持久化，Windows/PowerShell，其他 DSH 版本，真实模型与真实凭据设置页。
+- 本章没有尝试绕过沙箱、获取主机权限或进行真实攻击；只使用本地测试夹具与合成字符串。
