@@ -1,0 +1,10 @@
+{
+  "name": "dsh-first-code-task",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal Node.js exercise for the DSH-105 first code task",
+  "scripts": {
+    "test": "node --test"
+  }
+}
