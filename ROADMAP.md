@@ -1,9 +1,9 @@
 # ROADMAP
 
 > 最后更新：2026-12-28  
-> 当前阶段：M2 技术基线冻结与样章验证进行中；DSH-101、DSH-102 已通过独立质量验收并标记 READY  
-> 下一步：验证 DSH-103 至 DSH-105 与可复用截图脚本，再按模块顺序继续其余章节  
-> 章节状态：DSH-101、DSH-102 为 READY；其余 28 篇为“规划完成，正文未编写”
+> 当前阶段：M2 技术基线冻结与样章验证进行中；DSH-101、DSH-102、DSH-103 已通过独立质量验收并标记 READY  
+> 下一步：验证 DSH-104、DSH-105 与可复用截图脚本，再按模块顺序继续其余章节  
+> 章节状态：DSH-101 至 DSH-103 为 READY；其余 27 篇为“规划完成，正文未编写”
 
 ## 里程碑
 
@@ -19,7 +19,7 @@
 
 1. 在隔离的 `DSH_HOME` 或干净测试 profile 中验证 `@deepseek-ai/dsh@0.4.0-rc.1` 的实际表现，记录测试环境，不修改读者现有 profile。
 2. 冻结 DSH 版本与官方仓库 commit；后续每章继续记录对应版本和访问日期。
-3. DSH-101、DSH-102 已通过独立验收并标记 READY。下一步验证 `DSH-103` 至 `DSH-105` 的入门闭环，优先补齐 `DSH-105` 样章的真实截图、可运行示例、逐项来源和章节内配图。
+3. DSH-101 至 DSH-103 已通过独立验收并标记 READY。下一步验证 `DSH-104`、`DSH-105` 的入门闭环，优先补齐 `DSH-105` 样章的真实截图、可运行示例、逐项来源和章节内配图。
 4. 按“模块一 → 模块二 → 模块三 → 模块四”的依赖顺序继续写作；模块五、六的资料核验可提前进行，但不得跳过事实验证。
 5. 技术图表统一使用已验证的 Archify 3.5.0 流程；正式图保留原生 JSON、HTML、最终 SVG 与必要的来源记录。
 6. 按 [CONTRIBUTING.md](CONTRIBUTING.md) 提交贡献；提交前运行 `python3 scripts/check_all.py` 与自动测试。文章只有通过独立质量验收后才能标记 READY，规划内容不得当作完成稿。
@@ -32,7 +32,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | DSH-101 | 快速入门 | [认识 DeepSeek Harness：定位、入口形态与能力边界](chapters/01-quick-start/01-what-is-dsh/README.md) | `chapters/01-quick-start/01-what-is-dsh` | 无 | 2 | 无 | READY |
 | DSH-102 | 快速入门 | [安装与首次启动：运行 DSH Web UI](chapters/01-quick-start/02-install-and-launch/README.md) | `chapters/01-quick-start/02-install-and-launch` | DSH-101 | 2 | 无 | READY |
-| DSH-103 | 快速入门 | [配置模型与凭据：DeepSeek、第三方提供商和自定义端点](chapters/01-quick-start/03-configure-models/README.md) | `chapters/01-quick-start/03-configure-models` | DSH-102 | 2 | 有 | 规划完成，正文未编写 |
+| DSH-103 | 快速入门 | [配置模型与凭据：DeepSeek、第三方提供商和自定义端点](chapters/01-quick-start/03-configure-models/README.md) | `chapters/01-quick-start/03-configure-models` | DSH-102 | 2 | 有 | READY |
 | DSH-104 | 快速入门 | [工作区、会话与模式：把 DSH 带入真实项目](chapters/01-quick-start/04-workspace-and-modes/README.md) | `chapters/01-quick-start/04-workspace-and-modes` | DSH-102、DSH-103 | 2 | 无 | 规划完成，正文未编写 |
 | DSH-105 | 快速入门 | [第一个代码任务：让 DSH 修改、运行并验证](chapters/01-quick-start/05-first-code-task/README.md) | `chapters/01-quick-start/05-first-code-task` | DSH-104 | 2 | 有 | 规划完成，正文未编写 |
 | DSH-201 | 核心功能 | [代码上下文与文件工具：read、grep、glob、edit 与 apply_patch](chapters/02-core/01-files-and-code-context/README.md) | `chapters/02-core/01-files-and-code-context` | DSH-105 | 2 | 有 | 规划完成，正文未编写 |
@@ -61,11 +61,11 @@
 | DSH-602 | 最佳实践 | [模型与成本策略：主模型、辅助模型、推理等级与数据边界](chapters/06-best-practices/02-models-and-cost/README.md) | `chapters/06-best-practices/02-models-and-cost` | DSH-103、DSH-301 | 2 | 有 | 规划完成，正文未编写 |
 | DSH-603 | 最佳实践 | [安全与可复现交付：权限、沙箱、凭据和验收证据](chapters/06-best-practices/03-security-and-reproducibility/README.md) | `chapters/06-best-practices/03-security-and-reproducibility` | DSH-105、DSH-401、DSH-602 | 2 | 有 | 规划完成，正文未编写 |
 
-规划规模：**30 篇文章、30 个独立章节目录、30 个独立 `imges/` 目录、18 个 `examples/` 目录、61 项配图计划**。`DSH-101`、`DSH-102` 均已完成正文与 3 张配图并通过独立验收，各高于 2 张的下限计划；其余 28 篇状态不变。
+规划规模：**30 篇文章、30 个独立章节目录、30 个独立 `imges/` 目录、18 个 `examples/` 目录、61 项配图计划**。`DSH-101`、`DSH-102` 各交付 3 张配图，`DSH-103` 交付 4 张并落地本地测试示例；三篇均通过独立验收，其余 27 篇状态不变。
 
 ## 发布与推进原则
 
-- 当前 `DSH-101`、`DSH-102` 为 READY；其余 28 篇仍为规划，不以规划内容充当正文。
+- 当前 `DSH-101` 至 `DSH-103` 为 READY；其余 27 篇仍为规划，不以规划内容充当正文。
 - `READY` 是文章级质量状态，不等于整套教程已经完成，也不表示文章中提到的全部能力都已人工实测。
 - 每章在正文完成后必须补充对应版本、来源证据、真实配图和示例验证；未验证内容不能标为完成。
 - 章节状态必须与各章 README 一致；状态变更、验证范围和遗留问题都应可追溯。

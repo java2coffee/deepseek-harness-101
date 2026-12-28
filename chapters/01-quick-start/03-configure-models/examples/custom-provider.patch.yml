@@ -1,0 +1,19 @@
+# DSH-103 example for an isolated Web profile.
+#
+# This file contains no API key. The credential is referenced by name and
+# resolved from the launch environment or the local credential store.
+# A profile config override replaces the whole llm-pi-ai entry config; do not
+# apply this overlay to an existing profile that already defines other
+# llm-pi-ai providers without merging those routes deliberately.
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      local-test-gateway:
+        displayName: Local Test Gateway
+        apiKeyEnv: LOCAL_TEST_GATEWAY_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:8765/v1
+        models:
+          - id: local-test-model
+            name: Local Test Model

@@ -1,0 +1,11 @@
+DSH-103 environment-variable fallback observation
+observed_at=2026-12-28 CST
+dsh_version=0.4.0-rc.1
+node=v26.14.0
+isolation=fresh DSH_HOME, DSH_AGENTS_HOME and working directory; no DEEPSEEK_API_KEY reference or value saved by the UI; provider API-key environment variables removed except the test variable below
+launch_environment=DEEPSEEK_API_KEY set to a deliberately non-real placeholder before DSH started
+stored_reference_in_fresh_credentials_file=absent for DEEPSEEK_API_KEY
+ui_action=opened Settings > Models and expanded the DeepSeek API card
+ui_message=Env var detected. (DEEPSEEK_API_KEY)
+meaning=the credential service detected an environment-backed credential; this is not a connection test and not a validation of the placeholder value
+model_generation_request=none
