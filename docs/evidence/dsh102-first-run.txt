@@ -1,0 +1,31 @@
+DSH Web UI first-run capture record
+captured_at=2026-12-28 CST
+dsh_version=0.4.0-rc.1
+node=v26.14.0
+npm=11.21.3
+browser=Google Chrome 159.0.8154.113 via Playwright 1.55.0
+viewport=1440x900
+isolation=clean npx cache and PATH without a global dsh; fresh DSH_HOME, DSH_AGENTS_HOME, working directory, and empty Documents directory via a temporary workspace-controller documentsDirectory patch; DSH_TELEMETRY_DISABLED=1
+command=npx --yes @deepseek-ai/dsh@0.4.0-rc.1 --profile web --patch <temporary patch> --no-open --port 0
+startup_url=http://127.0.0.1:63332/?token=[REDACTED]
+page_url_after_token_exchange=http://127.0.0.1:63332/
+token_left_in_url=false
+auto_browser_open_requested=false
+preview_notice_visible=true
+after_continue=get_started_visible=true
+get_started_actions=none; closed the dialog without signing in or adding a key
+workspace_label=Default workspace
+default_workspace_directory=<temporary Documents>/deepseek-harness/default-workspace
+default_workspace_created_after_page_load=true
+composer_editable=true
+send_message_disabled=true
+select_model_visible=true
+browser_closed_server_still_listening=true
+stop=Ctrl+C (SIGINT)
+exit_code=130
+port_closed_after_interrupt=true
+screenshot_1=chapters/01-quick-start/02-install-and-launch/imges/first-run-preview.png
+screenshot_2=chapters/01-quick-start/02-install-and-launch/imges/first-run-get-started.png
+sha256_1=cc598a7fced243910d76d075f6e362f71603b3811a146fb25538b141802c116e
+sha256_2=4cf3442be7c4351e32e06bdc48bb6626e91e74d008132643bf3560f4809f7f70
+privacy=none: fresh isolated homes; no account, key, private workspace, or token captured; token redacted in the startup record

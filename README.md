@@ -2,7 +2,7 @@
 
 > 面向中文开发者的 DeepSeek Harness（DSH）从入门到实战的开源图文教程
 
-**当前进度：1 / 30 篇达到 READY。** [DSH-101 · 认识 DeepSeek Harness](chapters/01-quick-start/01-what-is-dsh/README.md) 已完成正文、3 张真实配图和可复现的图表源文件，并通过独立质量验收；其余 29 篇已完成章节规划，正文待编写。
+**当前进度：2 / 30 篇达到 READY。** [DSH-101 · 认识 DeepSeek Harness](chapters/01-quick-start/01-what-is-dsh/README.md) 与 [DSH-102 · 安装与首次启动](chapters/01-quick-start/02-install-and-launch/README.md) 已完成正文、真实配图和可复现的图表源文件，并通过独立质量验收；其余 28 篇已完成章节规划，正文待编写。
 
 项目地址：<https://github.com/java2coffee/deepseek-harness-101>
 
@@ -33,14 +33,15 @@ DeepSeek Harness 101 是一套只讲 DeepSeek Harness 的中文图文教程。�
 
 ## 已完成章节与当前进度
 
-当前 30 篇中，1 篇已完成并通过独立质量验收，29 篇处于规划阶段。
+当前 30 篇中，2 篇已完成并通过独立质量验收，28 篇处于规划阶段。
 
 | 编号 | 章节 | 状态 | 配图 | 说明 |
 | --- | --- | --- | --- | --- |
 | DSH-101 | [认识 DeepSeek Harness：定位、入口形态与能力边界](chapters/01-quick-start/01-what-is-dsh/README.md) | READY | 3 张 | 正文、图表源与真实 Web UI 截图已完成 |
-| DSH-102 至 DSH-603 | [完整章节规划](ROADMAP.md#完整章节规划表) | 规划完成，正文未编写 | 计划中 | 共 29 篇，后续按模块推进 |
+| DSH-102 | [安装与首次启动：运行 DSH Web UI](chapters/01-quick-start/02-install-and-launch/README.md) | READY | 3 张 | 正文、启动边界图与两张真实首次界面截图已完成 |
+| DSH-103 至 DSH-603 | [完整章节规划](ROADMAP.md#完整章节规划表) | 规划完成，正文未编写 | 计划中 | 共 28 篇，后续按模块推进 |
 
-本教程用 **READY** 表示文章已通过独立质量验收、达到文章级发布条件。首篇仍明确标注为“部分验证”：模型调用、工具执行、审批、Office、Schedule 等能力未在本章逐项实际运行。其余 29 篇只有规划，没有可运行的示例项目；请勿把规划内容当作已完成的教程。
+本教程用 **READY** 表示文章已通过独立质量验收、达到文章级发布条件。前两篇均明确标注为“部分验证”：DSH-101 未逐项执行其功能概览中的全部能力，DSH-102 未验证自动打开浏览器、SSH、其他操作系统与模型调用。其余 28 篇只有规划，没有可运行的示例项目；请勿把规划内容当作已完成的教程。
 
 ## 完整章节目录
 
@@ -51,7 +52,7 @@ DeepSeek Harness 101 是一套只讲 DeepSeek Harness 的中文图文教程。�
 | 编号 | 文章 | 学习重点 | 状态 |
 | --- | --- | --- | --- |
 | DSH-101 | [认识 DeepSeek Harness：定位、入口形态与能力边界](chapters/01-quick-start/01-what-is-dsh/README.md) | 产品定位、入口形态、能力地图和学习路径 | READY |
-| DSH-102 | [安装与首次启动：运行 DSH Web UI](chapters/01-quick-start/02-install-and-launch/README.md) | npm 启动、访问地址、工作区入口和停止方式 | 规划完成，正文未编写 |
+| DSH-102 | [安装与首次启动：运行 DSH Web UI](chapters/01-quick-start/02-install-and-launch/README.md) | npm 启动、token 与会话、默认工作区和安全停止 | READY |
 | DSH-103 | [配置模型与凭据：DeepSeek、第三方提供商和自定义端点](chapters/01-quick-start/03-configure-models/README.md) | 模型设置、凭据安全、协议选择和自定义模型 API | 规划完成，正文未编写 |
 | DSH-104 | [工作区、会话与模式：把 DSH 带入真实项目](chapters/01-quick-start/04-workspace-and-modes/README.md) | 工作区目录、会话上下文、标准模式与聊天模式 | 规划完成，正文未编写 |
 | DSH-105 | [第一个代码任务：让 DSH 修改、运行并验证](chapters/01-quick-start/05-first-code-task/README.md) | 指令、工具调用、审批、差异检查和测试验收 | 规划完成，正文未编写 |
@@ -129,7 +130,7 @@ deepseek-harness-101/
 ├── .github/workflows/    # 文档检查工作流
 ├── assets/               # 项目级共享素材
 ├── chapters/             # 六个模块、30 篇文章
-├── docs/evidence/        # DSH-101 脱敏实测记录
+├── docs/evidence/        # DSH-101/DSH-102 脱敏实测记录
 ├── scripts/              # 文档检查器与自动测试
 ├── CHANGELOG.md          # 版本变更记录
 ├── CONTRIBUTING.md       # 贡献指南

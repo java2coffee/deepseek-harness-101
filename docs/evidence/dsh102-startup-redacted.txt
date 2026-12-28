@@ -1,0 +1,28 @@
+DSH-102 startup observations
+observed_at=2026-12-28 CST
+dsh_version=0.4.0-rc.1
+npm_package=@deepseek-ai/dsh@0.4.0-rc.1
+node=v26.14.0
+npm=11.21.3
+npx=11.21.3
+os=macOS 27.3.1 arm64
+npx_case_isolation=clean PATH without a global dsh; empty npm prefix; isolated npm cache; fresh DSH_HOME and DSH_AGENTS_HOME per run; DSH_TELEMETRY_DISABLED=1
+default_port_and_failure_probes=installed dsh 0.4.0-rc.1 CLI; fresh DSH_HOME and DSH_AGENTS_HOME per run; DSH_TELEMETRY_DISABLED=1
+npx_clean_path_version=0.4.0-rc.1
+
+clean_npx_alias_start=npx --yes @deepseek-ai/dsh@0.4.0-rc.1 web --no-open --port 0
+startup_line=dsh web: http://127.0.0.1:63415/?token=[REDACTED]
+listen=127.0.0.1:<ephemeral-port>
+stop=Ctrl+C (SIGINT)
+exit_code=130
+port_closed_after_interrupt=true
+
+default_host_port_run=dsh web --no-open
+default_startup_line=dsh web: http://127.0.0.1:3080/?token=[REDACTED]
+default_listen=127.0.0.1:3080 only
+
+wildcard_host=--host 0.0.0.0
+wildcard_result=exit code 1; wildcard address rejected; a concrete IPv4 or IPv6 address is required
+
+port_conflict=occupied 127.0.0.1 TCP port with --port <occupied>
+port_conflict_result=exit code 1; "dsh: startup failed: 2 required plugins did not activate"; EADDRINUSE; no startup URL printed
