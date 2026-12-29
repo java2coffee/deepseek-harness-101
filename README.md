@@ -49,7 +49,7 @@ DSH 运行在 Cordis 插件框架之上，模型适配器、工具注册表、�
 
 ## 教程学习路线
 
-![DeepSeek Harness 教程学习路线](assets/learning-roadmap.svg)
+![DeepSeek Harness 教程学习路线](assets/learning-roadmap.png)
 
 *图 2：六个模块、30 篇教程的学习路线。图中章节名为便于阅读的简化标题，完整标题见下方目录；模块一至四为主线，模块五、六为进阶与可选阅读方向。*
 
