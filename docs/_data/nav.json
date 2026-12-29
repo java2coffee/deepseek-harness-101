@@ -1,0 +1,224 @@
+[
+  {
+    "module": "01-quick-start",
+    "title": "模块一：DSH 快速入门",
+    "url": "/chapters/01-quick-start/",
+    "chapters": [
+      {
+        "id": "DSH-101",
+        "short": "认识 DeepSeek Harness",
+        "title": "认识 DeepSeek Harness：定位、入口形态与能力边界",
+        "url": "/chapters/01-quick-start/01-what-is-dsh/"
+      },
+      {
+        "id": "DSH-102",
+        "short": "安装与首次启动",
+        "title": "安装与首次启动：运行 DSH Web UI",
+        "url": "/chapters/01-quick-start/02-install-and-launch/"
+      },
+      {
+        "id": "DSH-103",
+        "short": "配置模型与凭据",
+        "title": "配置模型与凭据：DeepSeek、第三方提供商和自定义端点",
+        "url": "/chapters/01-quick-start/03-configure-models/"
+      },
+      {
+        "id": "DSH-104",
+        "short": "工作区、会话与模式",
+        "title": "工作区、会话与模式：把 DSH 带入真实项目",
+        "url": "/chapters/01-quick-start/04-workspace-and-modes/"
+      },
+      {
+        "id": "DSH-105",
+        "short": "第一个代码任务",
+        "title": "第一个代码任务：让 DSH 修改、运行并验证",
+        "url": "/chapters/01-quick-start/05-first-code-task/"
+      }
+    ]
+  },
+  {
+    "module": "02-core",
+    "title": "模块二：DSH 核心功能",
+    "url": "/chapters/02-core/",
+    "chapters": [
+      {
+        "id": "DSH-201",
+        "short": "代码上下文与文件工具",
+        "title": "代码上下文与文件工具：read、grep、glob、edit 与 apply_patch",
+        "url": "/chapters/02-core/01-files-and-code-context/"
+      },
+      {
+        "id": "DSH-202",
+        "short": "命令执行与后台任务",
+        "title": "命令执行与后台任务：Bash、job_* 与终端工具",
+        "url": "/chapters/02-core/02-shell-and-jobs/"
+      },
+      {
+        "id": "DSH-203",
+        "short": "长任务管理",
+        "title": "长任务管理：计划模式、Goal 与待办清单",
+        "url": "/chapters/02-core/03-plan-goal-todo/"
+      },
+      {
+        "id": "DSH-204",
+        "short": "委派与协作",
+        "title": "委派与协作：Subagent、Agent Teams 与共享任务板",
+        "url": "/chapters/02-core/04-subagents-and-agent-teams/"
+      },
+      {
+        "id": "DSH-205",
+        "short": "联网、视觉与 Office",
+        "title": "联网、视觉与 Office：网页检索、图像输入和文档处理",
+        "url": "/chapters/02-core/05-web-image-office/"
+      },
+      {
+        "id": "DSH-206",
+        "short": "Schedule 自动化",
+        "title": "Schedule 自动化：把提醒和重复任务交给 DSH",
+        "url": "/chapters/02-core/06-schedule-automation/"
+      }
+    ]
+  },
+  {
+    "module": "03-extension",
+    "title": "模块三：DSH 扩展与定制",
+    "url": "/chapters/03-extension/",
+    "chapters": [
+      {
+        "id": "DSH-301",
+        "short": "Profile、Bundle 与插件管理",
+        "title": "Profile、Bundle 与插件管理：安装、启用和回退扩展",
+        "url": "/chapters/03-extension/01-profiles-and-plugin-management/"
+      },
+      {
+        "id": "DSH-302",
+        "short": "插件开发入门",
+        "title": "插件开发入门：编写并挂载一个自定义工具插件",
+        "url": "/chapters/03-extension/02-first-plugin-and-tool/"
+      },
+      {
+        "id": "DSH-303",
+        "short": "Skills 与 Agent 预设",
+        "title": "Skills 与 Agent 预设：定制可复用流程和会话能力",
+        "url": "/chapters/03-extension/03-skills-and-agent-presets/"
+      },
+      {
+        "id": "DSH-304",
+        "short": "MCP 扩展",
+        "title": "MCP 扩展：接入外部工具、资源与项目记忆",
+        "url": "/chapters/03-extension/04-mcp-integration/"
+      },
+      {
+        "id": "DSH-305",
+        "short": "自动电脑操作",
+        "title": "自动电脑操作：让 DSH 在授权桌面应用中执行任务",
+        "url": "/chapters/03-extension/05-computer-use/"
+      }
+    ]
+  },
+  {
+    "module": "04-projects",
+    "title": "模块四：DSH 项目实战",
+    "url": "/chapters/04-projects/",
+    "chapters": [
+      {
+        "id": "DSH-401",
+        "short": "项目一",
+        "title": "项目一：接手陌生仓库，完成可复现的缺陷修复",
+        "url": "/chapters/04-projects/01-bugfix-and-regression/"
+      },
+      {
+        "id": "DSH-402",
+        "short": "项目二",
+        "title": "项目二：用 Agent Teams 完成跨模块重构",
+        "url": "/chapters/04-projects/02-team-refactor/"
+      },
+      {
+        "id": "DSH-403",
+        "short": "项目三",
+        "title": "项目三：用 Office 技能生成并校验项目周报",
+        "url": "/chapters/04-projects/03-office-weekly-report/"
+      },
+      {
+        "id": "DSH-404",
+        "short": "项目四",
+        "title": "项目四：用 Schedule 搭建每日项目巡检",
+        "url": "/chapters/04-projects/04-scheduled-project-audit/"
+      },
+      {
+        "id": "DSH-405",
+        "short": "项目五",
+        "title": "项目五：开发并验证一个可安装的插件包",
+        "url": "/chapters/04-projects/05-plugin-package/"
+      },
+      {
+        "id": "DSH-406",
+        "short": "项目六",
+        "title": "项目六：用 Python SDK 将 DSH 接入自动化流水线",
+        "url": "/chapters/04-projects/06-python-sdk-pipeline/"
+      }
+    ]
+  },
+  {
+    "module": "05-architecture",
+    "title": "模块五：DSH 技术架构与源码分析",
+    "url": "/chapters/05-architecture/",
+    "chapters": [
+      {
+        "id": "DSH-501",
+        "short": "整体架构",
+        "title": "整体架构：Cordis 插件树、Profile 与 Bundle",
+        "url": "/chapters/05-architecture/01-cordis-profile-bundle/"
+      },
+      {
+        "id": "DSH-502",
+        "short": "Agent Loop",
+        "title": "Agent Loop：一个轮次如何组装请求、调用工具并推进",
+        "url": "/chapters/05-architecture/02-agent-loop-turn/"
+      },
+      {
+        "id": "DSH-503",
+        "short": "工具系统",
+        "title": "工具系统：注册表、执行流水线、策略钩子与结果记录",
+        "url": "/chapters/05-architecture/03-tool-pipeline/"
+      },
+      {
+        "id": "DSH-504",
+        "short": "会话日志与持久化",
+        "title": "会话日志与持久化：模型可见即已记录",
+        "url": "/chapters/05-architecture/04-session-persistence/"
+      },
+      {
+        "id": "DSH-505",
+        "short": "多智能体运行时",
+        "title": "多智能体运行时：Subagent、Agent Teams 与协作边界",
+        "url": "/chapters/05-architecture/05-multi-agent-runtime/"
+      }
+    ]
+  },
+  {
+    "module": "06-best-practices",
+    "title": "模块六：DSH 最佳实践",
+    "url": "/chapters/06-best-practices/",
+    "chapters": [
+      {
+        "id": "DSH-601",
+        "short": "项目上下文设计",
+        "title": "项目上下文设计：用 AGENTS.md、工作区与 Skills 建立稳定协作边界",
+        "url": "/chapters/06-best-practices/01-project-context/"
+      },
+      {
+        "id": "DSH-602",
+        "short": "模型与成本策略",
+        "title": "模型与成本策略：主模型、辅助模型、推理等级与数据边界",
+        "url": "/chapters/06-best-practices/02-models-and-cost/"
+      },
+      {
+        "id": "DSH-603",
+        "short": "安全与可复现交付",
+        "title": "安全与可复现交付：权限、沙箱、凭据和验收证据",
+        "url": "/chapters/06-best-practices/03-security-and-reproducibility/"
+      }
+    ]
+  }
+]

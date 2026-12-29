@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "DSH Web UI 的本地启动与访问边界",
+    "subtitle": "0.4.0-rc.1：npm 只负责取包；浏览器经回环地址用启动 token 换取会话后进入 Web UI",
+    "locale": "zh-CN",
+    "output": "imges/archify/local-startup-boundary.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint",
+    "animation": "none",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 3
+  },
+  "components": [
+    {
+      "id": "registry",
+      "type": "external",
+      "icon": "external",
+      "label": "npm registry",
+      "sublabel": "只下载指定版本的包",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "browser",
+      "type": "frontend",
+      "icon": "globe",
+      "label": "浏览器",
+      "sublabel": "打开启动 URL（默认自动）",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "model",
+      "type": "external",
+      "icon": "cloud",
+      "label": "模型提供方",
+      "sublabel": "未配置凭据时不参与启动",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "cli",
+      "type": "backend",
+      "icon": "terminal",
+      "label": "npx / dsh CLI",
+      "sublabel": "Node ^24.22.3 或 ≥26.13.1",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "web",
+      "type": "backend",
+      "icon": "server",
+      "label": "DSH Web 服务",
+      "sublabel": "web Profile · 默认 127.0.0.1:3080",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "home",
+      "type": "database",
+      "icon": "database",
+      "label": "DSH_HOME",
+      "sublabel": "~/.dsh：Profile、会话、日志",
+      "row": 2,
+      "col": 0
+    },
+    {
+      "id": "agents",
+      "type": "database",
+      "icon": "bookmark",
+      "label": "DSH_AGENTS_HOME",
+      "sublabel": "~/.agents：共享 agent 配置",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "id": "workspace",
+      "type": "database",
+      "icon": "doc",
+      "label": "Default workspace",
+      "sublabel": "Documents/deepseek-harness/default-workspace",
+      "row": 2,
+      "col": 2
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "仅回环访问",
+      "wraps": [
+        "browser",
+        "web"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "本机持久状态",
+      "wraps": [
+        "home",
+        "agents",
+        "workspace"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "registry-cli",
+      "from": "registry",
+      "to": "cli",
+      "label": "npm 下载 0.4.0-rc.1"
+    },
+    {
+      "id": "cli-web",
+      "from": "cli",
+      "to": "web",
+      "label": "启动 web Profile",
+      "variant": "emphasis"
+    },
+    {
+      "id": "browser-web",
+      "from": "browser",
+      "to": "web",
+      "label": "带 token 的启动 URL",
+      "variant": "security"
+    },
+    {
+      "id": "web-browser",
+      "from": "web",
+      "to": "browser",
+      "label": "换 cookie 后跳转"
+    },
+    {
+      "id": "web-home",
+      "from": "web",
+      "to": "home",
+      "label": "读写 Profile、会话与日志"
+    },
+    {
+      "id": "web-agents",
+      "from": "web",
+      "to": "agents",
+      "label": "读取共享配置"
+    },
+    {
+      "id": "web-workspace",
+      "from": "web",
+      "to": "workspace",
+      "label": "空安装首次进入后创建",
+      "variant": "dashed"
+    },
+    {
+      "id": "web-model",
+      "from": "web",
+      "to": "model",
+      "label": "配置凭据后调用",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "启动 URL 是凭据",
+      "items": [
+        "?token= 属于本次进程；浏览器换取签名 cookie 后，地址回到不带 token 的根路径。",
+        "只在本机使用，不把带 token 的地址贴到聊天、文档、截图或 Issue。"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "边界与默认值",
+      "items": [
+        "默认只监听 127.0.0.1:3080；--host 通配地址会被拒绝，--port 0 由系统选择空闲端口。",
+        "关闭浏览器不结束进程；在启动它的终端按 Ctrl+C 才停止服务。"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "首次进入的实测",
+      "items": [
+        "隔离环境打开页面后出现 Default workspace 与空白 Session；未配置模型时 Send 按钮禁用。",
+        "随包指南称全新 Web UI 需先添加工作区，与本版本实测不同；此处按实际观察表述。"
+      ]
+    }
+  ]
+}

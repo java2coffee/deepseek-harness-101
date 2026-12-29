@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "DeepSeek Harness 功能概览",
+    "subtitle": "DSH 0.4.0-rc.1 · 按 Profile / Preset 组合的能力域",
+    "locale": "zh-CN",
+    "output": "imges/archify/feature-overview.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint",
+    "animation": "none",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 3
+  },
+  "components": [
+    {
+      "id": "web",
+      "type": "frontend",
+      "icon": "globe",
+      "label": "Web UI / 桌面端",
+      "sublabel": "交互界面",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "cli",
+      "type": "frontend",
+      "icon": "terminal",
+      "label": "CLI / SDK",
+      "sublabel": "命令行 · Python / TypeScript SDK",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "model",
+      "type": "external",
+      "icon": "cloud",
+      "label": "模型提供方",
+      "sublabel": "官方账号 / API · 第三方 · 自定义端点",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "tools",
+      "type": "backend",
+      "icon": "tool",
+      "label": "文件、命令与网络",
+      "sublabel": "读写 · Shell · 搜索 · 抓取",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "runtime",
+      "type": "backend",
+      "icon": "sync",
+      "label": "会话运行时",
+      "sublabel": "AgentLoop · 会话日志 · 工具调度",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "office",
+      "type": "backend",
+      "icon": "doc",
+      "label": "Office 与桌面操作",
+      "sublabel": "文档工具 · 自动电脑操作",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "extensions",
+      "type": "backend",
+      "icon": "bookmark",
+      "label": "扩展与外部接入",
+      "sublabel": "Skills · 插件 · MCP",
+      "row": 2,
+      "col": 0
+    },
+    {
+      "id": "team",
+      "type": "backend",
+      "icon": "bot",
+      "label": "子代理与团队",
+      "sublabel": "Subagent · Agent Teams",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "id": "schedule",
+      "type": "backend",
+      "icon": "clock",
+      "label": "自动化任务",
+      "sublabel": "Schedule 提醒 · 定时投递",
+      "row": 2,
+      "col": 2
+    }
+  ],
+  "connections": [
+    {
+      "id": "web-runtime",
+      "from": "web",
+      "to": "runtime",
+      "label": "提交任务",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cli-runtime",
+      "from": "cli",
+      "to": "runtime",
+      "label": "驱动会话"
+    },
+    {
+      "id": "runtime-model",
+      "from": "runtime",
+      "to": "model",
+      "label": "请求推理",
+      "variant": "emphasis"
+    },
+    {
+      "id": "model-runtime",
+      "from": "model",
+      "to": "runtime",
+      "label": "流式返回",
+      "variant": "dashed"
+    },
+    {
+      "id": "runtime-tools",
+      "from": "runtime",
+      "to": "tools",
+      "label": "经流水线调度",
+      "variant": "emphasis"
+    },
+    {
+      "id": "runtime-office",
+      "from": "runtime",
+      "to": "office",
+      "label": "按需调用"
+    },
+    {
+      "id": "extensions-runtime",
+      "from": "extensions",
+      "to": "runtime",
+      "label": "装配工具与服务",
+      "variant": "dashed"
+    },
+    {
+      "id": "runtime-team",
+      "from": "runtime",
+      "to": "team",
+      "label": "委派与协作"
+    },
+    {
+      "id": "schedule-runtime",
+      "from": "schedule",
+      "to": "runtime",
+      "label": "到期投递"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "读图边界",
+      "items": [
+        "这是 0.4.0-rc.1 的能力域概览，不是启动时的默认插件清单。",
+        "入口、工具、预设和平台支持由 Profile、Preset、插件、模型配置及操作系统共同决定。"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "图示关系",
+      "items": [
+        "Web UI、CLI 与 SDK 驱动同一套会话运行时。",
+        "扩展接入表示装配时贡献工具、服务或指令；Schedule 在到期时向会话投递提醒。"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "本次验证范围",
+      "items": [
+        "图中功能依据官方 0.4.0-rc.1 文档与随包源码整理。",
+        "本文实测涵盖版本命令、Web UI 启动与未配置凭据的首屏，未逐项执行全部能力。"
+      ]
+    }
+  ]
+}

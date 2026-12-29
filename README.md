@@ -12,6 +12,8 @@ DeepSeek Harness 101 是一套面向中文开发者的 DeepSeek Harness（DSH）
 
 项目地址：<https://github.com/java2coffee/deepseek-harness-101>
 
+在线教程：<https://java2coffee.github.io/deepseek-harness-101/>
+
 > 本项目是非官方社区教程，与 DeepSeek 官方没有隶属、合作或背书关系。DeepSeek Harness 的名称、界面与相关权利归其权利人所有。
 
 本教程不限定于 DeepSeek Harness 的某个特定版本。随着官方项目持续更新，部分界面、命令和配置可能发生变化。具体操作请结合各章节的验证环境与官方文档。
@@ -139,8 +141,9 @@ deepseek-harness-101/
 ├── assets/               # 架构图与学习路线图
 │   └── archify/          # Archify 原生 JSON 与交互 HTML
 ├── chapters/             # 六个模块、30 篇教程
-├── docs/evidence/        # 30 篇教程的脱敏实测记录
-├── scripts/              # 文档检查器与自动测试
+├── docs/                 # GitHub Pages 教程站点
+│   └── evidence/         # 30 篇教程的脱敏实测记录
+├── scripts/              # 文档检查器、Pages 构建脚本与自动测试
 ├── CHANGELOG.md          # 版本变更记录
 ├── CONTRIBUTING.md       # 贡献指南
 ├── LICENSE               # 教程内容：CC BY 4.0
@@ -151,6 +154,8 @@ deepseek-harness-101/
 ```
 
 每个章节拥有独立目录，正式图片位于该章的 `imges/` 目录（这是项目固定拼写，不是 `images`），需要独立代码的章节使用 `examples/`。章节内的图表在 `imges/archify/` 中保留原生 JSON、交互 HTML 与最终图片；项目级架构图与学习路线图的源文件位于 `assets/archify/`。
+
+GitHub Pages 站点由 `scripts/build_pages.py` 从 `README.md` 与 `chapters/` 生成到 `docs/`；章节正文仍以 `chapters/` 为唯一来源。修改章节或首页后，可以重新运行该脚本更新站点。
 
 仓库检查只依赖 Python 3.10+ 标准库；CI 使用 Python 3.12。在仓库根目录运行：
 

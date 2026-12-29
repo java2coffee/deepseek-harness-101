@@ -1,0 +1,21 @@
+<details class="chapter-details" open>
+  <summary>教程章节</summary>
+  <nav class="chapter-nav" aria-label="教程章节">
+    <p class="nav-home"><a href="{{ '/chapters/' | relative_url }}">完整章节目录</a></p>
+    {% for module in site.data.nav %}
+    <section class="nav-module">
+      <p class="nav-module-title"><a href="{{ module.url | relative_url }}">{{ module.title }}</a></p>
+      <ol class="nav-chapters">
+        {% for chapter in module.chapters %}
+        <li>
+          <a href="{{ chapter.url | relative_url }}"{% if page.url == chapter.url %} class="active" aria-current="page"{% endif %}>
+            <span class="nav-id">{{ chapter.id }}</span>
+            <span>{{ chapter.short | escape }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endfor %}
+  </nav>
+</details>

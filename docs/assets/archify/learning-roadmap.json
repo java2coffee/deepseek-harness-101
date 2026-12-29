@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "DeepSeek Harness 教程学习路线",
+    "subtitle": "按六个模块分组；模块一至四为主线，模块五、六为进阶方向",
+    "locale": "zh-CN",
+    "output": "assets/archify/learning-roadmap.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint",
+    "animation": "none",
+    "feedback_links": false
+  },
+  "layout": {
+    "direction": "down",
+    "nodeW": 168,
+    "gapX": 24,
+    "gapY": 28
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "label": "DSH 学习路线",
+      "sublabel": "先主线，后进阶"
+    },
+    {
+      "id": "m1",
+      "label": "模块一：DSH 快速入门",
+      "parent": "root",
+      "sublabel": "5 篇 · 主线"
+    },
+    {
+      "id": "m1_0",
+      "label": "认识 DSH",
+      "parent": "m1",
+      "sublabel": "DSH-101"
+    },
+    {
+      "id": "m1_1",
+      "label": "安装与启动",
+      "parent": "m1",
+      "sublabel": "DSH-102"
+    },
+    {
+      "id": "m1_2",
+      "label": "模型与凭据",
+      "parent": "m1",
+      "sublabel": "DSH-103"
+    },
+    {
+      "id": "m1_3",
+      "label": "工作区与会话",
+      "parent": "m1",
+      "sublabel": "DSH-104"
+    },
+    {
+      "id": "m1_4",
+      "label": "第一个代码任务",
+      "parent": "m1",
+      "sublabel": "DSH-105"
+    },
+    {
+      "id": "m2",
+      "label": "模块二：DSH 核心功能",
+      "parent": "root",
+      "sublabel": "6 篇 · 主线"
+    },
+    {
+      "id": "m2_0",
+      "label": "文件与代码上下文",
+      "parent": "m2",
+      "sublabel": "DSH-201"
+    },
+    {
+      "id": "m2_1",
+      "label": "Bash 与后台任务",
+      "parent": "m2",
+      "sublabel": "DSH-202"
+    },
+    {
+      "id": "m2_2",
+      "label": "计划、Goal 与待办",
+      "parent": "m2",
+      "sublabel": "DSH-203"
+    },
+    {
+      "id": "m2_3",
+      "label": "Subagent 与 Teams",
+      "parent": "m2",
+      "sublabel": "DSH-204"
+    },
+    {
+      "id": "m2_4",
+      "label": "联网、视觉与 Office",
+      "parent": "m2",
+      "sublabel": "DSH-205"
+    },
+    {
+      "id": "m2_5",
+      "label": "Schedule 自动化",
+      "parent": "m2",
+      "sublabel": "DSH-206"
+    },
+    {
+      "id": "m3",
+      "label": "模块三：DSH 扩展与定制",
+      "parent": "root",
+      "sublabel": "5 篇 · 主线"
+    },
+    {
+      "id": "m3_0",
+      "label": "插件管理",
+      "parent": "m3",
+      "sublabel": "DSH-301"
+    },
+    {
+      "id": "m3_1",
+      "label": "编写工具插件",
+      "parent": "m3",
+      "sublabel": "DSH-302"
+    },
+    {
+      "id": "m3_2",
+      "label": "Skills 与预设",
+      "parent": "m3",
+      "sublabel": "DSH-303"
+    },
+    {
+      "id": "m3_3",
+      "label": "MCP 扩展",
+      "parent": "m3",
+      "sublabel": "DSH-304"
+    },
+    {
+      "id": "m3_4",
+      "label": "自动电脑操作",
+      "parent": "m3",
+      "sublabel": "DSH-305"
+    },
+    {
+      "id": "m4",
+      "label": "模块四：DSH 项目实战",
+      "parent": "root",
+      "sublabel": "6 篇 · 主线"
+    },
+    {
+      "id": "m4_0",
+      "label": "缺陷修复",
+      "parent": "m4",
+      "sublabel": "DSH-401"
+    },
+    {
+      "id": "m4_1",
+      "label": "Agent Teams 重构",
+      "parent": "m4",
+      "sublabel": "DSH-402"
+    },
+    {
+      "id": "m4_2",
+      "label": "Office 周报",
+      "parent": "m4",
+      "sublabel": "DSH-403"
+    },
+    {
+      "id": "m4_3",
+      "label": "每日项目巡检",
+      "parent": "m4",
+      "sublabel": "DSH-404"
+    },
+    {
+      "id": "m4_4",
+      "label": "可安装插件包",
+      "parent": "m4",
+      "sublabel": "DSH-405"
+    },
+    {
+      "id": "m4_5",
+      "label": "Python SDK 流水线",
+      "parent": "m4",
+      "sublabel": "DSH-406"
+    },
+    {
+      "id": "m5",
+      "label": "模块五：技术架构与源码分析",
+      "parent": "root",
+      "sublabel": "5 篇 · 进阶 / 可选"
+    },
+    {
+      "id": "m5_0",
+      "label": "Cordis 与插件树",
+      "parent": "m5",
+      "sublabel": "DSH-501"
+    },
+    {
+      "id": "m5_1",
+      "label": "Agent Loop",
+      "parent": "m5",
+      "sublabel": "DSH-502"
+    },
+    {
+      "id": "m5_2",
+      "label": "工具流水线",
+      "parent": "m5",
+      "sublabel": "DSH-503"
+    },
+    {
+      "id": "m5_3",
+      "label": "会话日志与恢复",
+      "parent": "m5",
+      "sublabel": "DSH-504"
+    },
+    {
+      "id": "m5_4",
+      "label": "多智能体运行时",
+      "parent": "m5",
+      "sublabel": "DSH-505"
+    },
+    {
+      "id": "m6",
+      "label": "模块六：DSH 最佳实践",
+      "parent": "root",
+      "sublabel": "3 篇 · 进阶 / 可选"
+    },
+    {
+      "id": "m6_0",
+      "label": "项目上下文",
+      "parent": "m6",
+      "sublabel": "DSH-601"
+    },
+    {
+      "id": "m6_1",
+      "label": "模型与成本",
+      "parent": "m6",
+      "sublabel": "DSH-602"
+    },
+    {
+      "id": "m6_2",
+      "label": "安全与可复现交付",
+      "parent": "m6",
+      "sublabel": "DSH-603"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "主线",
+      "items": [
+        "模块一至模块四按编号顺序学习：安装启动 → 核心功能 → 扩展定制 → 项目实战。"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "进阶与可选",
+      "items": [
+        "模块五从 DSH-301、DSH-302 衔接，深入 Cordis 插件树与源码。",
+        "模块六可从 DSH-104、DSH-303 衔接，建立项目上下文、模型成本与安全规范。"
+      ]
+    }
+  ]
+}
