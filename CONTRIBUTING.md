@@ -61,7 +61,7 @@ python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
 
 ## 许可证与贡献许可
 
-本仓库按内容类型分别许可：教程内容采用 [CC BY 4.0](LICENSE)，脚本与示例代码采用 [MIT License](LICENSE-MIT)；范围说明见 [README.md](README.md#许可证)。除非贡献中明确声明其他条款，否则你提交的贡献按上述对应许可接收；请在提交时确认你有权按该许可提供这些内容。第三方内容仍遵循其原有许可，请注明来源与许可。
+本仓库按内容类型分别许可：教程内容采用 [CC BY 4.0](LICENSE)，脚本与示例代码采用 [MIT License](LICENSE-MIT)；范围说明见 [README.md](README.md#开源许可证)。除非贡献中明确声明其他条款，否则你提交的贡献按上述对应许可接收；请在提交时确认你有权按该许可提供这些内容。第三方内容仍遵循其原有许可，请注明来源与许可。
 
 ## 报告敏感信息
 

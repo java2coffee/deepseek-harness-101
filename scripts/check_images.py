@@ -160,6 +160,41 @@ def validate_archify_pair(chapter: Path, output: Path, root: Path) -> list[str]:
     return errors
 
 
+def validate_project_archify_assets(root: Path, errors: list[str]) -> None:
+    """Validate project-level Archify sources under assets/archify."""
+    assets = root / "assets"
+    archive = assets / "archify"
+    if not archive.is_dir():
+        return
+    for source in sorted(archive.glob("*.json")):
+        try:
+            data = json.loads(read_text(source))
+        except (OSError, json.JSONDecodeError) as error:
+            errors.append(f"{rel_posix(source, root)}: Archify 源文件 JSON 无效：{error}")
+            continue
+        if not isinstance(data, dict) or "diagram_type" not in data:
+            continue
+        stem = source.stem
+        if data.get("diagram_type") not in ARCHIFY_TYPES:
+            errors.append(f"{rel_posix(source, root)}: Archify 源文件缺少受支持的 diagram_type")
+        meta = data.get("meta")
+        if not isinstance(meta, dict) or not meta.get("title") or not meta.get("output"):
+            errors.append(f"{rel_posix(source, root)}: Archify 源文件缺少 meta.title 或 meta.output")
+        elif not str(meta["output"]).endswith(f"assets/archify/{stem}.html"):
+            errors.append(
+                f"{rel_posix(source, root)}: meta.output 未指向同 stem 的 assets/archify/{stem}.html"
+            )
+        html = archive / f"{stem}.html"
+        if not html.is_file():
+            errors.append(f"{rel_posix(source, root)}: 缺少对应的 Archify HTML（assets/archify/{stem}.html）")
+        else:
+            html_text = read_text(html).lower()
+            if "<html" not in html_text or "</html>" not in html_text or "archify" not in html_text:
+                errors.append(f"{rel_posix(html, root)}: 不是可识别的 Archify HTML 交付物")
+        if not any((assets / f"{stem}{suffix}").is_file() for suffix in (".svg", ".png")):
+            errors.append(f"{rel_posix(source, root)}: 缺少对应的最终图片 assets/{stem}.svg 或 .png")
+
+
 def run(root: Path) -> list[str]:
     root = root.resolve()
     errors: list[str] = []
@@ -268,6 +303,9 @@ def run(root: Path) -> list[str]:
                     errors.append(f"{rel_posix(source, root)}: meta.output 未指向同 stem 的 imges/archify HTML")
             if not any((imges / f"{stem}{suffix}").is_file() for suffix in (".svg", ".png")):
                 errors.append(f"{rel_posix(source, root)}: 缺少对应的最终图片 imges/{stem}.svg 或 .png")
+
+    # 3b. Validate project-level Archify source/HTML/output pairs under assets/.
+    validate_project_archify_assets(root, errors)
 
     # 4. Completed chapters need at least two valid, distinct images.
     for row in rows:

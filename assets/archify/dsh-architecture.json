@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "DeepSeek Harness 总体技术架构",
+    "subtitle": "Cordis 插件树 · 入口、装配、核心服务、能力插件与执行边界",
+    "locale": "zh-CN",
+    "output": "assets/archify/dsh-architecture.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint",
+    "animation": "none",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 5
+  },
+  "components": [
+    {
+      "id": "webdesktop",
+      "type": "frontend",
+      "icon": "globe",
+      "label": "Web UI / Desktop",
+      "sublabel": "web / desktop profile",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "cli",
+      "type": "frontend",
+      "icon": "terminal",
+      "label": "CLI / headless",
+      "sublabel": "按 profile 启动",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "acp",
+      "type": "external",
+      "icon": "gateway",
+      "label": "ACP",
+      "sublabel": "acp profile · stdio JSON-RPC",
+      "row": 0,
+      "col": 3
+    },
+    {
+      "id": "sdk",
+      "type": "external",
+      "icon": "server",
+      "label": "Python SDK",
+      "sublabel": "sdk profile · 打包 dsh 运行时",
+      "row": 0,
+      "col": 4
+    },
+    {
+      "id": "profile",
+      "type": "backend",
+      "icon": "bookmark",
+      "label": "Profile / Bundle / Patch",
+      "sublabel": "分层叠加配置行",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "cordis",
+      "type": "backend",
+      "icon": "gateway",
+      "label": "Cordis 插件框架",
+      "sublabel": "服务 · 类型化事件 · 可逆副作用",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "agentloop",
+      "type": "backend",
+      "icon": "sync",
+      "label": "Agent Loop",
+      "sublabel": "Turn / Step · 默认驱动器",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "registry",
+      "type": "backend",
+      "icon": "briefcase",
+      "label": "Agent Registry",
+      "sublabel": "ctx.agents · 活跃 Agent",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "session",
+      "type": "database",
+      "icon": "database",
+      "label": "Session 日志",
+      "sublabel": "ctx.sessions · 追加事件",
+      "row": 1,
+      "col": 3
+    },
+    {
+      "id": "systemprompt",
+      "type": "backend",
+      "icon": "doc",
+      "label": "System Prompt",
+      "sublabel": "提示词片段与工具 schema",
+      "row": 2,
+      "col": 3
+    },
+    {
+      "id": "tools",
+      "type": "backend",
+      "icon": "tool",
+      "label": "Tools",
+      "sublabel": "作用域注册表 · 执行流水线",
+      "row": 2,
+      "col": 2
+    },
+    {
+      "id": "llm",
+      "type": "backend",
+      "icon": "cloud",
+      "label": "LLM Adapter",
+      "sublabel": "ctx.llm · 官方 / 第三方 / 自定义",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "id": "filebash",
+      "type": "backend",
+      "icon": "edit",
+      "label": "文件操作与 Bash",
+      "sublabel": "read / edit / apply_patch · job_*",
+      "row": 2,
+      "col": 0
+    },
+    {
+      "id": "schedule",
+      "type": "backend",
+      "icon": "clock",
+      "label": "Schedule",
+      "sublabel": "定时指令 · 投递到会话",
+      "row": 3,
+      "col": 3
+    },
+    {
+      "id": "permission",
+      "type": "security",
+      "icon": "key",
+      "label": "权限预设",
+      "sublabel": "沙箱模式 + 审批策略",
+      "row": 3,
+      "col": 0
+    },
+    {
+      "id": "approval",
+      "type": "security",
+      "icon": "eye",
+      "label": "审批",
+      "sublabel": "ask / never · 一次性决定",
+      "row": 3,
+      "col": 1
+    },
+    {
+      "id": "sandbox",
+      "type": "security",
+      "icon": "lock",
+      "label": "沙箱",
+      "sublabel": "文件与进程隔离 · 失败关闭",
+      "row": 3,
+      "col": 2
+    },
+    {
+      "id": "skillsmcp",
+      "type": "backend",
+      "icon": "star",
+      "label": "Skills 与 MCP",
+      "sublabel": "复用流程 · 外部工具/资源",
+      "row": 2,
+      "col": 4
+    },
+    {
+      "id": "subagent",
+      "type": "backend",
+      "icon": "bot",
+      "label": "Subagent 与 Agent Teams",
+      "sublabel": "成员树 · 共享任务板",
+      "row": 1,
+      "col": 4
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "access",
+      "kind": "region",
+      "label": "接入与 Profile 装配",
+      "wraps": [
+        "profile",
+        "webdesktop",
+        "cli",
+        "acp",
+        "sdk"
+      ]
+    },
+    {
+      "id": "runtime",
+      "kind": "region",
+      "label": "DSH 运行时 · 一切皆插件（无特权内核）",
+      "wraps": [
+        "cordis",
+        "agentloop",
+        "registry",
+        "session",
+        "systemprompt",
+        "tools",
+        "llm",
+        "filebash",
+        "schedule",
+        "permission",
+        "approval",
+        "sandbox",
+        "skillsmcp",
+        "subagent"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "webdesktop",
+      "to": "profile",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "cli",
+      "to": "profile"
+    },
+    {
+      "id": "e3",
+      "from": "acp",
+      "to": "profile"
+    },
+    {
+      "id": "e4",
+      "from": "sdk",
+      "to": "profile"
+    },
+    {
+      "id": "e5",
+      "from": "profile",
+      "to": "cordis",
+      "label": "按层装配",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "registry",
+      "to": "agentloop",
+      "label": "创建 / 恢复 / fork"
+    },
+    {
+      "id": "e7",
+      "from": "agentloop",
+      "to": "session",
+      "label": "追加事件 / 派生历史",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e8",
+      "from": "agentloop",
+      "to": "systemprompt",
+      "label": "组装提示词与工具 schema"
+    },
+    {
+      "id": "e9",
+      "from": "agentloop",
+      "to": "tools",
+      "label": "执行工具批次",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e10",
+      "from": "agentloop",
+      "to": "llm",
+      "label": "llm/stream",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e11",
+      "from": "tools",
+      "to": "approval",
+      "label": "ask 时请求决定",
+      "variant": "security"
+    },
+    {
+      "id": "e12",
+      "from": "tools",
+      "to": "sandbox",
+      "label": "受限文件 / 进程调用",
+      "variant": "security"
+    },
+    {
+      "id": "e13",
+      "from": "permission",
+      "to": "approval",
+      "label": "绑定审批策略"
+    },
+    {
+      "id": "e15",
+      "from": "subagent",
+      "to": "session",
+      "label": "子会话与任务事件",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "没有特权内核",
+      "items": [
+        "Cordis 向插件提供共享上下文、类型化事件与可逆副作用。",
+        "模型适配器、工具注册表、会话日志和 Agent Loop 都是可替换插件，卸载时撤销其注册。"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Profile、Bundle 与 Patch",
+      "items": [
+        "生效配置在空根上按 profile bundles、profile patch、home patch、--patch overlay 顺序叠加。",
+        "后层按行胜出，并整行替换 config；最终插件树以 dsh --profile <name> --dump-config 为准。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "读图边界",
+      "items": [
+        "分组表示职责与插件归属，箭头只标注已核对的装配或服务关系，不表示严格调用顺序。",
+        "权限预设同时设置沙箱模式与审批策略；界面、命令和配置随官方版本演进，具体操作以各章验证环境与官方文档为准。"
+      ]
+    }
+  ]
+}

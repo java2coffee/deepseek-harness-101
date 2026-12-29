@@ -192,6 +192,38 @@ def complete_chapter(
     return chapter
 
 
+def add_project_archify_assets(
+    root: Path,
+    *,
+    with_html: bool = True,
+    with_final_image: bool = True,
+    output: str = "assets/archify/diagram.html",
+) -> None:
+    assets = root / "assets"
+    archive = assets / "archify"
+    archive.mkdir(parents=True, exist_ok=True)
+    source = {
+        "schema_version": 1,
+        "diagram_type": "architecture",
+        "meta": {"title": "测试项目级架构", "output": output},
+        "layout": {"mode": "grid"},
+        "components": [],
+    }
+    (archive / "diagram.json").write_text(json.dumps(source, ensure_ascii=False), encoding="utf-8")
+    if with_html:
+        (archive / "diagram.html").write_text(
+            "<!doctype html><html><body>Archify test artifact</body></html>\n",
+            encoding="utf-8",
+        )
+    if with_final_image:
+        (assets / "diagram.svg").write_text(SVG, encoding="utf-8")
+        readme = root / "README.md"
+        readme.write_text(
+            readme.read_text(encoding="utf-8") + "\n![项目级图表](assets/diagram.svg)\n",
+            encoding="utf-8",
+        )
+
+
 class CheckFixtureTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
@@ -316,6 +348,22 @@ class CheckFixtureTests(unittest.TestCase):
         source_path.write_text(json.dumps(source, ensure_ascii=False), encoding="utf-8")
         errors = check_images.run(self.root)
         self.assertTrue(any("diagram_type" in error for error in errors))
+        self.assertTrue(any("meta.output" in error for error in errors))
+
+    def test_project_archify_assets_are_paired(self) -> None:
+        add_project_archify_assets(self.root)
+        self.assertEqual(check_images.run(self.root), [])
+
+    def test_project_archify_assets_require_html_and_final_image(self) -> None:
+        add_project_archify_assets(self.root, with_html=False)
+        (self.root / "assets" / "diagram.svg").unlink()
+        errors = check_images.run(self.root)
+        self.assertTrue(any("缺少对应的 Archify HTML" in error for error in errors))
+        self.assertTrue(any("缺少对应的最终图片" in error for error in errors))
+
+    def test_project_archify_source_requires_output_target(self) -> None:
+        add_project_archify_assets(self.root, output="elsewhere.html")
+        errors = check_images.run(self.root)
         self.assertTrue(any("meta.output" in error for error in errors))
 
     def test_broken_local_link_and_anchor_are_reported(self) -> None:

@@ -50,4 +50,4 @@
 - 六个模块共 30 篇均已通过独立质量验收并标为 READY；没有仅停留在规划的章节。
 - DSH-104、DSH-105、DSH-201 至 DSH-206 与新增 19 章的模型侧大多使用脚本化受控测试模型，验证的是 DSH 的界面、工具、沙箱、审批、协作、调度、持久化或渲染流程，不代表真实模型的能力或输出质量。各章只做了自己声明的部分验证，具体边界见正文与公开证据。
 - DSH-406 实际安装 PyPI `deepseek-harness-sdk 0.3.0rc2` 与 runtime `0.3.0rc2`，请求协议、会话格式和权限证据均按该版本的实测记录，与 `0.4.0-rc.1` 文档基线的差异在章内单独说明，未把 0.4.0-rc.1 的描述当作已在该 SDK 上验证。
-- 教程内容采用 CC BY 4.0，脚本与示例代码采用 MIT License，代码版权持有人为 `java2coffee`；详见 [README.md](README.md#许可证)。第三方内容说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 教程内容采用 CC BY 4.0，脚本与示例代码采用 MIT License，代码版权持有人为 `java2coffee`；详见 [README.md](README.md#开源许可证)。第三方内容说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
