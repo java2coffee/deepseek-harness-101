@@ -41,7 +41,11 @@ DSH 要处理的不是“能否发出一次模型请求”，而是模型进入�
 
 ### AI 工程范式的三次跃迁
 
-来源页面用三个阶段概括 AI 工程关注点的变化，并分别标注为 2023–2024 年、2025 年和 2026 年及以后：
+要理解 Harness 为何重要，需要先看清楚我们是怎么一步步走到这里的：
+
+![AI 工程范式的三次跃迁：提示词工程、上下文工程与驾驭工程](imges/java2coffee-3-engineering-route.png)
+
+*图 2：AI 工程范式的三次跃迁。图中三阶段划分与年份来自[菜鸟教程页面](https://www.runoob.com/deepseek-harness/deepseek-harness-intro.html)的第三方归纳，不是 DSH 官方术语；本图用于呈现该观点。*
 
 | 阶段 | 核心问题 | 优化对象 | 交互方式 |
 | --- | --- | --- | --- |
@@ -53,11 +57,11 @@ DSH 要处理的不是“能否发出一次模型请求”，而是模型进入�
 
 ### 主要能力
 
-图 2 按官方说明整理能力域：中心是会话运行时，外围是入口、模型、工具、文档与桌面操作、扩展、协作和自动化。
+图 3 按官方说明整理能力域：中心是会话运行时，外围是入口、模型、工具、文档与桌面操作、扩展、协作和自动化。
 
-![DeepSeek Harness 功能概览：以会话运行时为中心的能力域](imges/feature-overview.svg)
+![DeepSeek Harness 功能概览：以会话运行时为中心的能力域](imges/java2coffee-feature-overview.png)
 
-*图 2：DeepSeek Harness 功能概览。连线表示能力关系，不表示调用顺序，也不表示每个 Profile 都会启用全部节点。图表源：[JSON](imges/archify/feature-overview.json)｜[样式覆盖 CSS](imges/archify/theme-override.css)｜[Archify HTML 源（本地打开可交互）](imges/archify/feature-overview.html)。*
+*图 3：DeepSeek Harness 功能概览。连线表示能力关系，不表示调用顺序，也不表示每个 Profile 都会启用全部节点。图表源：[JSON](imges/archify/feature-overview.json)｜[样式覆盖 CSS](imges/archify/theme-override.css)｜[Archify HTML 源（本地打开可交互）](imges/archify/feature-overview.html)。*
 
 主要功能包括：多入口的工作区与会话、可切换的模型提供方、文件/搜索/命令/网页/图像工具、计划与待办、Subagent 与 Agent Teams、Skills（技能）/插件/MCP、Office 文档工具、自动电脑操作，以及 Web Profile 的 Schedule 提醒。
 
@@ -79,7 +83,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 ![DSH 模式菜单截图：可见标准模式、PTC 模式、极简模式与创造模式](imges/java2coffee-web-modes.png)
 
-*图 3：模式菜单截图。*
+*图 4：模式菜单截图。*
 
 ### 典型场景
 
@@ -95,7 +99,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 ![Cordis 内核与外围插件：模型、工具、会话、界面、沙箱、AgentLoop 以及存储、调度与技能](imges/java2coffee-cordis-architecture.png)
 
-*图 4：Cordis 架构示意图。*
+*图 5：Cordis 架构示意图。*
 
 **Profile 与 Bundle 分层装配。** Profile 是 DSH home 中的具名组装，保存组合包列表和用户 patch；Bundle 是携带 patch 的 Cordis 配置分发单元。启动后有哪些工具、适配器和策略，取决于这些层如何叠加。需要审查一次启动的实际组合时，可运行 `dsh --profile web --dump-config`；官方文档说明，打印出的任何条目都可以由自己的 patch 替换。
 
@@ -133,7 +137,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 ## 技术原理
 
-官方文档在描述 AgentLoop 时，先给出两个执行单位：一个 **Step** 是一次模型请求加上它调用的工具；一个 **Turn** 从 `turn/start` 开始，到 `turn/end` 结束，可以包含零个或多个 Step。AgentLoop 是推进轮次的默认驱动器。下面先展开关键路径；图 5 与读图说明见[下节“技术图表”](#技术图表)。
+官方文档在描述 AgentLoop 时，先给出两个执行单位：一个 **Step** 是一次模型请求加上它调用的工具；一个 **Turn** 从 `turn/start` 开始，到 `turn/end` 结束，可以包含零个或多个 Step。AgentLoop 是推进轮次的默认驱动器。下面先展开关键路径；图 6 与读图说明见[下节“技术图表”](#技术图表)。
 
 1. **开启并领取。** 默认驱动器（Driver）先记录 `turn/start`，再领取待处理的下一步输入和一条排队消息。
 2. **组装并进入 Step。** 捕获模型选择与 ToolStep，组装系统提示和工具 schema，经 `agent/pre-step` 瀑布式事件（waterfall）决定是否接纳输入，再记录 `step/start`。
@@ -143,17 +147,17 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 审批只决定这次询问是否放行，并不取消守卫与沙箱约束；未获允许的调用会跳过工具主体，拒绝结果仍沿工具结果链路回到会话。
 
-这些事件名并不属于同一种东西。官方架构文档把它们分为会话事件、Agent 事件和能力事件三个域：例如，`turn/*`、`step/*`、`request/header`、`request/context`、`system/message`、`user/message`、`assistant/message`、`assistant/attempt` 和 `tool/*` 等是持久会话事件；`agent/pre-step`、`agent/request`、`agent/request-finish`、`llm/stream` 及工具流水线的 waterfall 属于运行时扩展点，`agent/status`、`agent/assistant-stream` 等属于实时状态或流事件。图 5 把它们放在同一条源码轨上，只为标明关键节点，不表示它们都会写入会话日志。
+这些事件名并不属于同一种东西。官方架构文档把它们分为会话事件、Agent 事件和能力事件三个域：例如，`turn/*`、`step/*`、`request/header`、`request/context`、`system/message`、`user/message`、`assistant/message`、`assistant/attempt` 和 `tool/*` 等是持久会话事件；`agent/pre-step`、`agent/request`、`agent/request-finish`、`llm/stream` 及工具流水线的 waterfall 属于运行时扩展点，`agent/status`、`agent/assistant-stream` 等属于实时状态或流事件。图 6 把它们放在同一条源码轨上，只为标明关键节点，不表示它们都会写入会话日志。
 
 需要可回放的文本记录时，应读取 `session/event`；`agent/*` 更适合观察和拦截正在发生的工作。这也是“模型可见即已记录”的工程含义：新的模型可见输入需要对应会话事件，不能只存在于实时回调里。
 
-图 5 只保留关键路径。`agent/pre-step` 对首批输入的拒绝导致零 Step 的 Turn 关闭、请求失败与重试、上下文压缩、取消和错误恢复等分支没有展开。
+图 6 只保留关键路径。`agent/pre-step` 对首批输入的拒绝导致零 Step 的 Turn 关闭、请求失败与重试、上下文压缩、取消和错误恢复等分支没有展开。
 
 ## 技术图表
 
-![DeepSeek Harness 整体工作流程图：上下两条轨道分别概括概念流程与 AgentLoop 源码级关键路径，每条轨道按列自上而下排列](imges/overall-workflow.svg)
+![DeepSeek Harness 整体工作流程图：上下两条轨道分别概括概念流程与 AgentLoop 源码级关键路径，每条轨道按列自上而下排列](imges/java2coffee-overall-workflow.png)
 
-*图 5：DeepSeek Harness 整体工作流程。上轨从用户与任务视角概括行为，下轨从 AgentLoop 的事件与 Step 视角描述关键路径。图表源：[JSON](imges/archify/overall-workflow.json)｜[样式覆盖 CSS](imges/archify/theme-override.css)｜[Archify HTML 源（本地打开可交互）](imges/archify/overall-workflow.html)。*
+*图 6：DeepSeek Harness 整体工作流程。上轨从用户与任务视角概括行为，下轨从 AgentLoop 的事件与 Step 视角描述关键路径。图表源：[JSON](imges/archify/overall-workflow.json)｜[样式覆盖 CSS](imges/archify/theme-override.css)｜[Archify HTML 源（本地打开可交互）](imges/archify/overall-workflow.html)。*
 
 读图时先确认轨道，再顺着箭头读条件。每条轨道的六个阶段按列自上而下排布：从左上角开始，读完当前列再进入右侧下一列，节点内的 01–06 标出阶段顺序。上轨是任务概念流程，可以跳过行动直接回答，也可以在检查后回到“决定下一步”，一个任务还可能跨多个 Turn；下轨是一个 Turn 内可重复的 Step 关键路径。两轨之间没有跨轨箭头，因为它们不是互相调用的组件，而是同一类工作的两种抽象。一个概念步骤可能对应多次模型请求、工具执行和审批，不能与源码节点一一等同。实线标出主干，虚线标出条件分支与回环。
 

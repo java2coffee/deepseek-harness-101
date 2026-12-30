@@ -61,7 +61,7 @@
 | DSH-602 | 最佳实践 | [模型与成本策略：主模型、辅助模型、推理等级与数据边界](chapters/06-best-practices/02-models-and-cost/README.md) | `chapters/06-best-practices/02-models-and-cost` | DSH-103、DSH-301 | 2 | 有 | READY |
 | DSH-603 | 最佳实践 | [安全与可复现交付：权限、沙箱、凭据和验收证据](chapters/06-best-practices/03-security-and-reproducibility/README.md) | `chapters/06-best-practices/03-security-and-reproducibility` | DSH-105、DSH-401、DSH-602 | 2 | 有 | READY |
 
-当前规模：**30 篇 READY 文章、30 个独立章节目录、30 个独立 `imges/` 目录、18 个 `examples/` 目录、61 项下限配图计划**。实际交付 108 张章节配图：模块一 21 张（含 4 张 Archify 图表）、模块二 18 张、模块三 13 张、模块四 25 张、模块五 19 张、模块六 12 张。DSH-301 至 DSH-305、DSH-401 至 DSH-406 与 DSH-601 至 DSH-603 共新增 69 张真实界面/工具详情局部裁切截图；DSH-501 至 DSH-505 无 `examples/`。
+当前规模：**30 篇 READY 文章、30 个独立章节目录、30 个独立 `imges/` 目录、18 个 `examples/` 目录、61 项下限配图计划**。实际交付 109 张章节配图：模块一 22 张（含 4 张 Archify 图表）、模块二 18 张、模块三 13 张、模块四 25 张、模块五 19 张、模块六 12 张。DSH-301 至 DSH-305、DSH-401 至 DSH-406 与 DSH-601 至 DSH-603 共新增 69 张真实界面/工具详情局部裁切截图；DSH-501 至 DSH-505 无 `examples/`。
 
 ## 发布与推进原则
 

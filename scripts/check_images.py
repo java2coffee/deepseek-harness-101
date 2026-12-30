@@ -39,6 +39,7 @@ ARCHIFY_TYPES = {
     "timeline",
     "waterfall",
 }
+ARCHIFY_OUTPUT_PREFIXES = ("", "java2coffee-")
 
 
 def validate_png(data: bytes) -> tuple[bool, str]:
@@ -148,8 +149,12 @@ def chapter_dir_for(markdown: Path, root: Path) -> Path | None:
 
 def validate_archify_pair(chapter: Path, output: Path, root: Path) -> list[str]:
     errors: list[str] = []
-    stem = output.stem
     archive = chapter / "imges" / "archify"
+    stem = output.stem
+    if stem.startswith("java2coffee-"):
+        canonical_stem = stem.removeprefix("java2coffee-")
+        if (archive / f"{canonical_stem}.json").is_file():
+            stem = canonical_stem
     source = archive / f"{stem}.json"
     html = archive / f"{stem}.html"
     location = rel_posix(chapter, root)
@@ -158,6 +163,16 @@ def validate_archify_pair(chapter: Path, output: Path, root: Path) -> list[str]:
     if not html.is_file():
         errors.append(f"{location}: 图表 {output.name} 缺少 Archify HTML imges/archify/{stem}.html")
     return errors
+
+
+def final_image_candidates(directory: Path, stem: str) -> list[Path]:
+    """Return canonical or java2coffee-prefixed exports for an Archify source."""
+    return [
+        directory / f"{prefix}{stem}{suffix}"
+        for prefix in ARCHIFY_OUTPUT_PREFIXES
+        for suffix in (".svg", ".png")
+        if (directory / f"{prefix}{stem}{suffix}").is_file()
+    ]
 
 
 def validate_project_archify_assets(root: Path, errors: list[str]) -> None:
@@ -191,8 +206,11 @@ def validate_project_archify_assets(root: Path, errors: list[str]) -> None:
             html_text = read_text(html).lower()
             if "<html" not in html_text or "</html>" not in html_text or "archify" not in html_text:
                 errors.append(f"{rel_posix(html, root)}: 不是可识别的 Archify HTML 交付物")
-        if not any((assets / f"{stem}{suffix}").is_file() for suffix in (".svg", ".png")):
-            errors.append(f"{rel_posix(source, root)}: 缺少对应的最终图片 assets/{stem}.svg 或 .png")
+        if not final_image_candidates(assets, stem):
+            errors.append(
+                f"{rel_posix(source, root)}: 缺少对应的最终图片 assets/{stem}.svg/.png "
+                f"或同基名的 java2coffee-{stem}.svg/.png"
+            )
 
 
 def run(root: Path) -> list[str]:
@@ -301,8 +319,11 @@ def run(root: Path) -> list[str]:
             if isinstance(data.get("meta"), dict) and data["meta"].get("output"):
                 if not str(data["meta"]["output"]).endswith(f"imges/archify/{stem}.html"):
                     errors.append(f"{rel_posix(source, root)}: meta.output 未指向同 stem 的 imges/archify HTML")
-            if not any((imges / f"{stem}{suffix}").is_file() for suffix in (".svg", ".png")):
-                errors.append(f"{rel_posix(source, root)}: 缺少对应的最终图片 imges/{stem}.svg 或 .png")
+            if not final_image_candidates(imges, stem):
+                errors.append(
+                    f"{rel_posix(source, root)}: 缺少对应的最终图片 imges/{stem}.svg/.png "
+                    f"或 imges/java2coffee-{stem}.svg/.png"
+                )
 
     # 3b. Validate project-level Archify source/HTML/output pairs under assets/.
     validate_project_archify_assets(root, errors)

@@ -391,6 +391,39 @@ class CheckFixtureTests(unittest.TestCase):
         self.assertTrue(any("diagram_type" in error for error in errors))
         self.assertTrue(any("meta.output" in error for error in errors))
 
+    def test_archify_accepts_branded_final_image(self) -> None:
+        chapter = complete_chapter(self.root)
+        (chapter / "imges" / "diagram.svg").unlink()
+        (chapter / "imges" / "java2coffee-diagram.png").write_bytes(PNG)
+        readme = chapter / "README.md"
+        readme.write_text(
+            readme.read_text(encoding="utf-8").replace("imges/diagram.svg", "imges/java2coffee-diagram.png"),
+            encoding="utf-8",
+        )
+        self.assertEqual(check_images.run(self.root), [])
+
+    def test_archify_accepts_branded_final_svg(self) -> None:
+        chapter = complete_chapter(self.root)
+        (chapter / "imges" / "diagram.svg").rename(chapter / "imges" / "java2coffee-diagram.svg")
+        readme = chapter / "README.md"
+        readme.write_text(
+            readme.read_text(encoding="utf-8").replace("imges/diagram.svg", "imges/java2coffee-diagram.svg"),
+            encoding="utf-8",
+        )
+        self.assertEqual(check_images.run(self.root), [])
+
+    def test_archify_rejects_unrecognized_final_image_prefix(self) -> None:
+        chapter = complete_chapter(self.root)
+        (chapter / "imges" / "diagram.svg").unlink()
+        (chapter / "imges" / "other-diagram.png").write_bytes(PNG)
+        readme = chapter / "README.md"
+        readme.write_text(
+            readme.read_text(encoding="utf-8").replace("imges/diagram.svg", "imges/other-diagram.png"),
+            encoding="utf-8",
+        )
+        errors = check_images.run(self.root)
+        self.assertTrue(any("缺少对应的最终图片" in error for error in errors))
+
     def test_project_archify_assets_are_paired(self) -> None:
         add_project_archify_assets(self.root)
         self.assertEqual(check_images.run(self.root), [])
