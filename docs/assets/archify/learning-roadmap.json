@@ -27,7 +27,7 @@
       "id": "m1",
       "label": "模块一：DSH 快速入门",
       "parent": "root",
-      "sublabel": "4 篇 · 主线"
+      "sublabel": "5 篇 · 主线"
     },
     {
       "id": "m1_0",
@@ -52,6 +52,12 @@
       "label": "模型与凭据",
       "parent": "m1",
       "sublabel": "DSH-104"
+    },
+    {
+      "id": "m1_4",
+      "label": "Python SDK",
+      "parent": "m1",
+      "sublabel": "DSH-105"
     },
     {
       "id": "m2",

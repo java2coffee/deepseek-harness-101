@@ -18,6 +18,10 @@ DeepSeek Harness 可以使用 DeepSeek 官方的配置，也可以使用第三�
 
 ## 核心内容
 
+![DSH Model Configuration](imges/java2coffee-dsh-model-config.png)
+
+*图 0：DeepSeek Harness 模型配置概览。概括 DeepSeek 官方、目录提供方与自定义提供方，以及保存配置、选择模型、开始会话的流程；具体字段与排错以正文为准。*
+
 ### 提供方类型
 
 | 提供方类型 | 是什么 | 凭据要求 | 适用场景 |
@@ -219,4 +223,4 @@ Provider ID 是永久的，因为请求、已保存会话、模型默认值和�
 
 ## 章节导航
 
-[← 上一篇](../03-dsh-desktop-usage/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../../02-core/01-files-and-code-context/README.md)
+[← 上一篇](../03-dsh-desktop-usage/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../05-dsh-python-sdk/README.md)

@@ -27,6 +27,12 @@
         "short": "模型配置",
         "title": "模型配置：DeepSeek、目录提供方与自定义提供方",
         "url": "/chapters/01-quick-start/04-configure-models/"
+      },
+      {
+        "id": "DSH-105",
+        "short": "DSH Python SDK",
+        "title": "DSH Python SDK：安装、运行与隔离边界",
+        "url": "/chapters/01-quick-start/05-dsh-python-sdk/"
       }
     ]
   },

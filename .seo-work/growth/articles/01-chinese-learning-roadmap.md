@@ -7,7 +7,7 @@
 
 很多人第一次接触 DeepSeek Harness（以下简称 DSH），会遇到两个问题：入口不止一个，相关功能又横跨安装、工具、插件、MCP、自动化、项目实战和源码架构。只看单篇文章，容易知道某个功能怎么点，却不知道下一步该学什么。
 
-DeepSeek Harness 101 把这个学习过程整理成了 6 个模块、29 篇中文图文教程。下面按项目实际目录，说明适合谁、从哪里开始、每一阶段能解决什么问题。
+DeepSeek Harness 101 把这个学习过程整理成了 6 个模块、30 篇中文图文教程。下面按项目实际目录，说明适合谁、从哪里开始、每一阶段能解决什么问题。
 
 ## 一、先确认：这套教程讲什么
 
@@ -21,7 +21,7 @@ DeepSeek Harness 101 只讨论 DSH 本身：入口、功能、扩展方式、项
 
 | 模块 | 篇数 | 学习目标 | 入口 |
 | --- | ---: | --- | --- |
-| 模块一：DSH 快速入门 | 4 | 运行 Web UI、配置模型、完成桌面版实战任务 | [DSH-101](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/01-what-is-dsh/) |
+| 模块一：DSH 快速入门 | 5 | 运行 Web UI、配置模型、完成桌面版实战任务、使用 Python SDK | [DSH-101](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/01-what-is-dsh/) |
 | 模块二：DSH 核心功能 | 6 | 文件工具、Bash 与后台任务、计划/Goal、Subagent/Agent Teams、网页/图像/Office、Schedule | [DSH-201](https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/01-files-and-code-context/) |
 | 模块三：DSH 扩展与定制 | 5 | Profile/Bundle/插件、工具插件开发、Skills/预设、MCP、自动电脑操作 | [DSH-301](https://java2coffee.github.io/deepseek-harness-101/chapters/03-extension/01-profiles-and-plugin-management/) |
 | 模块四：DSH 项目实战 | 6 | 缺陷修复、团队重构、Office 周报、定时巡检、可安装插件包、Python SDK 流水线 | [DSH-401](https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/01-bugfix-and-regression/) |
@@ -39,8 +39,9 @@ DeepSeek Harness 101 只讨论 DSH 本身：入口、功能、扩展方式、项
 - 安装与首次启动；
 - 桌面版界面、首次配置与实战任务；
 - 模型路由、凭据和模型选择；
+- 在 Python 程序里安装、调用和隔离 Python SDK。
 
-对应章节：[DSH-102 安装与首次启动](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/02-install-and-launch/)、[DSH-103 桌面版使用](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/03-dsh-desktop-usage/)、[DSH-104 模型配置](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/04-configure-models/)。
+对应章节：[DSH-102 安装与首次启动](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/02-install-and-launch/)、[DSH-103 桌面版使用](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/03-dsh-desktop-usage/)、[DSH-104 模型配置](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/04-configure-models/)、[DSH-105 Python SDK](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/05-dsh-python-sdk/)。
 
 ### 2. 再掌握核心工作方式
 
@@ -75,7 +76,7 @@ DeepSeek Harness 101 只讨论 DSH 本身：入口、功能、扩展方式、项
 
 如果目标是自动化与项目交付，可以按这条路径阅读：
 
-`DSH-101` 至 `DSH-104` → `DSH-201`、`DSH-202`、`DSH-206` → `DSH-304`、`DSH-305` → `DSH-402`、`DSH-403`、`DSH-404`、`DSH-406` → `DSH-602`、`DSH-603`。
+`DSH-101` 至 `DSH-105` → `DSH-201`、`DSH-202`、`DSH-206` → `DSH-304`、`DSH-305` → `DSH-402`、`DSH-403`、`DSH-404`、`DSH-406` → `DSH-602`、`DSH-603`。
 
 ## 五、怎么判断自己学明白了
 
@@ -94,7 +95,7 @@ DeepSeek Harness 101 只讨论 DSH 本身：入口、功能、扩展方式、项
 - **使用隔离环境**：涉及凭据、Profile、工作区、插件安装和桌面操作时，先在隔离的 `DSH_HOME` 或测试 profile 中进行。
 - **不要把受控测试模型当作真实模型能力**：项目有些章节使用脚本化受控测试模型来验证工具、界面和流程，assistant 文字与用量不代表真实模型推理结果。
 
-项目共 6 个模块、29 篇教程。完整目录、学习重点和章节链接见：
+项目共 6 个模块、30 篇教程。完整目录、学习重点和章节链接见：
 
 - [项目首页](https://github.com/java2coffee/deepseek-harness-101)
 - [完整章节目录](https://java2coffee.github.io/deepseek-harness-101/chapters/)

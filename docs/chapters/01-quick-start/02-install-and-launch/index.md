@@ -179,7 +179,7 @@ with DeepSeekHarness(
 print(result.final_response)
 ```
 
-每次启动都必须显式给出 `dsh_home`（或非空 `DSH_HOME`）；SDK 不会静默读取 `~/.dsh`。`cwd` 是 agent 工作区，`profile` 选择组合；上例使用 `sdk-minimal`。SDK 会延迟启动内置的 `dsh --profile sdk-minimal` 进程，并在上下文管理器退出前复用。`run()` 返回结果对象，`final_response` 是最终助手文本。自定义端点前先确认它与所装运行时的请求协议一致，完整流水线示例见 DSH-406。
+每次启动都必须显式给出 `dsh_home`（或非空 `DSH_HOME`）；SDK 不会静默读取 `~/.dsh`。`cwd` 是 agent 工作区，`profile` 选择组合；上例使用 `sdk-minimal`。SDK 会延迟启动内置的 `dsh --profile sdk-minimal` 进程，并在上下文管理器退出前复用。`run()` 返回结果对象，`final_response` 是最终助手文本。自定义端点前先确认它与所装运行时的请求协议一致；SDK 的安装、最小示例、会话复用与 `danger-full-access` 边界见 [DSH-105](../05-dsh-python-sdk/)，完整流水线示例见 DSH-406。
 
 ### 首次配置与第一个任务
 

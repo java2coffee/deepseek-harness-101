@@ -1,0 +1,76 @@
+DSH-105 Python SDK 配图与资料核对记录
+=====================================
+
+记录日期：2026-12-30
+章节：chapters/01-quick-start/05-dsh-python-sdk/README.md
+文章状态：READY（正文之外的来源与许可状态仍以 THIRD_PARTY_NOTICES.md 为准）
+
+一、用户指定资料页面
+--------------------
+页面标题：DeepSeek Harness Python SDK 调用
+URL：https://www.runoob.com/deepseek-harness/deepseek-harness-python-sdk.html
+访问日期：2026-12-30
+访问结果：HTTP 200
+页面内容：Python SDK 的用途、前置要求、安装命令、minimal.py 示例、DeepSeekHarness 程序调用、session id 复用、sdk-minimal 组合表、str_replace_editor patch、会话日志上传开关、danger-full-access 边界与小结自测。
+本页含 2 张表（前置要求、示例组合一览）、多段示例代码和 2 张图片。正文按用户要求不说明来源；来源、图片映射、文字与许可记录保留于 THIRD_PARTY_NOTICES.md 与本文件。
+
+二、图片映射、尺寸与哈希
+------------------------
+0) 维护者提供的概览图
+   本地文件：chapters/01-quick-start/05-dsh-python-sdk/imges/java2coffee-dsh-python-sdk.png
+   文件属性：1672×941 PNG，3,270,841 字节，SHA-256 78f08a65df2d1d16b0ca8b9d6ff90a3ed8256d4ef6e845aeef61ebf095a97a93
+   加入时间：2026-12-30 15:57:32（Step 65 工作期间由维护者加入）
+   内容：DeepSeek Harness Python SDK 能力与调用流程概览，包含 Python 应用、内置 DSH 运行时、Agent 执行、返回结果、快速上手、运行时与会话等区域。
+   说明：该图不是从第三方资料页面下载，也不属于 IMG-004 的 2 张第三方图片。正文将其作为图 0 引用，并在图注中澄清：final_response 是 run() 的返回值，会话日志写入 <dsh_home>/sessions，不是返回值的一部分；Windows 上的持久 shell 为 pwsh。
+
+1) 原图：https://www.runoob.com/wp-content/uploads/2026/08/runoob_1787307872508.png
+   原图 SHA-256：dd308d2c28bb5be4f39f364d236f9803c30dd8f6e3bf9f3e17f0802875dd0ae1
+   本地文件：chapters/01-quick-start/05-dsh-python-sdk/imges/python-sdk-minimal-example.png
+   本地 SHA-256：dd308d2c28bb5be4f39f364d236f9803c30dd8f6e3bf9f3e17f0802875dd0ae1
+   尺寸：1236×1032 PNG
+   内容：GitHub 仓库文件树，展示 deepseek-ai/deepseek-harness 的 examples/jsonrpc-agent 目录与最小 minimal.py 入口。
+   说明：截图中的目录位置较旧；当前官方仓库在 python/sdk/examples/minimal.py 提供最小示例。正文命令与正文图注均使用当前路径，未按截图旧路径书写。
+
+2) 原图：https://www.runoob.com/wp-content/uploads/2026/08/runoob-20261025-1.svg
+   原 SVG SHA-256：927e7bbad9d684224e5180224f43c4f5ffb9a6b4e991f9cf7a664b0e5841c1cb
+   本地文件：chapters/01-quick-start/05-dsh-python-sdk/imges/python-sdk-flow.png
+   本地 SHA-256：af181bd9b3249f3f994299801bd7f2168147b7b60fc65b935dba8f7051512be6
+   尺寸：1720×860 PNG（由原 SVG 以 rsvg-convert 按 2 倍尺寸转为 PNG，未改写内容）
+   内容：Python SDK 调用流程（sdk-minimal profile），包含 Python 程序、内置运行时、Agent Loop、JSON-RPC、默认工具、可选 str_replace_editor 与会话日志。
+   说明：图中列出的 working_directory 模型工具在官方 v0.2.2-rc.3 升级指南中已标记移除；当前版本由用户上下文提供工作目录，SDK 的 Session.get_working_directory()/set_working_directory() 是会话 API。图中 h.run(task, session_id) 仅为流程示意；实际 session_id 是仅关键字参数，应写作 h.run(task, session_id=...)。正文表格与图注均说明这些版本和 API 差异。
+
+三、正文与页面内容的对应
+------------------------
+- 前置要求表：Python 3.10+、Git、Linux x64/Linux arm64/macOS 14+（Apple 芯片）/Windows x64、DeepSeek 兼容端点与凭据、隔离 workspace 与 dsh home，与页面一致。
+- 安装命令、DEEPSEEK_API_KEY/DEEPSEEK_BASE_URL/DSH_MODEL/DSH_SYSTEM_PROMPT、minimal.py 调用与参数：按页面整理，示例中的 runoob 专用 session/环境变量名称改为通用的 example-session/DSH_MODE。
+- DeepSeekHarness 程序调用、session id 复用、str_replace_editor patch、会话日志上传开关：保留页面代码结构，按当前官方文档核对后整理。
+- sdk-minimal 组合表：保留页面的系统提示词、模型、工具、超时、上下文压缩、持久化检查点、会话持久化与权限项目；工具行按当前官方文档改为持久 bash/pwsh 与 read_image，并补充工作目录由用户上下文提供、可选运行时上下文不存在。
+- 会话日志、危险权限边界与三条小结自测：保留页面内容并整理为“会话日志上传与关闭”“danger-full-access 的边界”与“常见问题”。
+- 页面提到 OpenAI 兼容代理时需设置 DEEPSEEK_BASE_URL；正文改为“兼容代理”，并在常见问题中链接 DSH-406 实测的 /v1/messages 协议差异，避免把任何 OpenAI 兼容端点都写成可直接使用。
+- 章节当前共 3 张图片：1 张维护者提供的概览图（图 0）、2 张页面图片（图 1、图 2）；正文、图注、来源与哈希均已同步。
+
+四、官方交叉核对
+----------------
+官方参考基线：deepseek-ai/deepseek-harness commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc（标签 dsh-v0.4.0-rc.1）。
+核对文件：
+- docs/user/guide/python-sdk.zh.md
+- python/sdk/README.zh.md
+- python/sdk/examples/README.zh.md
+- python/sdk/examples/minimal.py
+- packages/bundle/sdk-minimal/README.zh.md
+- docs/upgrade-guide/v0.2.2-rc.3/working-directory-tool-removed/guide.zh.md
+关键核对结论：SDK 需显式提供 dsh_home 或非空 DSH_HOME；随包安装匹配 runtime，普通运行不需要系统 Node.js；sdk-minimal 默认只公布持久 shell 与 read_image，不继承 dsh-base；其权限固定为 danger-full-access；working_directory 模型工具已移除；会话日志贡献器默认上传，可通过 profile patch 关闭。
+
+五、本轮隔离安装核验
+--------------------
+环境：macOS，Python 3.12.8 临时虚拟环境 /tmp/dsh105-venv；未使用真实 API Key。
+执行：python -m pip install deepseek-harness-sdk（网络索引为 PyPI 镜像），安装 deepseek-harness-sdk 0.3.0rc2 与 deepseek-harness-runtime-bin 0.3.0rc2。
+已验证：
+- import deepseek_harness；DeepSeekHarness 可导入（import ok）。
+- 随包 dsh --version 输出 0.3.0-rc.2。
+- 使用官方 python/sdk/examples/minimal.py 运行 --help，显示 --workspace、--dsh-home、--profile、--session-id、--provider、--model、--max-tokens 与 prompt 等参数。
+未验证：未设置真实或占位 DeepSeek 凭据，未发送模型请求，未实际运行最小任务、未验证会话复用、编辑器 patch、插件安装、日志上传或 cleanup。正文中的任务结果与命令输出不作“已在本轮运行”的声明。
+
+六、许可状态
+------------
+来源页免责声明仅说明内容用于个人学习、研究或欣赏及其他非商业性、非盈利性用途，未确认允许本项目在 MIT 许可下再分发这些图片、表格与文字。DSH-105 当前包含 2 张来源页面图片（另有 1 张维护者提供的概览图）、2 张页面表格与相应文字/代码整理；已登记为发布阻塞项 IMG-004。页面图片与文字不属于本项目 MIT 许可范围。后续确认授权、替换或移除时，应同步章节、THIRD_PARTY_NOTICES.md、本文件、站点与 BLOCKERS.md。

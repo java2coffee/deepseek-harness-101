@@ -187,4 +187,4 @@ node --test
 
 ## 章节导航
 
-[← 上一篇](../../01-quick-start/04-configure-models/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../02-shell-and-jobs/README.md)
+[← 上一篇](../../01-quick-start/05-dsh-python-sdk/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../02-shell-and-jobs/README.md)

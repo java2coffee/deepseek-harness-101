@@ -96,10 +96,22 @@ SOFTWARE.
   - <https://www.runoob.com/wp-content/uploads/2026/08/harness-0.2.1-custom-provider.jpg> → `custom-provider-form.jpg`
   - <https://www.runoob.com/wp-content/uploads/2026/08/providers-custom-form.zh_.png> → `custom-provider-fields.png`
   - <https://www.runoob.com/wp-content/uploads/2026/08/harness-0.2.1-image-input.jpg> → `image-input-options.jpg`
+- 维护者提供的概览图：DSH-104 另引用 `chapters/01-quick-start/04-configure-models/imges/java2coffee-dsh-model-config.png`（1672×941，3,323,386 字节，SHA-256 `8b74f4bb34c7372767f6f2e7f183ea35959abbcc9f8d31637a8c8abbe6e6372a`），由维护者于 2026-12-30 加入，正文作为图 0 引用。该图不是从上述来源页面下载，不属于该页面的 8 张图片或 `IMG-003`。
 - 文字、表格与示例引用：DSH-104 当前正文的提供方类型、模型列表更新、目录提供方、自定义提供方、推理等级、图片输入与排错内容，以及提供方类型表、原生认证表、自定义提供方字段表、推理等级兼容配置表、排错表和 YAML 提供方配置示例，均来自该页面；正文不单列来源。原 Archify 凭据图、三张隔离环境截图及其源文件已从当前树移除；旧版 Step 11 证据保留为历史资料。页面中的界面版本、模型名称与菜单项可能与本机版本不同。
 - 许可状态：该页免责声明只说明内容用于个人学习、研究或欣赏及其他非商业性、非盈利性用途，未确认允许本项目在 MIT 许可下再分发这些图片与正文；已在项目内部发布阻塞记录中登记 `IMG-003`。相关图片与文字不在本项目 MIT 许可范围内。
 - 图片画面：原图保留演示账号 `xxx`、会话标题与来源页面的演示内容（部分画面可见 RUNOOB.COM 字样）。这些画面不含真实 API 密钥；正文未利用这些画面说明来源。
-- 当前树：DSH-104 包含上述 8 张来源页面图片；若后续确认授权、替换或移除，应同步章节、站点、证据与本节声明。
+- 当前树：DSH-104 包含上述 8 张来源页面图片与 1 张维护者提供的概览图；若后续确认授权、替换或移除页面图片，应同步章节、站点、证据与本节声明。
+
+## 菜鸟教程 Python SDK 页面图片
+
+- 来源页面：[菜鸟教程《DeepSeek Harness Python SDK 调用》](https://www.runoob.com/deepseek-harness/deepseek-harness-python-sdk.html)，版权归原作者或权利人所有；使用条款见[菜鸟教程免责声明](https://www.runoob.com/disclaimer)。
+- 引用方式：DSH-105 当前保留并引用该页面的 2 张图片，保存于 `chapters/01-quick-start/05-dsh-python-sdk/imges/`。正文不单列来源，出处、图片映射与许可信息统一记录于本声明。原图、本地文件名与处理方式对应如下：
+  - <https://www.runoob.com/wp-content/uploads/2026/08/runoob_1787307872508.png> → `python-sdk-minimal-example.png`（原 PNG，未改写）
+  - <https://www.runoob.com/wp-content/uploads/2026/08/runoob-20261025-1.svg> → `python-sdk-flow.png`（原 SVG 转为 PNG，输出 1720×860，未改写图中内容）
+- 维护者提供的概览图：DSH-105 另引用 `chapters/01-quick-start/05-dsh-python-sdk/imges/java2coffee-dsh-python-sdk.png`（1672×941，3,270,841 字节，SHA-256 `78f08a65df2d1d16b0ca8b9d6ff90a3ed8256d4ef6e845aeef61ebf095a97a93`），由维护者于 2026-12-30 加入。该图不是从上述来源页面下载，不属于该页面的 2 张图片或 `IMG-004`；图注已澄清 `final_response` 与会话日志的区别。
+- 文字、表格与示例引用：DSH-105 当前正文的 SDK 用途、前置要求表、sdk-minimal 组合表、安装命令、最小示例、`DeepSeekHarness` 程序调用、session id 复用、`str_replace_editor` patch、会话日志上传与 `danger-full-access` 边界内容整理自该页面，并按固定 commit 的官方文档核对；正文不说明来源。页面中的 `working_directory` 工具在官方 v0.2.2-rc.3 升级指南中已标记移除，正文表格与常见问题按当前官方文档书写，流程图保留原图并在图注中说明该差异；页面提到 OpenAI 兼容代理的表述改为兼容代理，并在正文链接 DSH-406 的协议实测。
+- 许可状态：该页免责声明只说明内容用于个人学习、研究或欣赏及其他非商业性、非盈利性用途，未确认允许本项目在 MIT 许可下再分发这些图片、表格与正文；已在项目内部发布阻塞记录中登记 `IMG-004`。相关图片与文字不在本项目 MIT 许可范围内。
+- 当前树：DSH-105 包含上述 2 张来源页面图片、1 张维护者提供的概览图与相应文字、表格、代码示例；若后续确认授权、替换或移除页面图片，应同步章节、站点、证据与本节声明。
 
 ## GitHub Actions 依赖
 
@@ -115,5 +127,5 @@ SOFTWARE.
 ## 检查范围
 
 - 检查器与自动测试仅使用 Python 标准库，不引入第三方 Python 依赖。
-- 本项目自行采集的正式截图来自实际运行的 DSH 核验版本（记录见各章证据）；截图文件不含 EXIF 或个人数据；启动 token 已脱敏。DSH-102 另含三张第三方安装页图片，DSH-103 含 6 张第三方桌面版页面图片与 5 张维护者提供的图片，DSH-104 含 8 张第三方模型配置页图片及相应文字、表格，出处与许可见上节。
-- 如后续提交新增第三方内容，贡献者必须同时更新本声明并确认许可允许再分发。DSH-104 当前包含 8 张第三方模型配置页图片与相应文字、表格；来源与许可状态见本节上方记录（`IMG-003`）。
+- 本项目自行采集的正式截图来自实际运行的 DSH 核验版本（记录见各章证据）；截图文件不含 EXIF 或个人数据；启动 token 已脱敏。DSH-102 另含三张第三方安装页图片，DSH-103 含 6 张第三方桌面版页面图片与 5 张维护者提供的图片，DSH-104 含 8 张第三方模型配置页图片、1 张维护者提供的概览图及相应文字、表格，DSH-105 含 2 张第三方 Python SDK 页面图片、1 张维护者提供的概览图与相应文字、表格、代码示例，出处与许可见上节。
+- 如后续提交新增第三方内容，贡献者必须同时更新本声明并确认许可允许再分发。DSH-104 当前包含 8 张第三方模型配置页图片与相应文字、表格（`IMG-003`）；DSH-105 当前包含 2 张第三方 Python SDK 页面图片与相应文字、表格（`IMG-004`）。两张维护者概览图另行标注，不扩大对应门禁的图片数量。

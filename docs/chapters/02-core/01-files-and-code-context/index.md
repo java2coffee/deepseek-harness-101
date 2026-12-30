@@ -193,4 +193,4 @@ node --test
 
 ## 章节导航
 
-[← 上一篇](../../01-quick-start/04-configure-models/) ｜ [返回目录](../../../) ｜ [下一篇 →](../02-shell-and-jobs/)
+[← 上一篇](../../01-quick-start/05-dsh-python-sdk/) ｜ [返回目录](../../../) ｜ [下一篇 →](../02-shell-and-jobs/)

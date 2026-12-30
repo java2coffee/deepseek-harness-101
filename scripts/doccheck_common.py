@@ -19,7 +19,7 @@ DONE_STATUSES = {COMPLETE, READY}
 ALLOWED_STATUSES = {PLANNED, WRITING, REVIEW, COMPLETE, READY}
 
 MODULE_COUNTS = {
-    "01-quick-start": 4,
+    "01-quick-start": 5,
     "02-core": 6,
     "03-extension": 5,
     "04-projects": 6,

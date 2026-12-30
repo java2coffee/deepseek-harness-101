@@ -7,7 +7,8 @@
 - [dsh102-startup-redacted.txt](dsh102-startup-redacted.txt)：DSH-102 的干净 `npx` 安装、启动、停止、默认监听与命令行错误观察。
 - [dsh102-first-run.txt](dsh102-first-run.txt)：DSH-102 的首次进入界面、token 交换、默认工作区与输入区状态记录。
 - [dsh103-desktop-usage.txt](dsh103-desktop-usage.txt)：DSH-103 的桌面版配图来源（6 张来源页面图片与 5 张维护者提供图片）、内容核对范围、隐私检查与许可状态说明；本次整理未重新执行桌面版两个实战任务。
-- [dsh104-model-config.txt](dsh104-model-config.txt)：DSH-104 当前版本的资料集成记录：8 张图片的来源映射、5 张表、配置示例与验证范围；正文不说明来源，图片再分发许可待确认（`IMG-003`）。
+- [dsh104-model-config.txt](dsh104-model-config.txt)：DSH-104 当前版本的资料集成记录：9 张图片的来源映射（8 张来源页面图片与 1 张维护者提供的概览图）、5 张表、配置示例与验证范围；正文不说明来源，来源页面图片的再分发许可待确认（`IMG-003`）。
+- [dsh105-python-sdk.txt](dsh105-python-sdk.txt)：DSH-105 的资料集成记录：3 张图片映射（2 张来源页面图片与 1 张维护者提供的概览图）、2 张表、安装与导入的隔离核验、官方文档差异核对与许可状态；正文不说明来源，来源页面图片的再分发许可待确认（`IMG-004`）。
 - [dsh104-model-settings.txt](dsh104-model-settings.txt)：DSH-104 Step 11 历史记录（当前正文已重写）：模型设置、只写凭据、本地模型发现与模型选择；使用非真实占位值和本地 `/v1/models` 测试网关。
 - [dsh104-env-fallback.txt](dsh104-env-fallback.txt)：DSH-104 Step 11 历史记录（当前正文已重写）：`DEEPSEEK_API_KEY` 环境后备检测；未验证真实凭据。
 - [dsh201-file-tools.txt](dsh201-file-tools.txt)：DSH-201 的 glob/grep、四次 read、apply_patch、8 个测试通过、exit=0 与最终差异记录；使用脚本化受控测试模型。
@@ -36,7 +37,7 @@
 - [dsh602-models-and-cost.txt](dsh602-models-and-cost.txt)：DSH-602 的本地测试网关、标题/正文路由与推理等级、共享辅助模型设置、Session Log 上传开关和上下文估算。
 - [dsh603-security-audit.txt](dsh603-security-audit.txt)：DSH-603 的 Read Only 沙箱拒绝、`Allow once` 审批、补丁后 12 项测试与审计 PASS，以及临时副本中合成凭据的负向验证。
 
-采集使用全新的隔离 `DSH_HOME`、`DSH_AGENTS_HOME` 与工作目录，关闭遥测；未登录账号，未截取私有工作区或个人数据。DSH-101、DSH-102 未配置模型凭据；DSH-104 在 Step 11 使用明确非真实的占位值（当前正文已在 Step 63 重写，未重新采集）；DSH-201 至 DSH-206 以及 DSH-301 至 DSH-305、DSH-401 至 DSH-406、DSH-501 至 DSH-505、DSH-601 至 DSH-603 使用本机回环上的脚本化受控测试模型（DSH-305 只做 CUA 只读能力查询），只按预设返回文本和工具调用，不执行真实推理，也不使用真实模型凭据。DSH-403 的 DOCX/XLSX 由本地 Python 脚本在 DSH 会话外生成；DSH-406 使用 PyPI SDK 0.3.0rc2 与受控 Messages 端点，版本差异见该章。启动 token 只在脱敏前用于本次本地访问，未保留未脱敏的原始启动日志。DSH-102 的首次界面采集还通过临时 `--patch` 将默认工作区根目录覆盖到临时 Documents，以保护本机原有目录。DSH-205 的网页、PNG 与 DOCX 都是本地生成的测试素材；DSH-206 只在隔离存储创建并已删除测试提醒。DSH-302 使用已安装 npm 包与 Node 类型擦除加载插件；DSH-404 的测试任务只在隔离存储创建并已删除；DSH-603 的负向凭据只使用运行时拼接的合成字符串。DSH-103 未纳入上述隔离采集：其当前 6 张图片来自用户指定的第三方教程页面，另有 4 张维护者提供的本地演示截图与 1 张能力概览图；交付截图已裁去侧栏与无关工作区名称，本次整理未重新执行两个实战任务。DSH-104 当前 8 张图片同样来自用户指定的第三方教程页面；本次只做资料集成，未使用真实凭据，也未重新执行模型配置或推理。
+采集使用全新的隔离 `DSH_HOME`、`DSH_AGENTS_HOME` 与工作目录，关闭遥测；未登录账号，未截取私有工作区或个人数据。DSH-101、DSH-102 未配置模型凭据；DSH-104 在 Step 11 使用明确非真实的占位值（当前正文已在 Step 63 重写，未重新采集）；DSH-201 至 DSH-206 以及 DSH-301 至 DSH-305、DSH-401 至 DSH-406、DSH-501 至 DSH-505、DSH-601 至 DSH-603 使用本机回环上的脚本化受控测试模型（DSH-305 只做 CUA 只读能力查询），只按预设返回文本和工具调用，不执行真实推理，也不使用真实模型凭据。DSH-403 的 DOCX/XLSX 由本地 Python 脚本在 DSH 会话外生成；DSH-406 使用 PyPI SDK 0.3.0rc2 与受控 Messages 端点，版本差异见该章。启动 token 只在脱敏前用于本次本地访问，未保留未脱敏的原始启动日志。DSH-102 的首次界面采集还通过临时 `--patch` 将默认工作区根目录覆盖到临时 Documents，以保护本机原有目录。DSH-205 的网页、PNG 与 DOCX 都是本地生成的测试素材；DSH-206 只在隔离存储创建并已删除测试提醒。DSH-302 使用已安装 npm 包与 Node 类型擦除加载插件；DSH-404 的测试任务只在隔离存储创建并已删除；DSH-603 的负向凭据只使用运行时拼接的合成字符串。DSH-103 未纳入上述隔离采集：其当前 6 张图片来自用户指定的第三方教程页面，另有 4 张维护者提供的本地演示截图与 1 张能力概览图；交付截图已裁去侧栏与无关工作区名称，本次整理未重新执行两个实战任务。DSH-104 当前 8 张来源页面图片仍来自用户指定的第三方教程页面，另有 1 张维护者提供的概览图；本次只做资料集成，未使用真实凭据，也未重新执行模型配置或推理。DSH-105 的 2 张图片来自用户指定的 Python SDK 页面，另有 1 张维护者提供的概览图；本轮只在隔离虚拟环境完成 SDK 安装、导入、版本与 minimal.py --help 核验，未使用真实凭据，也未执行模型任务、会话复用、插件安装或日志上传。
 
 DSH-101 的图片与图表文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/01-what-is-dsh/imges/)；正文见[章节 README](../../chapters/01-quick-start/01-what-is-dsh/README.md)。
 
@@ -44,7 +45,9 @@ DSH-102 的图片与图表文件位于[该章 `imges/` 目录](../../chapters/01
 
 DSH-103 的图片文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/03-dsh-desktop-usage/imges/)；正文见[章节 README](../../chapters/01-quick-start/03-dsh-desktop-usage/README.md)。该章当前引用 11 张图片：6 张来自用户指定的桌面版使用教程页面，4 张为维护者提供的本地演示截图，1 张为维护者提供的能力概览图。示例数据为 10 项任务、8 项已完成、计划 400 分钟，网页初始完成度 80%；本次整理未在隔离环境重新执行两个实战任务，也没有使用真实模型凭据。交付截图已裁去侧栏、其他工作区名称与账户信息；来源、版权与再分发许可状态见 [THIRD_PARTY_NOTICES](../../THIRD_PARTY_NOTICES.md)。
 
-DSH-104 的图片文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/04-configure-models/imges/)；正文见[章节 README](../../chapters/01-quick-start/04-configure-models/README.md)。该章当前引用 8 张图片，全部来自用户指定的模型配置资料；正文不说明来源，来源映射、版权与再分发许可见 [THIRD_PARTY_NOTICES](../../THIRD_PARTY_NOTICES.md) 与 [dsh104-model-config.txt](dsh104-model-config.txt)。本次整理未在隔离环境重新执行模型配置，也没有使用真实模型凭据；Step 11 的初版实测记录保留为历史资料。
+DSH-104 的图片文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/04-configure-models/imges/)；正文见[章节 README](../../chapters/01-quick-start/04-configure-models/README.md)。该章当前引用 9 张图片：8 张来自用户指定的模型配置资料，1 张为维护者提供的概览图；正文不说明来源，来源映射、版权与再分发许可见 [THIRD_PARTY_NOTICES](../../THIRD_PARTY_NOTICES.md) 与 [dsh104-model-config.txt](dsh104-model-config.txt)。本次整理未在隔离环境重新执行模型配置，也没有使用真实模型凭据；Step 11 的初版实测记录保留为历史资料。
+
+DSH-105 的图片文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/05-dsh-python-sdk/imges/)；正文见[章节 README](../../chapters/01-quick-start/05-dsh-python-sdk/README.md)。该章当前引用 3 张图片：2 张来自用户指定的 Python SDK 资料，1 张为维护者提供的概览图；正文不说明来源，来源映射、版权与再分发许可见 [THIRD_PARTY_NOTICES](../../THIRD_PARTY_NOTICES.md) 与 [dsh105-python-sdk.txt](dsh105-python-sdk.txt)。本次仅完成隔离虚拟环境中的 SDK 安装、导入、版本与 `minimal.py --help` 核验，未使用真实凭据，也未执行模型任务。
 
 DSH-201 的图片文件位于[该章 `imges/` 目录](../../chapters/02-core/01-files-and-code-context/imges/)；正文见[章节 README](../../chapters/02-core/01-files-and-code-context/README.md)。该章受控运行没有调用 `write`、`edit` 或 `read_image`；随附组合默认禁用 `fs-observation-policy`，不能据此认为先读后写被强制。
 
