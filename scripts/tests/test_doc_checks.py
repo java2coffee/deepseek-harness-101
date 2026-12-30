@@ -271,6 +271,47 @@ class CheckFixtureTests(unittest.TestCase):
         chapter_errors = check_chapters.run(self.root)
         self.assertTrue(any("本章小结" in error for error in chapter_errors))
 
+    def test_completed_chapter_can_omit_optional_environment_section(self) -> None:
+        chapter = complete_chapter(self.root)
+        readme = chapter / "README.md"
+        text = readme.read_text(encoding="utf-8")
+        start = text.index("## 环境及版本说明")
+        end = text.index("## 核心内容")
+        updated = text[:start] + text[end:]
+        self.assertNotEqual(updated, text)
+        readme.write_text(updated, encoding="utf-8")
+        self.assertEqual(check_chapters.run(self.root), [])
+
+    def test_present_environment_section_requires_version_and_status(self) -> None:
+        chapter = complete_chapter(self.root)
+        readme = chapter / "README.md"
+        text = readme.read_text(encoding="utf-8")
+        updated = text.replace("| 适用 DSH 版本 | 0.4.0-rc.1 |\n", "").replace("| 验证状态 | 已验证（仅夹具） |\n", "")
+        self.assertNotEqual(updated, text)
+        readme.write_text(updated, encoding="utf-8")
+        errors = check_chapters.run(self.root)
+        self.assertTrue(any("适用 DSH 版本" in error for error in errors))
+        self.assertTrue(any("验证状态" in error for error in errors))
+
+    def test_completed_chapter_can_omit_optional_case_section(self) -> None:
+        chapter = complete_chapter(self.root)
+        readme = chapter / "README.md"
+        text = readme.read_text(encoding="utf-8")
+        updated = text.replace("## 实际案例\n\n夹具输入与输出均位于临时目录。\n\n", "")
+        self.assertNotEqual(updated, text)
+        readme.write_text(updated, encoding="utf-8")
+        self.assertEqual(check_chapters.run(self.root), [])
+
+    def test_empty_optional_case_section_is_rejected(self) -> None:
+        chapter = complete_chapter(self.root)
+        readme = chapter / "README.md"
+        text = readme.read_text(encoding="utf-8")
+        updated = text.replace("夹具输入与输出均位于临时目录。", "")
+        self.assertNotEqual(updated, text)
+        readme.write_text(updated, encoding="utf-8")
+        errors = check_chapters.run(self.root)
+        self.assertTrue(any("实际案例" in error and "内容为空" in error for error in errors))
+
     def test_missing_chapter_directory_and_readme_are_reported(self) -> None:
         chapter = self.root / ROWS[0]["path"]
         (chapter / "README.md").unlink()

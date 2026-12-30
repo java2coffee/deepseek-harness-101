@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 1027 522" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="blueprint" data-quality-profile="showcase" data-node-ui="" data-grid-craft="" data-reader-fit="intrinsic-height" data-reader-min-text="10" data-reader-primary-text="14" style="--flow-cycle: 8.776s; width: 1027px; height: 522px; min-width: 0px;" width="1027" height="522" xmlns="http://www.w3.org/2000/svg" data-theme="light"><style>
+<svg viewBox="0 0 1027 522" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="editorial" data-quality-profile="showcase" data-node-ui="" data-grid-craft="" data-reader-fit="intrinsic-height" data-reader-min-text="10" data-reader-primary-text="14" style="--flow-cycle: 8.776s; width: 1027px; height: 522px; min-width: 0px;" width="1027" height="522" xmlns="http://www.w3.org/2000/svg" data-theme="light"><style>
 /*
 JetBrains Mono variable WOFF2 subsets from Google Fonts service revision v24.
 These fixed bytes are shared by the viewer and its SVG/raster exports.
@@ -504,6 +504,11 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.48; transform: scale(0.78); }
 }
+html[data-preset="editorial"][data-theme="light"], svg[data-preset="editorial"][data-theme="light"] { --bg: #fbf8f1; --grid: #ece5d8; --panel: #fffdf9; --panel-border: #d8cebd; --lane-fill: #ffffff; --lane-stroke: #d8cebd; --mask: #ffffff; --text: #3f3a9c; --text-muted: #5b55b8; --text-dim: #8e89cc; --text-faint: #9d98d8; --text-heading: #332f8f; --edge-label: #5b55b8; }
+html[data-theme="light"] svg[data-preset="editorial"] [data-node-card] &gt; rect[data-animate="node"], svg[data-preset="editorial"][data-theme="light"] [data-node-card] &gt; rect[data-animate="node"] { fill: rgb(255, 255, 255); }
+html[data-theme="light"] svg[data-preset="editorial"] text:is(.t-frontend, .t-backend, .t-database, .t-cloud, .t-security, .t-messagebus, .t-external), svg[data-preset="editorial"][data-theme="light"] text:is(.t-frontend, .t-backend, .t-database, .t-cloud, .t-security, .t-messagebus, .t-external) { fill: var(--text-muted); }
+html[data-theme="light"] svg[data-preset="editorial"] text.t-edge-emphasis, svg[data-preset="editorial"][data-theme="light"] text.t-edge-emphasis { fill: var(--text); }
+html[data-theme="light"] svg[data-preset="editorial"] text:is(.t-edge-dashed, .t-edge-security), svg[data-preset="editorial"][data-theme="light"] text:is(.t-edge-dashed, .t-edge-security) { fill: var(--text-muted); }
 @keyframes archify-relay-ripple { 
   0% { r: 2px; opacity: var(--flow-peak, 0.6); }
   15.538%, 100% { r: 20px; opacity: 0; }
@@ -728,8 +733,8 @@ svg[data-node-ui][data-grid-craft]:is([data-preset="classic"], [data-preset="sig
 svg[data-node-ui][data-grid-craft] .grid-footer-rule { stroke: var(--panel-border); stroke-width: 1px; opacity: 0.85; }
 svg[data-node-ui] [data-legend] text { font-size: 10px; }
 svg[data-node-ui] [data-legend] &gt; text { font-size: 12px; }
-:root, svg { --bg: #edf7fa; --grid: #b5d5e1; --canvas-dot: #e2e7ec; --text: #123344; --text-muted: #4e7486; --text-dim: #86a6b4; --text-faint: #577786; --text-heading: color-mix(in srgb,#4e7486 70%,#123344); --panel: rgba(249,253,255,0.94); --panel-border: #78aabd; --lane-fill: rgba(210,232,240,0.42); --lane-stroke: #83b2c4; --arrow: #6d93a5; --arrow-emphasis: #087f69; --arrow-security: #b32f50; --arrow-dashed: #6757a8; --edge-label: #4e7486; --mask: #f9fdff; --sigil-fill-mix: 13%; --sigil-stroke-mix: 93%; --frontend-fill: rgba(8,145,178,0.08); --frontend-stroke: #087f9c; --backend-fill: rgba(5,128,101,0.08); --backend-stroke: #08755f; --database-fill: rgba(100,75,180,0.08); --database-stroke: #6757a8; --cloud-fill: rgba(181,120,15,0.08); --cloud-stroke: #a86609; --security-fill: rgba(190,48,80,0.07); --security-stroke: #b32f50; --messagebus-fill: rgba(196,81,22,0.07); --messagebus-stroke: #b65120; --external-fill: rgba(79,112,128,0.08); --external-stroke: #506f7e; --frontend-card-fill: color-mix(in srgb,#087f9c 6%,#f9fdff); --backend-card-fill: color-mix(in srgb,#08755f 6%,#f9fdff); --database-card-fill: color-mix(in srgb,#6757a8 5%,#f9fdff); --cloud-card-fill: color-mix(in srgb,#a86609 5%,#f9fdff); --security-card-fill: color-mix(in srgb,#b32f50 5%,#f9fdff); --messagebus-card-fill: color-mix(in srgb,#b65120 6%,#f9fdff); --external-card-fill: color-mix(in srgb,#506f7e 6%,#f9fdff); --toolbar-bg: rgba(247,252,254,0.94); --toolbar-border: #8ab5c5; --toolbar-text: #294f61; --toolbar-hover: #ffffff; --toolbar-menu-bg: #f9fdff; --reader-accent: #077f9c; --sketch-region-fill: ; --sketch-region-stroke: ; --sketch-sg-fill: ; --sketch-sg-stroke: ; --sketch-hachure-opacity: ; --sketch-hachure-fill-opacity: ; --sketch-hachure-extra-display: ; --sketch-hachure-extra-fill-opacity: ; --sketch-edge-width: ; --sketch-soft-shadow-color: ; --sketch-soft-shadow-opacity: ; --sketch-shadow: ; --sketch-ink: ; --archify-active-label-clip: ; --archify-read-pill: ; --flow-cycle: ; --flow-halo-peak: ; --flow-glow-peak: ; --flow-tail-peak: ; --flow-head-peak: ; --flow-wake-peak: ; --flow-ripple-peak: ; --flow-peak: ; }
-</style><rect x="0" y="0" width="1027" height="522" fill="#edf7fa"/><metadata id="archify-software-notices">NOTICE
+:root, svg { --bg: #f2eee5; --grid: #d8d0c2; --canvas-dot: #e2e7ec; --text: #242018; --text-muted: #6f6658; --text-dim: #a09788; --text-faint: #796f60; --text-heading: color-mix(in srgb,#6f6658 70%,#242018); --panel: rgba(251,248,241,0.97); --panel-border: #c4b9a6; --lane-fill: rgba(229,221,207,0.42); --lane-stroke: #b8aa94; --arrow: #8a806f; --arrow-emphasis: #bb4c23; --arrow-security: #9e463f; --arrow-dashed: #765d86; --edge-label: #6f6658; --mask: #fbf8f1; --sigil-fill-mix: 12%; --sigil-stroke-mix: 95%; --frontend-fill: rgba(31,117,126,0.09); --frontend-stroke: #287e84; --backend-fill: rgba(42,119,75,0.09); --backend-stroke: #397b53; --database-fill: rgba(105,75,130,0.09); --database-stroke: #765d86; --cloud-fill: rgba(157,103,31,0.1); --cloud-stroke: #9a671f; --security-fill: rgba(153,58,52,0.09); --security-stroke: #9e463f; --messagebus-fill: rgba(182,70,27,0.09); --messagebus-stroke: #ad4b25; --external-fill: rgba(101,91,75,0.09); --external-stroke: #746b5e; --frontend-card-fill: color-mix(in srgb,#287e84 6%,#fbf8f1); --backend-card-fill: color-mix(in srgb,#397b53 6%,#fbf8f1); --database-card-fill: color-mix(in srgb,#765d86 5%,#fbf8f1); --cloud-card-fill: color-mix(in srgb,#9a671f 5%,#fbf8f1); --security-card-fill: color-mix(in srgb,#9e463f 5%,#fbf8f1); --messagebus-card-fill: color-mix(in srgb,#ad4b25 6%,#fbf8f1); --external-card-fill: color-mix(in srgb,#746b5e 6%,#fbf8f1); --toolbar-bg: rgba(251,248,241,0.94); --toolbar-border: #c4b9a6; --toolbar-text: #40392f; --toolbar-hover: #fffdf8; --toolbar-menu-bg: #fbf8f1; --reader-accent: #267a80; --sketch-region-fill: ; --sketch-region-stroke: ; --sketch-sg-fill: ; --sketch-sg-stroke: ; --sketch-hachure-opacity: ; --sketch-hachure-fill-opacity: ; --sketch-hachure-extra-display: ; --sketch-hachure-extra-fill-opacity: ; --sketch-edge-width: ; --sketch-soft-shadow-color: ; --sketch-soft-shadow-opacity: ; --sketch-shadow: ; --sketch-ink: ; --archify-active-label-clip: ; --archify-read-pill: ; --flow-cycle: ; --flow-halo-peak: ; --flow-glow-peak: ; --flow-tail-peak: ; --flow-head-peak: ; --flow-wake-peak: ; --flow-ripple-peak: ; --flow-peak: ; }
+</style><rect x="0" y="0" width="1027" height="522" fill="#fbf8f1"/><metadata id="archify-software-notices">NOTICE
 Archify
 Copyright (c) 2026 tt-a1i (Archify)
 Copyright (c) 2025 Cocoon AI
@@ -1108,7 +1113,7 @@ License. It is embedded in the analysis page and runs only when Atlas 3D is
 opened. The complete license is preserved in
 `modules/code-analysis/overlay/vendor/THREE-LICENSE.txt` in the packaged Skill.</metadata>
         <title id="archify-diagram-title">DeepSeek Harness 功能概览</title>
-        <desc id="archify-diagram-description">DSH 0.4.0-rc.1 · 按 Profile / Preset 组合的能力域</desc>
+        <desc id="archify-diagram-description">按 Profile / Preset 组合的能力域</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -1412,4 +1417,53 @@ opened. The complete license is preserved in
             <text x="288" y="504" class="t-muted" font-size="10" font-weight="500">外部系统</text>
           </g>
         </g>
-      </svg>
+      <style id="dsh101-theme-overrides-svg">
+/*
+ * DSH-101 Archify editorial refinement.
+ *
+ * Applied after Archify 3.5.0 generates the editorial-preset HTML and SVG.
+ * It keeps the preset's paper layout, serif headings, orange arrows, and
+ * purple dashed relationships, while making node cards white, using
+ * blue-violet text, and lightening the overall paper color.
+ *
+ * The override is intentionally scoped to the light theme. Dark mode keeps
+ * the stock editorial palette.
+ */
+html[data-preset="editorial"][data-theme="light"],
+svg[data-preset="editorial"][data-theme="light"] {
+  --bg: #fbf8f1;
+  --grid: #ece5d8;
+  --panel: #fffdf9;
+  --panel-border: #d8cebd;
+  --lane-fill: #ffffff;
+  --lane-stroke: #d8cebd;
+  --mask: #ffffff;
+  --text: #3f3a9c;
+  --text-muted: #5b55b8;
+  --text-dim: #8e89cc;
+  --text-faint: #9d98d8;
+  --text-heading: #332f8f;
+  --edge-label: #5b55b8;
+}
+
+html[data-theme="light"] svg[data-preset="editorial"] [data-node-card] > rect[data-animate="node"],
+svg[data-preset="editorial"][data-theme="light"] [data-node-card] > rect[data-animate="node"] {
+  fill: #ffffff;
+}
+
+html[data-theme="light"] svg[data-preset="editorial"] text:is(.t-frontend, .t-backend, .t-database, .t-cloud, .t-security, .t-messagebus, .t-external),
+svg[data-preset="editorial"][data-theme="light"] text:is(.t-frontend, .t-backend, .t-database, .t-cloud, .t-security, .t-messagebus, .t-external) {
+  fill: var(--text-muted);
+}
+
+html[data-theme="light"] svg[data-preset="editorial"] text.t-edge-emphasis,
+svg[data-preset="editorial"][data-theme="light"] text.t-edge-emphasis {
+  fill: var(--text);
+}
+
+html[data-theme="light"] svg[data-preset="editorial"] text:is(.t-edge-dashed, .t-edge-security),
+svg[data-preset="editorial"][data-theme="light"] text:is(.t-edge-dashed, .t-edge-security) {
+  fill: var(--text-muted);
+}
+</style>
+</svg>

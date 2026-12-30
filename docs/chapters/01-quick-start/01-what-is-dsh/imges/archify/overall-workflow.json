@@ -7,7 +7,7 @@
     "locale": "zh-CN",
     "output": "imges/archify/overall-workflow.html",
     "quality_profile": "showcase",
-    "visual_preset": "blueprint",
+    "visual_preset": "editorial",
     "animation": "none",
     "feedback_links": false
   },
@@ -269,7 +269,7 @@
   ],
   "cards": [
     {
-      "dot": "cyan",
+      "dot": "violet",
       "title": "两种视角，不是一一对应",
       "items": [
         "上图从用户与任务视角概括行为；下图从源码事件视角描述 AgentLoop 的关键路径。",
@@ -277,7 +277,7 @@
       ]
     },
     {
-      "dot": "slate",
+      "dot": "orange",
       "title": "事件口径与图示省略",
       "items": [
         "turn/*、step/*、assistant/message、tool/* 等是持久会话事件；agent/*、llm/stream、tools/* 等是运行时扩展点或实时事件。",

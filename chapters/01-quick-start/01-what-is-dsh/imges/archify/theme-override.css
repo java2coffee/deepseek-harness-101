@@ -1,0 +1,47 @@
+/*
+ * DSH-101 Archify editorial refinement.
+ *
+ * Applied after Archify 3.5.0 generates the editorial-preset HTML and SVG.
+ * It keeps the preset's paper layout, serif headings, orange arrows, and
+ * purple dashed relationships, while making node cards white, using
+ * blue-violet text, and lightening the overall paper color.
+ *
+ * The override is intentionally scoped to the light theme. Dark mode keeps
+ * the stock editorial palette.
+ */
+html[data-preset="editorial"][data-theme="light"],
+svg[data-preset="editorial"][data-theme="light"] {
+  --bg: #fbf8f1;
+  --grid: #ece5d8;
+  --panel: #fffdf9;
+  --panel-border: #d8cebd;
+  --lane-fill: #ffffff;
+  --lane-stroke: #d8cebd;
+  --mask: #ffffff;
+  --text: #3f3a9c;
+  --text-muted: #5b55b8;
+  --text-dim: #8e89cc;
+  --text-faint: #9d98d8;
+  --text-heading: #332f8f;
+  --edge-label: #5b55b8;
+}
+
+html[data-theme="light"] svg[data-preset="editorial"] [data-node-card] > rect[data-animate="node"],
+svg[data-preset="editorial"][data-theme="light"] [data-node-card] > rect[data-animate="node"] {
+  fill: #ffffff;
+}
+
+html[data-theme="light"] svg[data-preset="editorial"] text:is(.t-frontend, .t-backend, .t-database, .t-cloud, .t-security, .t-messagebus, .t-external),
+svg[data-preset="editorial"][data-theme="light"] text:is(.t-frontend, .t-backend, .t-database, .t-cloud, .t-security, .t-messagebus, .t-external) {
+  fill: var(--text-muted);
+}
+
+html[data-theme="light"] svg[data-preset="editorial"] text.t-edge-emphasis,
+svg[data-preset="editorial"][data-theme="light"] text.t-edge-emphasis {
+  fill: var(--text);
+}
+
+html[data-theme="light"] svg[data-preset="editorial"] text:is(.t-edge-dashed, .t-edge-security),
+svg[data-preset="editorial"][data-theme="light"] text:is(.t-edge-dashed, .t-edge-security) {
+  fill: var(--text-muted);
+}

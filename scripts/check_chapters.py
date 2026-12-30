@@ -34,14 +34,13 @@ from doccheck_common import (
 
 REQUIRED_SECTIONS = (
     "学习目标",
-    "环境及版本说明",
     "核心内容",
     "技术图表",
-    "实际案例",
     "本章小结",
     "参考资料",
     "章节导航",
 )
+OPTIONAL_SECTIONS = ("环境及版本说明", "实际案例")
 PROCEDURE_HEADINGS = ("操作步骤", "技术原理")
 PLACEHOLDER_RE = re.compile(
     r"(\{\{[^{}\n]+\}\}|\b(?:TODO|TBD|FIXME)\b|待补充|待编写|待制作|待核实|待完成|正文未编写|占位符|此处填写|请替换)"
@@ -79,16 +78,20 @@ def check_completed_chapter(root: Path, readme: Path, row: dict[str, str], rows:
             errors.append(f"{location}: 已完成章节缺少二级标题“{required}”")
         elif section_is_empty(sections[required]):
             errors.append(f"{location}: 章节“{required}”内容为空")
+    for optional in OPTIONAL_SECTIONS:
+        if optional in sections and section_is_empty(sections[optional]):
+            errors.append(f"{location}: 章节“{optional}”内容为空")
     if not any(title.startswith(PROCEDURE_HEADINGS) for title in sections):
         errors.append(f"{location}: 已完成章节缺少“操作步骤”或“技术原理”章节")
     for title in sections:
         if title.startswith(PROCEDURE_HEADINGS) and section_is_empty(sections[title]):
             errors.append(f"{location}: 章节“{title}”内容为空")
 
-    environment = sections.get("环境及版本说明", "")
-    for label in ("适用 DSH 版本", "验证状态"):
-        if label not in environment:
-            errors.append(f"{location}: “环境及版本说明”缺少“{label}”记录")
+    environment = sections.get("环境及版本说明")
+    if environment:
+        for label in ("适用 DSH 版本", "验证状态"):
+            if label not in environment:
+                errors.append(f"{location}: “环境及版本说明”缺少“{label}”记录")
     references = sections.get("参考资料", "")
     if references and not (
         "http://" in references

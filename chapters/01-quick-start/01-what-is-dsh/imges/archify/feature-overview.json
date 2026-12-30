@@ -3,11 +3,11 @@
   "diagram_type": "architecture",
   "meta": {
     "title": "DeepSeek Harness 功能概览",
-    "subtitle": "DSH 0.4.0-rc.1 · 按 Profile / Preset 组合的能力域",
+    "subtitle": "按 Profile / Preset 组合的能力域",
     "locale": "zh-CN",
     "output": "imges/archify/feature-overview.html",
     "quality_profile": "showcase",
-    "visual_preset": "blueprint",
+    "visual_preset": "editorial",
     "animation": "none",
     "feedback_links": false
   },
@@ -161,15 +161,15 @@
   ],
   "cards": [
     {
-      "dot": "cyan",
+      "dot": "violet",
       "title": "读图边界",
       "items": [
-        "这是 0.4.0-rc.1 的能力域概览，不是启动时的默认插件清单。",
+        "这是能力域概览，不是启动时的默认插件清单。",
         "入口、工具、预设和平台支持由 Profile、Preset、插件、模型配置及操作系统共同决定。"
       ]
     },
     {
-      "dot": "slate",
+      "dot": "orange",
       "title": "图示关系",
       "items": [
         "Web UI、CLI 与 SDK 驱动同一套会话运行时。",
@@ -178,10 +178,10 @@
     },
     {
       "dot": "slate",
-      "title": "本次验证范围",
+      "title": "版本与范围",
       "items": [
-        "图中功能依据官方 0.4.0-rc.1 文档与随包源码整理。",
-        "本文实测涵盖版本命令、Web UI 启动与未配置凭据的首屏，未逐项执行全部能力。"
+        "图中功能依据 DeepSeek Harness 官方文档与随包说明整理。",
+        "可用能力随所安装版本、Profile、Preset、插件、模型配置与操作系统变化，请以实际环境为准。"
       ]
     }
   ]
