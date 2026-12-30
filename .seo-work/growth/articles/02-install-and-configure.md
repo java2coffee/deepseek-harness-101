@@ -59,7 +59,7 @@ dsh web: http://127.0.0.1:<端口>/?token=<进程 token>
 
 如果已经有历史工作区、Profile 或会话，首次界面可能不同。项目章节记录的是空安装条件下的观察，不应把它推广为所有已有数据安装的固定行为。
 
-## 四、配置模型与凭据
+## 四、模型配置
 
 打开 **Settings → Models**。配置时至少要区分三层：
 
@@ -71,7 +71,7 @@ DeepSeek API 卡片提供只写密钥输入。保存后页面只显示脱敏圆�
 
 密钥不要写进仓库、Issue、聊天记录或录屏。需要真实会话时，也建议先在隔离的 `DSH_HOME` 或测试 profile 中完成验证。
 
-如果要接入第三方提供商或自定义模型 API，项目 DSH-104 还给出了协议选择、模型发现、手动录入模型、模型选择器与辅助模型的说明。注意：
+如果要接入第三方提供商或自定义模型 API，项目 DSH-104 还给出了提供方类型、模型列表更新、自定义提供方字段、推理等级、图片输入与排错的说明。注意：
 
 - “凭据已保存”“模型列表已加载”“模型已经出现在选择器中”都不等于推理请求一定成功；
 - 状态圆点、环境变量检测和模型探测不能证明密钥有效或额度充足；
@@ -108,8 +108,7 @@ DeepSeek API 卡片提供只写密钥输入。保存后页面只显示脱敏圆�
 
 - [DSH-102 安装与首次启动：桌面版、npm 与 Python SDK](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/02-install-and-launch/)
 - [DSH-103 DeepSeek Harness 桌面版使用：界面、首次配置与实战任务](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/03-dsh-desktop-usage/)
-- [DSH-104 配置模型与凭据：DeepSeek、第三方提供商和自定义端点](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/04-configure-models/)
-- [DSH-105 工作区、会话与模式](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/05-workspace-and-modes/)
+- [DSH-104 模型配置：DeepSeek、目录提供方与自定义提供方](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/04-configure-models/)
 - [项目首页](https://github.com/java2coffee/deepseek-harness-101)
 
 下一篇建议读：《DeepSeek Harness Skills 使用指南》。

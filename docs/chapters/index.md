@@ -1,21 +1,19 @@
 ---
 layout: page
 title: "完整章节目录"
-description: "DeepSeek Harness 101 的六个模块、31 篇教程目录。"
+description: "DeepSeek Harness 101 的六个模块、29 篇教程目录。"
 ---
 
 # 完整章节目录
 
-本教程共六个模块、31 篇文章。章节正文与图片来自项目的 `chapters/` 目录。
+本教程共六个模块、29 篇文章。章节正文与图片来自项目的 `chapters/` 目录。
 
 ## 模块一：DSH 快速入门
 
 - [DSH-101 · 认识 DeepSeek Harness：定位、入口形态与能力边界](01-quick-start/01-what-is-dsh/)
 - [DSH-102 · 安装与首次启动：桌面版、npm 与 Python SDK](01-quick-start/02-install-and-launch/)
 - [DSH-103 · DeepSeek Harness 桌面版使用：界面、首次配置与实战任务](01-quick-start/03-dsh-desktop-usage/)
-- [DSH-104 · 配置模型与凭据：DeepSeek、第三方提供商和自定义端点](01-quick-start/04-configure-models/)
-- [DSH-105 · 工作区、会话与模式：把 DSH 带入真实项目](01-quick-start/05-workspace-and-modes/)
-- [DSH-106 · 第一个代码任务：让 DSH 修改、运行并验证](01-quick-start/06-first-code-task/)
+- [DSH-104 · 模型配置：DeepSeek、目录提供方与自定义提供方](01-quick-start/04-configure-models/)
 
 ## 模块二：DSH 核心功能
 

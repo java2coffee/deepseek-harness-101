@@ -60,7 +60,7 @@ Goal 适合“完成一次迁移”或“修复所有失败门禁”这类需要
 
 ### 前置条件
 
-- 已完成 [DSH-106](../../01-quick-start/06-first-code-task/)，能在 Standard mode 会话中完成一个小任务。
+- 已完成 [DSH-103](../../01-quick-start/03-dsh-desktop-usage/)，能在标准模式会话中完成一个小任务。
 - 使用支持斜杠命令的 Web UI；Goal 与待办工具需当前 preset 实际提供。
 - 准备一个只读示例仓库；本章实测复用 [DSH-201 的 examples](https://github.com/java2coffee/deepseek-harness-101/blob/main/chapters/02-core/01-files-and-code-context/examples/README.md)。不要直接在教程仓库中运行任务，先复制到独立工作区，以免计划或 Goal 测试意外修改文件。
 

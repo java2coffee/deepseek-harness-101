@@ -24,21 +24,9 @@
       },
       {
         "id": "DSH-104",
-        "short": "配置模型与凭据",
-        "title": "配置模型与凭据：DeepSeek、第三方提供商和自定义端点",
+        "short": "模型配置",
+        "title": "模型配置：DeepSeek、目录提供方与自定义提供方",
         "url": "/chapters/01-quick-start/04-configure-models/"
-      },
-      {
-        "id": "DSH-105",
-        "short": "工作区、会话与模式",
-        "title": "工作区、会话与模式：把 DSH 带入真实项目",
-        "url": "/chapters/01-quick-start/05-workspace-and-modes/"
-      },
-      {
-        "id": "DSH-106",
-        "short": "第一个代码任务",
-        "title": "第一个代码任务：让 DSH 修改、运行并验证",
-        "url": "/chapters/01-quick-start/06-first-code-task/"
       }
     ]
   },

@@ -1,0 +1,77 @@
+DSH-104 模型配置章节：公开证据说明
+==================================================
+
+章节：chapters/01-quick-start/04-configure-models/README.md
+整理日期：2026-12-30
+适用安装：DeepSeek Harness 桌面版与 Web UI；界面会随发布版本变化
+
+一、当前版本说明
+
+2026-12-30，维护者要求放弃 DSH-104 原正文，按指定的模型配置资料重写，并直接采用该资料的内容、表格和图形，正文不说明来源。当前正文已按此要求替换，使用 5 张表、1 个 YAML 配置示例和 8 张图片；正文、表格与图片在章节中的顺序按教程结构重新组织。
+
+本章当前不包含本项目自行采集的模型配置截图或 Archify 图表。初版的凭据路径图、三张隔离环境截图、Archify 源文件及回执已从当前树移除；Step 11 的原始验证记录另见同目录的历史文件 `dsh104-model-settings.txt` 与 `dsh104-env-fallback.txt`。
+
+二、图片来源
+
+来源页面：https://www.runoob.com/deepseek-harness/deepseek-harness-model-providers.html
+来源条款：https://www.runoob.com/disclaimer
+访问日期：2026-12-30
+
+当前引用 8 张，全部来自该页面，按原图下载并重命名。尺寸、字节数与 SHA-256 如下：
+
+2560x1640，83,778 字节，e786388d75f23ae63ccc30faf9fda18d5d160a6b63597092a9f666877b5cbb8f  model-settings-page.jpg
+  <- https://www.runoob.com/wp-content/uploads/2026/08/harness-0.2.1-models.jpg
+
+1534x852，48,561 字节，7b3e8e7de9c674391a42577460f9d79f333800c3f92b415d39c491a97f178aa0  add-provider.png
+  <- https://www.runoob.com/wp-content/uploads/2026/08/runoob_1787307137292.png
+
+1618x894，27,462 字节，8ef3df450d863a4e05619d69a3781821367bcac8491f122e300fa74a3e9dc96c  zhipu-coding-plan.png
+  <- https://www.runoob.com/wp-content/uploads/2026/08/runoob_1787307137292-1.png
+
+2024x850，64,253 字节，a63493a3a6c913ab9405e2fba6559bb97e40493720ed7a6f3828942f469e930e  model-selector-glm.png
+  <- https://www.runoob.com/wp-content/uploads/2026/08/runoob_1787307457143.png
+
+1544x436，16,549 字节，becb7696d64510259d3c1eb68ef332cd19192a6c72482c09b7d8c98ecc990166  add-custom-provider.png
+  <- https://www.runoob.com/wp-content/uploads/2026/08/runoob_1787307671181.png
+
+2560x1640，105,208 字节，4b8c061ab9e9fefb41b3cea963fce3f80b28890909da61c63ff7f9cb9b07087b  custom-provider-form.jpg
+  <- https://www.runoob.com/wp-content/uploads/2026/08/harness-0.2.1-custom-provider.jpg
+
+1128x864，57,720 字节，3f2ffd931ee8776603e0f2fcc3a4b0e57795c05190f643be3989546f4395c63e  custom-provider-fields.png
+  <- https://www.runoob.com/wp-content/uploads/2026/08/providers-custom-form.zh_.png
+
+2560x1640，96,407 字节，d28c046e449e413c079675b84fd661407d8a4e97b9d326243ac6a7de48324121  image-input-options.jpg
+  <- https://www.runoob.com/wp-content/uploads/2026/08/harness-0.2.1-image-input.jpg
+
+图片映射、版权与许可状态同时记录在 `THIRD_PARTY_NOTICES.md`；再分发许可尚未确认，登记为 `IMG-003`。这些图片不在本项目 MIT 许可范围内。
+
+三、内容与表格
+
+当前正文集成以下内容：
+
+- 提供方类型表：DeepSeek、目录提供方、自定义提供方，3 个数据行。
+- 原生认证提供方表：Bedrock、Vertex、Azure、Codex，4 个数据行。
+- 自定义提供方字段表：Provider ID、显示名称、基础 URL、API 协议、凭据、模型，6 个数据行。
+- 推理等级兼容配置表：默认开启思考的网关与隐藏档位选择，2 个数据行。
+- 排错表：MISSING_CREDENTIAL、UNKNOWN_MODEL、获取可用模型返回 401、UNSUPPORTED_REASONING_EFFORT、CLIENT_UPGRADE_REQUIRED、图片在发送前被拒绝、提供方拒绝带图片请求，7 个数据行。
+- `$DSH_HOME/profiles/web/cordis.patch.yml` 的完整提供方配置示例，以及 `input`、`defaultInput`、`modelOverrides`、`inputModalities` 的说明。
+
+正文的“学习目标”“核心内容”“技术图表”“操作步骤”“本章小结”和“章节导航”按项目模板组织；“技术图表”使用模型设置页配图，其余 7 张按主题放入目录提供方、自定义提供方与图片输入的操作说明中。
+
+四、验证范围
+
+- 本次只做资料集成、图片下载与章节结构核对，未在当前环境重新执行模型设置、凭据保存、模型列表刷新、模型发现、推理请求或图片请求。
+- 未使用真实 DeepSeek、目录提供方或自定义提供方的凭据；正文中的 URL、模型名、菜单名与配置键均来自指定资料，不代表本项目独立实测。
+- 正文中的图片包含资料作者的操作界面与演示内容；不代表当前 DSH 版本的界面一定相同。
+
+五、隐私与许可
+
+- 图片中未见真实 API 密钥或 token；密钥输入框显示为遮罩。界面中可见演示账号、工作区、会话标题与模型名称，属于资料页面的演示内容。
+- 8 张图片的来源页许可状态未确认，已在 `THIRD_PARTY_NOTICES.md` 登记，并在 `BLOCKERS.md` 登记为 `IMG-003`。
+- 正文未复制来源页面的网站导航、广告、评论或其他非教程内容。
+
+六、历史记录
+
+- `dsh104-model-settings.txt` 与 `dsh104-env-fallback.txt` 记录 Step 11（2026-12-28）在隔离环境中对初版 DSH-104 进行的模型设置、只写凭据、环境后备、本地 `/v1/models` 发现与模型选择观察；这些记录保留为历史资料，不再对应当前正文的验证范围。
+- 初版使用的 `model-credentials-boundary.svg`、`model-settings.png`、`custom-provider-form.png`、`model-selector.png` 与 Archify 源/HTML/回执已从当前树移除；历史提交仍可追溯。
+- `examples/` 目录中的本地模型发现测试网关与配置片段仍然保留，当前正文不再引用。

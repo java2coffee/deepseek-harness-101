@@ -1,3 +1,4 @@
+historical_note=Step 11 初版 DSH-104 的验证记录；2026-12-30 Step 63 已按用户指定资料重写章节，当前正文不再引用初版截图与 Archify 图表，当前说明见 docs/evidence/dsh104-model-config.txt
 DSH-104 environment-variable fallback observation
 observed_at=2026-12-28 CST
 dsh_version=0.4.0-rc.1

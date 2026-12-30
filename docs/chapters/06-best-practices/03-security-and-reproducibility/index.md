@@ -74,7 +74,7 @@ Error: Patch rejected before any change (1 problems):
 
 ### 前置条件
 
-- 已完成 [DSH-106](../../01-quick-start/06-first-code-task/)、[DSH-401](../../04-projects/01-bugfix-and-regression/) 与 [DSH-602](../02-models-and-cost/)，能读懂权限、审批与验收证据。
+- 已完成 [DSH-103](../../01-quick-start/03-dsh-desktop-usage/)、[DSH-401](../../04-projects/01-bugfix-and-regression/) 与 [DSH-602](../02-models-and-cost/)，能读懂权限、审批与验收证据。
 - 本机有 Node.js 与 Git；本次验证使用 Node.js `v26.14.0`。
 - 只使用临时目录与隔离配置，不读取真实 profile，不写入真实凭据。
 

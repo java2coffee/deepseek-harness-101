@@ -79,7 +79,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 | 极简模式 `minimal` | Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比其基础表现。 |
 | 创造模式 `creator` | 用对话定制 DSH：让 Agent 编写插件，添加新功能或界面；也能组合工具和提示词，创建自己的模式。 |
 
-模式在会话开始时确定，不能在同一会话内切换；需要不同模式时请新建会话。[DSH-105](../05-workspace-and-modes/README.md) 已在 Web UI 中实际验证了标准与聊天模式的差异及模式菜单，其他模式的功能范围仍需逐项实测。
+模式在会话开始时确定，不能在同一会话内切换；需要不同模式时请新建会话。模式与菜单会随版本变化，其他模式的功能范围仍需按本机版本逐项确认。
 
 ![DSH 模式菜单截图：可见标准模式、PTC 模式、极简模式与创造模式](imges/java2coffee-web-modes.png)
 
@@ -133,7 +133,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 建议先沿“模块一 → 模块二 → 模块三 → 模块四”走主线；模块五适合想读源码时学，模块六适合需要建立团队规范时学。完整篇目与前置关系见[路线图](../../../ROADMAP.md)。
 
-安装与首次启动、模型配置、工作区与会话模式、第一个代码任务，分别见 [DSH-102](../02-install-and-launch/README.md)、[DSH-104](../04-configure-models/README.md)、[DSH-105](../05-workspace-and-modes/README.md) 与 [DSH-106](../06-first-code-task/README.md)；本文只建立概念边界，不重复这些操作命令。
+安装与首次启动、模型配置，分别见 [DSH-102](../02-install-and-launch/README.md) 与 [DSH-104](../04-configure-models/README.md)；本文只建立概念边界，不重复这些操作命令。
 
 ## 技术原理
 

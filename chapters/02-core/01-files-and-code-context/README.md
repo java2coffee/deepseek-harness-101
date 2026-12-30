@@ -62,7 +62,7 @@ DSH 并不是“看到整个仓库”后再回答。它要通过 `glob` 找文�
 
 ### 前置条件
 
-- 已完成 [DSH-106](../../01-quick-start/06-first-code-task/README.md)，能在标准模式会话中发出任务并查看 Trajectory 与 Review。
+- 已完成 [DSH-103](../../01-quick-start/03-dsh-desktop-usage/README.md)，能在标准模式会话中发出任务并查看执行过程与结果。
 - 本机有 Node.js；本章验证版本为 `v26.14.0`。
 - 使用本章 [examples 目录](examples/README.md) 中的起始仓库。不要直接在教程仓库中让 DSH 修改，先复制到独立工作区。
 
@@ -187,4 +187,4 @@ node --test
 
 ## 章节导航
 
-[← 上一篇](../../01-quick-start/06-first-code-task/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../02-shell-and-jobs/README.md)
+[← 上一篇](../../01-quick-start/04-configure-models/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../02-shell-and-jobs/README.md)

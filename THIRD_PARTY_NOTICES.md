@@ -84,6 +84,23 @@ SOFTWARE.
 - 许可状态：该页免责声明仅说明内容用于个人学习、研究或欣赏及其他非商业性、非盈利性用途，未确认允许本项目在 MIT 许可下再分发当前保留的 6 张图片；已登记为发布阻塞项 `IMG-002`。这些图片不在本项目 MIT 许可范围内。
 - 当前树：DSH-103 包含上述 6 张来源页面图片与 5 张维护者提供的图片；若后续确认授权、替换或移除，应同步章节、站点、检查与本节声明。
 
+## 菜鸟教程模型配置页图片
+
+- 来源页面：[菜鸟教程《DeepSeek Harness 模型配置》](https://www.runoob.com/deepseek-harness/deepseek-harness-model-providers.html)，版权归原作者或权利人所有；使用条款见[菜鸟教程免责声明](https://www.runoob.com/disclaimer)。
+- 引用方式：DSH-104 当前保留并引用该页面的 8 张图片，按原图下载并重命名保存于 `chapters/01-quick-start/04-configure-models/imges/`。正文不单列来源，出处、图片映射与许可信息统一记录于本声明。原图与本地文件名对应如下：
+  - <https://www.runoob.com/wp-content/uploads/2026/08/harness-0.2.1-models.jpg> → `model-settings-page.jpg`
+  - <https://www.runoob.com/wp-content/uploads/2026/08/runoob_1787307137292.png> → `add-provider.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/08/runoob_1787307137292-1.png> → `zhipu-coding-plan.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/08/runoob_1787307457143.png> → `model-selector-glm.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/08/runoob_1787307671181.png> → `add-custom-provider.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/08/harness-0.2.1-custom-provider.jpg> → `custom-provider-form.jpg`
+  - <https://www.runoob.com/wp-content/uploads/2026/08/providers-custom-form.zh_.png> → `custom-provider-fields.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/08/harness-0.2.1-image-input.jpg> → `image-input-options.jpg`
+- 文字、表格与示例引用：DSH-104 当前正文的提供方类型、模型列表更新、目录提供方、自定义提供方、推理等级、图片输入与排错内容，以及提供方类型表、原生认证表、自定义提供方字段表、推理等级兼容配置表、排错表和 YAML 提供方配置示例，均来自该页面；正文不单列来源。原 Archify 凭据图、三张隔离环境截图及其源文件已从当前树移除；旧版 Step 11 证据保留为历史资料。页面中的界面版本、模型名称与菜单项可能与本机版本不同。
+- 许可状态：该页免责声明只说明内容用于个人学习、研究或欣赏及其他非商业性、非盈利性用途，未确认允许本项目在 MIT 许可下再分发这些图片与正文；已在项目内部发布阻塞记录中登记 `IMG-003`。相关图片与文字不在本项目 MIT 许可范围内。
+- 图片画面：原图保留演示账号 `xxx`、会话标题与来源页面的演示内容（部分画面可见 RUNOOB.COM 字样）。这些画面不含真实 API 密钥；正文未利用这些画面说明来源。
+- 当前树：DSH-104 包含上述 8 张来源页面图片；若后续确认授权、替换或移除，应同步章节、站点、证据与本节声明。
+
 ## GitHub Actions 依赖
 
 工作流引用 GitHub 官方动作，不在仓库中复制其代码：
@@ -98,5 +115,5 @@ SOFTWARE.
 ## 检查范围
 
 - 检查器与自动测试仅使用 Python 标准库，不引入第三方 Python 依赖。
-- 本项目自行采集的正式截图来自实际运行的 DSH 核验版本（记录见各章证据）；截图文件不含 EXIF 或个人数据；启动 token 已脱敏。DSH-102 另含三张第三方安装页图片，DSH-103 含 6 张第三方桌面版页面图片与 5 张维护者提供的图片，出处与许可见上节。
-- 如后续提交新增第三方内容，贡献者必须同时更新本声明并确认许可允许再分发。
+- 本项目自行采集的正式截图来自实际运行的 DSH 核验版本（记录见各章证据）；截图文件不含 EXIF 或个人数据；启动 token 已脱敏。DSH-102 另含三张第三方安装页图片，DSH-103 含 6 张第三方桌面版页面图片与 5 张维护者提供的图片，DSH-104 含 8 张第三方模型配置页图片及相应文字、表格，出处与许可见上节。
+- 如后续提交新增第三方内容，贡献者必须同时更新本声明并确认许可允许再分发。DSH-104 当前包含 8 张第三方模型配置页图片与相应文字、表格；来源与许可状态见本节上方记录（`IMG-003`）。
