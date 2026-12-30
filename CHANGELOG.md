@@ -8,7 +8,7 @@
 
 - 建立六模块、30 篇的完整章节目录与 [ROADMAP.md](ROADMAP.md)。
 - 完成首篇教程 [DSH-101 · 认识 DeepSeek Harness](chapters/01-quick-start/01-what-is-dsh/README.md)：正文、2 张 Archify 技术图表与 1 张隔离环境 Web UI 截图；首篇通过独立质量验收，状态为 READY。
-- 完成第二篇教程 [DSH-102 · 安装与首次启动：运行 DSH Web UI](chapters/01-quick-start/02-install-and-launch/README.md)：正文、1 张本地启动边界图与 2 张隔离环境首次界面截图；通过独立质量验收，状态为 READY。
+- 完成第二篇教程 [DSH-102 · 安装与首次启动：桌面版、npm 与 Python SDK](chapters/01-quick-start/02-install-and-launch/README.md)：正文、1 张本地启动边界图与 2 张隔离环境首次界面截图；通过独立质量验收，状态为 READY。
 - 完成第三篇教程 [DSH-103 · 配置模型与凭据](chapters/01-quick-start/03-configure-models/README.md)：正文、1 张凭据路径图、3 张隔离环境界面截图，以及只做模型发现的本地测试网关和配置片段示例；通过独立质量验收，状态为 READY。
 - 完成第四篇教程 [DSH-104 · 工作区、会话与模式](chapters/01-quick-start/04-workspace-and-modes/README.md)：正文与 5 张隔离环境界面截图，覆盖工作区添加、主目录与第二文件夹、模式菜单、工具边界和只读探索；通过独立质量验收，状态为 READY。
 - 完成第五篇教程 [DSH-105 · 第一个代码任务](chapters/01-quick-start/05-first-code-task/README.md)：正文、3 张隔离环境界面截图，以及最小 Node.js 示例、起始失败测试、实现、测试验收和权限审批演练记录；通过独立质量验收，状态为 READY。
@@ -32,6 +32,8 @@
 
 ### Changed
 
+- DSH-102 调整为“桌面版、npm 与 Python SDK”三种安装入口，移除固定 DSH 版本号，新增桌面版下载与首次打开、Python SDK 安装与最小调用说明；加入三张安装配图并重新生成 Archify 启动边界图。章节配图总数由 109 张增至 112 张（模块一 25 张）。
+- DSH-102 保留维护者新增的三种入口信息图，补充“首次配置与第一个任务”“桌面版与 Web UI 有什么区别？”与“常用命令速查”，并增加 Profile 模板/CLI 官方参考资料；补充浏览器打开 `127.0.0.1:3080` 白屏时改用 `localhost` 或无痕窗口的排查建议；章节配图总数更新为 113 张（模块一 26 张）。
 - DSH-101 精简为定位与能力说明：版本号泛化为 `<version>`，移除“操作步骤”“实际案例”与“环境及版本说明”小节，并同步更新功能概览图、图注和参考资料。
 - DSH-101 的两张 Archify 图改用 `editorial` 浅色样式（暖纸色、衬线标题、紫色与橙色强调）并重新生成，同步更新 SVG、HTML、JSON 源与站点副本。
 - DSH-101 的两张 Archify 图进一步调整为白色卡片、蓝紫色文字与更浅的纸色背景，保留 `editorial` 的橙色主强调与紫色虚线；同步更新图表源、页面与站点副本。

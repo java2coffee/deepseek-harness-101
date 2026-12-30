@@ -6,7 +6,7 @@
 
 - 组件：Archify `3.5.0`，固定 commit [`4bf3d33a43a7f95e8c0af6c6194eafda4fcc8c87`](https://github.com/tt-a1i/archify/tree/4bf3d33a43a7f95e8c0af6c6194eafda4fcc8c87)。
 - 许可：Apache License 2.0，保留历史 MIT 授权与第三方声明。版权归 `tt-a1i (Archify)`、`Cocoon AI` 及相应作者所有。
-- 使用方式：DSH-101 的两张图表由 Archify 3.5.0 生成；仓库保留其原生 JSON、交互 HTML 与最终 SVG。Archify CLI/Skill 本体不纳入首版公开文件；生成物内嵌 Archify 运行时代码与模板。
+- 使用方式：DSH-101 的两张图表与 DSH-102 的本地启动边界图由 Archify 3.5.0 生成；仓库保留其原生 JSON、交互 HTML 与最终图（DSH-102 的最终图由维护者替换为 `java2coffee-local-startup-boundary.png`，同 stem 的源 JSON/HTML 保留）。Archify CLI/Skill 本体不纳入首版公开文件；生成物内嵌 Archify 运行时代码与模板。
 - 许可文本位置：每个生成的交互 HTML 在 `archify-software-notices` 中保留完整软件声明与许可证；导出的 SVG 也内嵌字体与软件许可声明。再分发时请不要删除这些声明。
 - 上游资料：[Archify 仓库](https://github.com/tt-a1i/archify)、[Archify LICENSE](https://github.com/tt-a1i/archify/blob/main/LICENSE)、[Archify NOTICE](https://github.com/tt-a1i/archify/blob/main/NOTICE)、[Archify THIRD_PARTY_NOTICES](https://github.com/tt-a1i/archify/blob/main/THIRD_PARTY_NOTICES.md)。
 
@@ -59,6 +59,16 @@ SOFTWARE.
 - 引用方式：DSH-101 的“AI 工程范式的三次跃迁”和“Harness 与相关工具的关系”两节是对该页面相关段落与表格的改写引用。当前版本的公开文件未包含该页面的图片或完整正文。
 - 观点归属：上述两节分别转述该页面的归纳和产品对比观点。“AI 工程范式的三次跃迁”的划分不是 DSH 官方术语；“Harness 与相关工具的关系”中的第三方产品定位与对比仅代表该页面观点，不是本项目的独立评测。DSH 自身的技术事实以本项目引用的官方资料为准，其他产品请以各自官方说明为准。
 
+## 菜鸟教程安装页图片
+
+- 来源页面：[菜鸟教程《DeepSeek Harness 安装教程：桌面版、npm、源码与 Python SDK》](https://www.runoob.com/deepseek-harness/deepseek-harness-install.html)，版权归原作者或权利人所有；使用条款见[菜鸟教程免责声明](https://www.runoob.com/disclaimer)。
+- 引用方式：DSH-102 的图 1（官网桌面端下载入口）、图 2（桌面端界面示例）与图 3（`dsh web` 终端输出）来自该页面，按原图复制并重新命名，分别保存为 `desktop-download-page.png`、`desktop-app-interface.png` 与 `npm-web-ui-terminal.png`。原图 URL 为：
+  - <https://www.runoob.com/wp-content/uploads/2026/08/runoob_1792211603051.png>
+  - <https://www.runoob.com/wp-content/uploads/2026/08/runoob_1dd.png>
+  - <https://www.runoob.com/wp-content/uploads/2026/08/runoob_1787194344146.png>
+- 许可状态：该页免责声明只说明用于个人学习、研究或欣赏及其他非商业性、非盈利性用途，未确认允许本项目在 MIT 许可下再分发这些图片；已在项目内部发布阻塞记录中登记 `IMG-001`。图片不在本项目 MIT 许可范围内。
+- 当前树：DSH-102 包含上述三张图片；若后续确认授权、替换或移除，应同步章节、站点与本节声明。该页另有一张 `npx` 首次安装提示图未纳入当前章节。
+
 ## GitHub Actions 依赖
 
 工作流引用 GitHub 官方动作，不在仓库中复制其代码：
@@ -73,5 +83,5 @@ SOFTWARE.
 ## 检查范围
 
 - 检查器与自动测试仅使用 Python 标准库，不引入第三方 Python 依赖。
-- 正式截图来自实际运行的 DSH 0.4.0-rc.1；截图文件不含 EXIF 或个人数据；启动 token 已脱敏。
+- 本项目自行采集的正式截图来自实际运行的 DSH 核验版本（记录见各章证据）；截图文件不含 EXIF 或个人数据；启动 token 已脱敏。DSH-102 另含三张第三方安装页图片，出处与许可见上节。
 - 如后续提交新增第三方内容，贡献者必须同时更新本声明并确认许可允许再分发。

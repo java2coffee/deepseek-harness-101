@@ -65,7 +65,7 @@ DSH 运行在 Cordis 插件框架之上，模型适配器、工具注册表、�
 | 编号 | 文章 | 学习重点 |
 | --- | --- | --- |
 | DSH-101 | [认识 DeepSeek Harness：定位、入口形态与能力边界](chapters/01-quick-start/01-what-is-dsh/README.md) | 产品定位、入口形态、能力地图和学习路径 |
-| DSH-102 | [安装与首次启动：运行 DSH Web UI](chapters/01-quick-start/02-install-and-launch/README.md) | npm 启动、token 与会话、默认工作区和安全停止 |
+| DSH-102 | [安装与首次启动：桌面版、npm 与 Python SDK](chapters/01-quick-start/02-install-and-launch/README.md) | 三种安装入口、token 与会话、默认工作区和安全停止 |
 | DSH-103 | [配置模型与凭据：DeepSeek、第三方提供商和自定义端点](chapters/01-quick-start/03-configure-models/README.md) | 模型与凭据分层、环境后备、四种协议、自定义端点与模型选择 |
 | DSH-104 | [工作区、会话与模式：把 DSH 带入真实项目](chapters/01-quick-start/04-workspace-and-modes/README.md) | 工作区目录、会话上下文、标准模式与聊天模式 |
 | DSH-105 | [第一个代码任务：让 DSH 修改、运行并验证](chapters/01-quick-start/05-first-code-task/README.md) | 指令、工具调用、审批、差异检查和测试验收 |

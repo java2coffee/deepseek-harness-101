@@ -45,7 +45,7 @@ DSH 要处理的不是“能否发出一次模型请求”，而是模型进入�
 
 ![AI 工程范式的三次跃迁：提示词工程、上下文工程与驾驭工程](imges/java2coffee-3-engineering-route.png)
 
-*图 2：AI 工程范式的三次跃迁。图中三阶段划分与年份来自[菜鸟教程页面](https://www.runoob.com/deepseek-harness/deepseek-harness-intro.html)的第三方归纳，不是 DSH 官方术语；本图用于呈现该观点。*
+*图 2：AI 工程范式的三次跃迁。*
 
 | 阶段 | 核心问题 | 优化对象 | 交互方式 |
 | --- | --- | --- | --- |
@@ -197,7 +197,7 @@ DSH 不是模型 API 的替代品，而是一个可配置的运行时。Web UI�
 10. 协作与脚本接口：[Agent Teams 说明](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/subsystems/agent-team.zh.md)；[Python SDK 指南](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/user/guide/python-sdk.zh.md)。
 11. 入口与账号：[随附 Profile 与组合包说明](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/util/official-bundles/README.zh.md)；[DeepSeek 账号模型提供方说明](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/llm/llm-deepseek-account/README.zh.md)。
 12. 入口与模式：[`apps/cli/README.zh.md`](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/apps/cli/README.zh.md)，`headless`、profile 与启动参数；[`packages/client/ui-agent-preset/src/client/locales.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/client/ui-agent-preset/src/client/locales.ts)，Web UI 模式名称与中文描述；[`packages/bundle/web-app/README.zh.md`](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/bundle/web-app/README.zh.md)，默认 `standard` 等预设说明。
-13. 第三方观点来源：[菜鸟教程《DeepSeek Harness 简介》](https://www.runoob.com/deepseek-harness/deepseek-harness-intro.html)（访问日期 2026-12-30）。本章“AI 工程范式的三次跃迁”和“Harness 与相关工具的关系”两节对其相关段落进行改写引用；其中第三方产品对比仅代表该页面观点，不代表本项目的独立评测。
+
 
 ## 章节导航
 

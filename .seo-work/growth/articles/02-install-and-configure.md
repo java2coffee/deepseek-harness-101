@@ -106,7 +106,7 @@ DeepSeek API 卡片提供只写密钥输入。保存后页面只显示脱敏圆�
 
 ## 八、继续阅读
 
-- [DSH-102 安装与首次启动：运行 DSH Web UI](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/02-install-and-launch/)
+- [DSH-102 安装与首次启动：桌面版、npm 与 Python SDK](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/02-install-and-launch/)
 - [DSH-103 配置模型与凭据：DeepSeek、第三方提供商和自定义端点](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/03-configure-models/)
 - [DSH-104 工作区、会话与模式](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/04-workspace-and-modes/)
 - [项目首页](https://github.com/java2coffee/deepseek-harness-101)

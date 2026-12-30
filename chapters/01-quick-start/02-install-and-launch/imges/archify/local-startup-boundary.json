@@ -3,7 +3,7 @@
   "diagram_type": "architecture",
   "meta": {
     "title": "DSH Web UI 的本地启动与访问边界",
-    "subtitle": "0.4.0-rc.1：npm 只负责取包；浏览器经回环地址用启动 token 换取会话后进入 Web UI",
+    "subtitle": "npm 只负责取包；浏览器经回环地址用启动 token 换取会话后进入 Web UI",
     "locale": "zh-CN",
     "output": "imges/archify/local-startup-boundary.html",
     "quality_profile": "showcase",
@@ -21,7 +21,7 @@
       "type": "external",
       "icon": "external",
       "label": "npm registry",
-      "sublabel": "只下载指定版本的包",
+      "sublabel": "提供 npm 发布包",
       "row": 0,
       "col": 0
     },
@@ -48,7 +48,7 @@
       "type": "backend",
       "icon": "terminal",
       "label": "npx / dsh CLI",
-      "sublabel": "Node ^24.22.3 或 ≥26.13.1",
+      "sublabel": "Node 版本满足包声明",
       "row": 1,
       "col": 0
     },
@@ -113,7 +113,7 @@
       "id": "registry-cli",
       "from": "registry",
       "to": "cli",
-      "label": "npm 下载 0.4.0-rc.1"
+      "label": "npm 下载发布包"
     },
     {
       "id": "cli-web",
@@ -184,7 +184,7 @@
       "title": "首次进入的实测",
       "items": [
         "隔离环境打开页面后出现 Default workspace 与空白 Session；未配置模型时 Send 按钮禁用。",
-        "随包指南称全新 Web UI 需先添加工作区，与本版本实测不同；此处按实际观察表述。"
+        "Default workspace 只在符合条件的空安装自动创建；已有历史数据时，按页面实际状态选择工作区。"
       ]
     }
   ]
