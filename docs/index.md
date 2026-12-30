@@ -16,15 +16,11 @@ DeepSeek Harness 101 是一套面向中文开发者的 DeepSeek Harness（DSH）
 
 教程包含六个模块、30 篇中文图文文章，从安装配置、核心功能开始，逐步深入插件开发、项目实战、源码架构和工程最佳实践。每篇教程都提供真实操作截图或可复现的技术图表，关键章节配套可运行示例与验证证据；技术结论以官方文档、官方源码或实际运行结果为依据。
 
-教程面向没有 DSH 使用经验的读者，不要求事先了解 LLM、Agent、Skill 等通用概念；正文也不单独科普这些基础知识，只在 DSH 的具体实现和用法中解释相关术语。
 
 项目地址：<https://github.com/java2coffee/deepseek-harness-101>
 
 在线教程：<https://java2coffee.github.io/deepseek-harness-101/>
 
-> 本项目是非官方社区教程，与 DeepSeek 官方没有隶属、合作或背书关系。DeepSeek Harness 的名称、界面与相关权利归其权利人所有。
-
-本教程不限定于 DeepSeek Harness 的某个特定版本。随着官方项目持续更新，部分界面、命令和配置可能发生变化。具体操作请结合各章节的验证环境与官方文档。
 
 ## DeepSeek Harness 技术架构
 
@@ -45,7 +41,6 @@ DSH 运行在 Cordis 插件框架之上，模型适配器、工具注册表、�
 - 希望系统了解 DSH 的模型接入、工具执行、会话、插件、MCP、自动化、Agent Teams 与源码架构的读者。
 - 正在评估 DSH、需要可复现步骤和明确能力边界的团队。
 
-阅读前请准备 Node.js/npm 等基础环境；各章会在正文中列出具体前置条件与验证环境。本教程不承担通用 LLM/Agent/Skill 概念科普，也不替代 DeepSeek Harness 官方文档。
 
 ## 教程学习路线
 
