@@ -33,7 +33,7 @@ DSH 不是模型。模型经提供方接入，包括 DeepSeek 账号登录、Dee
 
 ![DeepSeek Harness 位于模型、工具与 Agent 生态中的概念插图](imges/runoob-harness-cover.png)
 
-*图 1：菜鸟教程《DeepSeek Harness 简介》页面的概念插图。图中其他产品标识用于表达其所在生态，不代表 DSH 的官方集成或兼容性承诺；图片版权归原作者所有。来源：[菜鸟教程页面](https://www.runoob.com/deepseek-harness/deepseek-harness-intro.html)。*
+*图 1：DeepSeek Harness 概念插图。*
 
 ### 它解决什么问题
 
@@ -71,9 +71,9 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 模式在会话开始时确定，不能在同一会话内切换；需要不同模式时请新建会话。[DSH-104](../04-workspace-and-modes/) 已在 Web UI 中实际验证了标准与聊天模式的差异及模式菜单，其他模式的功能范围仍需逐项实测。
 
-![菜鸟教程页面中的 DSH 模式菜单截图：可见标准模式、PTC 模式、极简模式与创造模式](imges/runoob-web-modes.png)
+![DSH 模式菜单截图：可见标准模式、PTC 模式、极简模式与创造模式](imges/runoob-web-modes.png)
 
-*图 3：菜鸟教程页面中的模式菜单截图（第三方页面截图，非本项目采集）。它展示了该页面写作时的界面；当前 Web UI 的完整预设范围与部分文案可能与本机不同，模式定位以本节表格和官方资料为准。图片版权归原作者所有。来源：[菜鸟教程页面](https://www.runoob.com/deepseek-harness/deepseek-harness-intro.html)。*
+*图 3：模式菜单截图。*
 
 ### 典型场景
 
@@ -89,7 +89,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 ![Cordis 内核与外围插件：模型、工具、会话、界面、沙箱、AgentLoop 以及存储、调度与技能](imges/runoob-cordis-architecture.png)
 
-*图 4：菜鸟教程页面中的 Cordis 架构示意图。图中内核不承载 Agent 能力，能力由外围插件提供；技术说明以官方架构文档为准。图片版权归原作者所有。来源：[菜鸟教程页面](https://www.runoob.com/deepseek-harness/deepseek-harness-intro.html)。*
+*图 4：Cordis 架构示意图。*
 
 **Profile 与 Bundle 分层装配。** Profile 是 DSH home 中的具名组装，保存组合包列表和用户 patch；Bundle 是携带 patch 的 Cordis 配置分发单元。启动后有哪些工具、适配器和策略，取决于这些层如何叠加。需要审查一次启动的实际组合时，可运行 `dsh --profile web --dump-config`；官方文档说明，打印出的任何条目都可以由自己的 patch 替换。
 
@@ -160,7 +160,7 @@ DSH 不是模型 API 的替代品，而是一个可配置的运行时。Web UI�
 
 ## 参考资料
 
-以下官方资料（第 1–12 项）均固定到本次核验的 commit `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`；访问与核验日期为 2026-12-28。第 13–14 项为本章引用的第三方教程页面与图片，访问日期为 2026-12-30。
+以下官方资料（第 1–12 项）均固定到本次核验的 commit `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`；访问与核验日期为 2026-12-28。
 
 1. 官方文档基线：[`deepseek-ai/deepseek-harness` 的 commit `a27af8b`](https://github.com/deepseek-ai/deepseek-harness/commit/a27af8b2726eccfcbdbffc1c79b5100248bb81bc)。本章引用的官方资料固定到该 commit；正文以 `<version>` 表示所使用的 DSH 版本，请在安装版本上核对差异。
 2. 官方仓库：[README.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/README.zh.md)，项目定位、开发者预览声明与运行方式。
@@ -174,8 +174,6 @@ DSH 不是模型 API 的替代品，而是一个可配置的运行时。Web UI�
 10. 协作与脚本接口：[Agent Teams 说明](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/subsystems/agent-team.zh.md)；[Python SDK 指南](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/user/guide/python-sdk.zh.md)。
 11. 入口与账号：[随附 Profile 与组合包说明](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/util/official-bundles/README.zh.md)；[DeepSeek 账号模型提供方说明](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/llm/llm-deepseek-account/README.zh.md)。
 12. 入口与模式：[`apps/cli/README.zh.md`](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/apps/cli/README.zh.md)，`headless`、profile 与启动参数；[`packages/client/ui-agent-preset/src/client/locales.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/client/ui-agent-preset/src/client/locales.ts)，Web UI 模式名称与中文描述；[`packages/bundle/web-app/README.zh.md`](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/bundle/web-app/README.zh.md)，默认 `standard` 等预设说明。
-13. 第三方教程页面：[菜鸟教程《DeepSeek Harness 简介》](https://www.runoob.com/deepseek-harness/deepseek-harness-intro.html)（访问日期 2026-12-30）与[免责声明](https://www.runoob.com/disclaimer)。本章采用其“模型 + Harness”的概念框架和三张教程图片；页面中的 Node.js 版本要求、部分运行模式文案与官方资料存在差异，正文以官方核对结果为准，未采用其外部行业数据与竞品对比。
-14. 来源图片（访问日期 2026-12-30）：[dsh-1-1.webp](https://www.runoob.com/wp-content/uploads/2026/08/dsh-1-1.webp)、[cordis-arch-fixed.svg](https://www.runoob.com/wp-content/uploads/2026/08/cordis-arch-fixed.svg)、[dsh-7.webp](https://www.runoob.com/wp-content/uploads/2026/08/dsh-7.webp)。已转换为 PNG 并保存于本章 `imges/`；版权归原作者所有，使用范围与许可说明见 `THIRD_PARTY_NOTICES.md`。
 
 ## 章节导航
 

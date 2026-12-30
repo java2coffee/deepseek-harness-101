@@ -27,7 +27,7 @@ DSH 不是模型。模型经提供方接入，包括 DeepSeek 账号登录、Dee
 
 ![DeepSeek Harness 位于模型、工具与 Agent 生态中的概念插图](imges/runoob-harness-cover.png)
 
-*图 1：DeepSeek Harness概念插图。*
+*图 1：DeepSeek Harness 概念插图。*
 
 ### 它解决什么问题
 
@@ -67,7 +67,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 ![DSH 模式菜单截图：可见标准模式、PTC 模式、极简模式与创造模式](imges/runoob-web-modes.png)
 
-*图 3：模式菜单截图（*
+*图 3：模式菜单截图。*
 
 ### 典型场景
 
@@ -83,7 +83,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 ![Cordis 内核与外围插件：模型、工具、会话、界面、沙箱、AgentLoop 以及存储、调度与技能](imges/runoob-cordis-architecture.png)
 
-*图 4：Cordis 架构示意图*
+*图 4：Cordis 架构示意图。*
 
 **Profile 与 Bundle 分层装配。** Profile 是 DSH home 中的具名组装，保存组合包列表和用户 patch；Bundle 是携带 patch 的 Cordis 配置分发单元。启动后有哪些工具、适配器和策略，取决于这些层如何叠加。需要审查一次启动的实际组合时，可运行 `dsh --profile web --dump-config`；官方文档说明，打印出的任何条目都可以由自己的 patch 替换。
 
