@@ -31,7 +31,7 @@ DSH 不是模型。模型经提供方接入，包括 DeepSeek 账号登录、Dee
 
 入口形态包括 Web UI、桌面端、CLI 以及 Python 和 TypeScript SDK。Web UI 默认在 `http://127.0.0.1:3080` 启动；CLI 的随附 profile 还包括用于一次性任务的 `headless` 与 `acp`（Agent Client Protocol）；Python SDK 安装包自带匹配的运行时 wheel 与 `dsh` 命令，普通 SDK 运行不需要系统 Node.js。模型提供方或凭据配置的变更会在下一次请求时生效，不需要重启服务器。
 
-![DeepSeek Harness 位于模型、工具与 Agent 生态中的概念插图](imges/runoob-harness-cover.png)
+![DeepSeek Harness 位于模型、工具与 Agent 生态中的概念插图](imges/java2coffee-harness-cover.png)
 
 *图 1：DeepSeek Harness 概念插图。*
 
@@ -71,7 +71,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 模式在会话开始时确定，不能在同一会话内切换；需要不同模式时请新建会话。[DSH-104](../04-workspace-and-modes/) 已在 Web UI 中实际验证了标准与聊天模式的差异及模式菜单，其他模式的功能范围仍需逐项实测。
 
-![DSH 模式菜单截图：可见标准模式、PTC 模式、极简模式与创造模式](imges/runoob-web-modes.png)
+![DSH 模式菜单截图：可见标准模式、PTC 模式、极简模式与创造模式](imges/java2coffee-web-modes.png)
 
 *图 3：模式菜单截图。*
 
@@ -87,7 +87,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 **插件树与可替换接缝（seam）。** Cordis 插件贡献服务、类型化事件和可逆副作用，注册随插件卸载而撤销，不存在需要打补丁的特权内核；模型适配器、工具、会话日志、沙箱、调度和 AgentLoop 都由插件提供。能力按 Service Definition、Provider、Consumer 三角色形成 seam；把文件系统和进程提供方指向远程沙箱，Bash、PTY 和 LSP 也会随之迁移。
 
-![Cordis 内核与外围插件：模型、工具、会话、界面、沙箱、AgentLoop 以及存储、调度与技能](imges/runoob-cordis-architecture.png)
+![Cordis 内核与外围插件：模型、工具、会话、界面、沙箱、AgentLoop 以及存储、调度与技能](imges/java2coffee-cordis-architecture.png)
 
 *图 4：Cordis 架构示意图。*
 

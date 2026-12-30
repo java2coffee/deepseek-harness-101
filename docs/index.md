@@ -182,7 +182,7 @@ python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
 
 除第三方内容外，本项目采用 [MIT License](https://opensource.org/license/mit)，完整法律文本见 [LICENSE](https://github.com/java2coffee/deepseek-harness-101/blob/main/LICENSE)。版权持有人为 `java2coffee`。
 
-教程正文、章节 README、项目文档、项目自制配图与图表、检查脚本、GitHub Actions 配置和示例代码均按该许可证提供。图表内嵌的 Archify 运行时代码与字体等第三方内容仍按各自许可证使用；第一章引用的菜鸟教程页面图片也不在 MIT 范围内，详见 [THIRD_PARTY_NOTICES.md](https://github.com/java2coffee/deepseek-harness-101/blob/main/THIRD_PARTY_NOTICES.md)。
+教程正文、章节 README、项目文档、配图与图表、检查脚本、GitHub Actions 配置和示例代码均按该许可证提供。图表内嵌的 Archify 运行时代码与字体等第三方内容仍按各自许可证使用，详见 [THIRD_PARTY_NOTICES.md](https://github.com/java2coffee/deepseek-harness-101/blob/main/THIRD_PARTY_NOTICES.md)。
 
 ## 致谢
 

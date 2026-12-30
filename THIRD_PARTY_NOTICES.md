@@ -53,17 +53,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## 菜鸟教程页面与图片
-
-- 来源：[菜鸟教程《DeepSeek Harness 简介》](https://www.runoob.com/deepseek-harness/deepseek-harness-intro.html)（访问日期 2026-12-30）；[菜鸟教程免责声明](https://www.runoob.com/disclaimer)。
-- 使用方式：DSH-101 采用该页“模型 + Harness”的概念框架，并将以下三张教程图片转换为 PNG 保存在 `chapters/01-quick-start/01-what-is-dsh/imges/`：
-  - `runoob-harness-cover.png`（原 `dsh-1-1.webp`，1080×432）；
-  - `runoob-web-modes.png`（原 `dsh-7.webp`，1080×606）；
-  - `runoob-cordis-architecture.png`（原 `cordis-arch-fixed.svg`，渲染为 1560×860）。
-- 原始地址：<https://www.runoob.com/wp-content/uploads/2026/08/dsh-1-1.webp>、<https://www.runoob.com/wp-content/uploads/2026/08/cordis-arch-fixed.svg>、<https://www.runoob.com/wp-content/uploads/2026/08/dsh-7.webp>。
-- 权利说明：菜鸟教程免责声明称其内容来源于网络，供个人学习、研究或欣赏及其他非商业性/非盈利性用途，并提示遵守著作权法。上述图片的版权归原作者/权利人所有；本项目未取得额外授权，也未将其重新许可为 MIT。图中其他产品名称与标识归各自权利人所有，不表示合作或背书。
-- 发布前事项：维护者需要确认来源页面条款是否允许这些图片在公开仓库中再分发；如不允许，应替换为可再分发素材或移除图片。
-
 ## GitHub Actions 依赖
 
 工作流引用 GitHub 官方动作，不在仓库中复制其代码：
