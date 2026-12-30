@@ -1,0 +1,90 @@
+DSH-103 桌面版使用章节：公开证据说明
+==================================================
+
+章节：chapters/01-quick-start/03-dsh-desktop-usage/README.md
+整理日期：2026-12-30
+适用安装：DeepSeek Harness 桌面版；界面会随发布版本变化
+
+一、图片来源（Step 61 后）
+
+本章当前引用 11 张图片：6 张来自用户指定的桌面版使用教程页面，5 张由维护者提供（4 张本地演示截图、1 张能力概览图）。
+
+来源页面：https://www.runoob.com/deepseek-harness/deepseek-harness-desktop.html
+来源条款：https://www.runoob.com/disclaimer
+
+（一）来自来源页面的 6 张图片（按原图下载并重命名）
+
+本地文件名与 SHA-256：
+
+2a2192045c2948910ee4e011d39244f16ae08d663f45a4aadd8a3b5107c21e84  desktop-access-modes.jpg
+b6b9756a5d6a54f92306ad66a29af3d62ba3f7be1c2db301df5a71ca7693b4c0  desktop-download-entry.png
+4f8287b5e1d735ef3976612d4d22a29d43f8f4a9e7f91f81b1760372b1bce5be  desktop-install-packages.png
+e786388d75f23ae63ccc30faf9fda18d5d160a6b63597092a9f666877b5cbb8f  desktop-model-settings.jpg
+d472c92a9392784caa2e0194f6a0cc43bceca1b36de33bd54e90f9ad670eb724  desktop-plugin-creator.png
+62bacc716247671087367e8f5aa9a8603f8689d800e60c57d7c0d9cb3ea0c667  desktop-plugins.jpg
+
+（二）维护者提供的 5 张图片
+
+本地文件名与 SHA-256：
+
+8a15d3dade496c65239a907a85f5d7a5745fa11cc2a37781482b551336c7cec2  java2coffee-dsh-desktop-scaneiro.png
+e42b5246fa849c3ac898cb20dd6b82c4b96fbc7156b5a6c74207f569725abf6b  desktop-read-result.jpg
+2578b270ca6ca71b4df41d919c9639229b68c7907829578d854b2ed73ab04b6c  desktop-web-preview.jpg
+a0ccb023e94b75391076b3f94b14f70f618e38e976d4b25dfc8be33d558970b4  desktop-workspace-select.jpg
+c63424c0e5533412abeae9f02f4f48153980ef292ab06a36cd1d5ad138a3ddd0  desktop-write-result.jpg
+
+说明：`java2coffee-dsh-desktop-scaneiro.png` 是能力概览图（1672×941），不是实机界面截图。4 张本地演示截图的原始文件由维护者提供，本次交付版本已裁去与教程无关的侧栏区域和其他工作区名称，并将文件转存为有效 JPEG：`desktop-read-result.jpg` 为 1760×1435，`desktop-web-preview.jpg` 为 1715×1475，`desktop-workspace-select.jpg` 为 1983×410，`desktop-write-result.jpg` 为 1720×1360。
+
+Step 61 中，维护者用本地演示截图替换了来源页面对应的工作区菜单、只读结果、写入结果与网页预览图；不再被正文引用的主界面、侧栏、侧栏预览与交互图已从本章 `imges/` 移除，替换前的未被引用图片也已移除。仍保留的 6 张第三方图片的来源映射与再分发许可状态记录在 `THIRD_PARTY_NOTICES.md`，许可待确认状态记录在 `BLOCKERS.md` 的 `IMG-002`。
+
+二、内容核对范围
+
+- 下载入口、系统版本与安装包形式：与 DSH-102 已核对的官网下载页、以及桌面版官方发布说明一致。
+- 模型、凭据、工作区与访问模式：与 DSH-104（模型与凭据）、DSH-105（工作区与模式）的公开证据、
+  以及本机 DSH 0.4.0-rc.1 随包中文文档核对。
+- 插件页与创造模式：随包 docs/user/guide/plugin-market.zh.md 说明自定义插件索引、已安装/发现页签与
+  Creator 模式的关系；docs/tool-catalog.zh.md 说明 Desktop 标准模式、创造模式与 SDK profile 的
+  cordis_inspect 工具。
+- 示例数据与截图结果：`tasks.csv` 现为 10 项任务，其中 8 项已完成、2 项未完成，计划总分钟数为 400
+  （已完成合计 290 分钟、未完成合计 110 分钟）；生成的网页初始完成进度按任务数为 80%（8 / 10 项），
+  累计已完成 290 / 400 分钟。
+  该结果与正文、`desktop-read-result.jpg`、`desktop-write-result.jpg` 与 `desktop-web-preview.jpg`
+  的画面一致。
+- 本次整理没有在隔离环境重新执行桌面版两个实战任务，也没有使用真实模型凭据；维护者提供的截图记录
+  了实际演示过程。桌面版的实际菜单、模型列表与插件分类可能随版本变化。
+
+三、隐私检查
+
+- 交付的截图中未出现真实 API Key、token 或个人路径；维护者提供的原始截图中的侧栏、其他工作区名称
+  与账户信息已在交付版本中裁去。
+- 图片可见模型名称、工作区名 desktop-demo、插件名与界面文案；这些是教程演示内容。
+- 能力概览图为维护者提供的示意插图，不是实机截图；未把示意图描述为运行结果。
+- 未在截图、正文或本章记录中写入真实凭据；素材来源页面的原文不在本仓库内复制。
+
+四、可复现性
+
+读者可按章节步骤在当前版本与可用模型下复核：只在一次性测试目录创建 README.md 与 tasks.csv；只读任务
+使用“仅可查看”，写入任务切换到“工作区内修改”，并限制只创建 index.html。示例网页状态只保存在
+页面内，不写回 CSV；刷新恢复初始值。
+
+五、表格整合记录（Step 60，2026-12-30）
+
+- 用户要求将参考页面的三张表整合进本章：桌面版能力表（功能/能够完成什么/使用场景，6 个数据行）、
+  界面分区表（区域/主要功能/操作建议，5 个数据行）、首次配置模型表（项目/作用/说明，4 个数据行）。
+- 对应位置：“桌面版是什么”→“桌面版能力表”；“界面分区”→“界面区域表”；
+  “1. 配置模型服务”→“模型配置项目表”。三张表保留来源表的列结构与全部数据行，文案按本章既有表述
+  改写，正文不再重复原有枚举。
+- 本次只做内容整合：未新增或替换图片，未新增命令或实机结论，未重新运行两个实战任务；来源与再分发
+  许可状态仍见 `THIRD_PARTY_NOTICES.md` 的“菜鸟教程桌面版页面图片”与 `BLOCKERS.md` 的 `IMG-002`。
+
+六、示例、图片与页面修订记录（Step 61，2026-12-30）
+
+- 按维护者更新后的章节内容，将示例 `tasks.csv` 与 README 示例改为 10 项 DeepSeek Harness 学习任务，
+  只读统计结论同步为 10 项任务、8 项已完成、2 项未完成、计划 400 分钟（已完成 290 分钟、未完成
+  110 分钟），网页初始完成进度同步为按任务数 80%（8 / 10 项），累计已完成 290 / 400 分钟。
+- 正文、图注与本章小结同步新数据；恢复 README 校验所需的“技术图表”二级标题，并将维护者新增的
+  桌面版能力概览图放在该小节、编为图 11；删除对已移除图片的图号引用。
+- 修复 4 张新截图的文件格式（PNG 数据保存为 `.jpg`）并裁去侧栏等无关信息；移除 4 张不再被正文引用的
+  图片。图片来源、哈希与隐私处理见本文第一节和第三节。
+- 重建 `docs/` 站点；`python3 scripts/check_all.py` PASS（3/3）；29 项自动测试通过。能力概览图的
+  来源与授权由维护者确认，正文未把它标注为 Archify 生成物。

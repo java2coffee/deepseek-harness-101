@@ -75,7 +75,7 @@ pi-ai 提供商可以在模型的 `reasoningEfforts` 中声明可选等级，并
 
 ### 前置条件
 
-- 已完成 [DSH-103](../../01-quick-start/03-configure-models/) 与 [DSH-301](../../03-extension/01-profiles-and-plugin-management/)。
+- 已完成 [DSH-104](../../01-quick-start/04-configure-models/) 与 [DSH-301](../../03-extension/01-profiles-and-plugin-management/)。
 - 使用隔离的 `DSH_HOME` 与测试占位凭据；不要覆盖真实 profile 的 `llm-pi-ai` 或辅助模型配置。
 - 本章示例需要 Python 3。
 

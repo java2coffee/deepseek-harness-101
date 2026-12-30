@@ -19,7 +19,7 @@ DONE_STATUSES = {COMPLETE, READY}
 ALLOWED_STATUSES = {PLANNED, WRITING, REVIEW, COMPLETE, READY}
 
 MODULE_COUNTS = {
-    "01-quick-start": 5,
+    "01-quick-start": 6,
     "02-core": 6,
     "03-extension": 5,
     "04-projects": 6,
@@ -421,8 +421,9 @@ def parse_roadmap(root: Path) -> tuple[list[dict[str, str]], list[str]]:
         row = dict(zip(("id", "module", "title", "path", "prerequisites", "images", "examples", "status"), cells))
         row["path"] = row["path"].strip("`")
         rows.append(row)
-    if len(rows) != 30:
-        errors.append(f"ROADMAP 章节行应为 30 行，实际 {len(rows)} 行")
+    expected_rows = sum(MODULE_COUNTS.values())
+    if len(rows) != expected_rows:
+        errors.append(f"ROADMAP 章节行应为 {expected_rows} 行，实际 {len(rows)} 行")
     ids = [row["id"] for row in rows]
     if len(ids) != len(set(ids)):
         errors.append("ROADMAP 存在重复任务编号")

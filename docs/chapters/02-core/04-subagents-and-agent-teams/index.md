@@ -66,7 +66,7 @@ Team 不创建隔离工作目录，不跨进程协调，也不自动释放任务
 
 ### 前置条件
 
-- 已完成 [DSH-105](../../01-quick-start/05-first-code-task/)，知道如何启动 Standard mode 会话并查看 Session panel。
+- 已完成 [DSH-106](../../01-quick-start/06-first-code-task/)，知道如何启动 Standard mode 会话并查看 Session panel。
 - 当前 profile 支持 Subagent；使用 Team 时，确认对应服务与工具可用。
 - 子任务应可自含，并且不与其他成员并发修改同一文件。
 

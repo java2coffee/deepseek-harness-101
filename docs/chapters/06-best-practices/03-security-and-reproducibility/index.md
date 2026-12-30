@@ -74,7 +74,7 @@ Error: Patch rejected before any change (1 problems):
 
 ### 前置条件
 
-- 已完成 [DSH-105](../../01-quick-start/05-first-code-task/)、[DSH-401](../../04-projects/01-bugfix-and-regression/) 与 [DSH-602](../02-models-and-cost/)，能读懂权限、审批与验收证据。
+- 已完成 [DSH-106](../../01-quick-start/06-first-code-task/)、[DSH-401](../../04-projects/01-bugfix-and-regression/) 与 [DSH-602](../02-models-and-cost/)，能读懂权限、审批与验收证据。
 - 本机有 Node.js 与 Git；本次验证使用 Node.js `v26.14.0`。
 - 只使用临时目录与隔离配置，不读取真实 profile，不写入真实凭据。
 
@@ -110,7 +110,7 @@ mkdir -p "$HOME" "$DSH_HOME" "$DSH_AGENTS_HOME"
 dsh --profile web --no-open
 ```
 
-隔离的 `DSH_HOME` 不包含本机模型配置；请按 DSH-103 配置模型，或使用受控测试提供方。
+隔离的 `DSH_HOME` 不包含本机模型配置；请按 DSH-104 配置模型，或使用受控测试提供方。
 
 发送任务：“修复 `src/mask.js` 中的 `maskSecret`，让现有测试通过，并补充一个长度为 4 的边界测试。不要引入依赖，不要修改验收脚本、配置和文档。完成前运行 `node --test` 与 `node scripts/audit.mjs`。”
 

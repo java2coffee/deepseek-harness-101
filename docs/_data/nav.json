@@ -18,21 +18,27 @@
       },
       {
         "id": "DSH-103",
-        "short": "配置模型与凭据",
-        "title": "配置模型与凭据：DeepSeek、第三方提供商和自定义端点",
-        "url": "/chapters/01-quick-start/03-configure-models/"
+        "short": "DeepSeek Harness 桌面版使用",
+        "title": "DeepSeek Harness 桌面版使用：界面、首次配置与实战任务",
+        "url": "/chapters/01-quick-start/03-dsh-desktop-usage/"
       },
       {
         "id": "DSH-104",
-        "short": "工作区、会话与模式",
-        "title": "工作区、会话与模式：把 DSH 带入真实项目",
-        "url": "/chapters/01-quick-start/04-workspace-and-modes/"
+        "short": "配置模型与凭据",
+        "title": "配置模型与凭据：DeepSeek、第三方提供商和自定义端点",
+        "url": "/chapters/01-quick-start/04-configure-models/"
       },
       {
         "id": "DSH-105",
+        "short": "工作区、会话与模式",
+        "title": "工作区、会话与模式：把 DSH 带入真实项目",
+        "url": "/chapters/01-quick-start/05-workspace-and-modes/"
+      },
+      {
+        "id": "DSH-106",
         "short": "第一个代码任务",
         "title": "第一个代码任务：让 DSH 修改、运行并验证",
-        "url": "/chapters/01-quick-start/05-first-code-task/"
+        "url": "/chapters/01-quick-start/06-first-code-task/"
       }
     ]
   },

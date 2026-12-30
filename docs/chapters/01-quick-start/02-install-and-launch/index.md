@@ -32,7 +32,7 @@ DSH-101 说明了 DSH 适合放在什么位置；本章回到“第一次把它�
 | npm / Web UI | Windows、macOS、Linux | Node.js 版本满足当前 `@deepseek-ai/dsh` 的 `engines` 声明；需要 npm/npx | 命令行启动本地 Web UI、查看终端日志、开发与调试 |
 | Python SDK | Linux x64 / arm64、macOS 14 或更高版本（Apple 芯片）、Windows x64 | Python 3.10+、Git；SDK 自带匹配运行时，普通调用不需要系统 Node.js | 在 Python 程序、脚本或自动化流水线中调用 |
 
-官方桌面版与 npm/Web UI 是同一个产品的不同入口，不是两个独立产品；模型配置是三者共同的前提：没有模型凭据仍可以完成安装、启动并打开界面，但不能发起模型任务，模型配置在 DSH-103 继续。
+官方桌面版与 npm/Web UI 是同一个产品的不同入口，不是两个独立产品；模型配置是三者共同的前提：没有模型凭据仍可以完成安装、启动并打开界面，但不能发起模型任务，模型配置在 DSH-104 继续。
 
 ### 桌面版与 Web UI 有什么区别？
 
@@ -187,7 +187,7 @@ Web UI 与桌面版都按“配置模型 → 确认工作区 → 运行轻量任
 
 | 步骤 | 操作 | 说明 |
 | --- | --- | --- |
-| 1 配置模型 | 打开“设置 → 模型”，输入 DeepSeek API Key 并保存 | 模型路由立即可用，无需重启服务器；也支持其他提供方与自定义 OpenAI 兼容端点，详见 DSH-103 |
+| 1 配置模型 | 打开“设置 → 模型”，输入 DeepSeek API Key 并保存 | 模型路由立即可用，无需重启服务器；也支持其他提供方与自定义 OpenAI 兼容端点，详见 DSH-104 |
 | 2 选择工作区 | 点击“选择工作区”，添加并选中启动 DSH 时所在的项目目录 | 页面尚未选中工作区时，请先完成这一步；官方指南说明选中前会话输入框不可用。本次空安装实测会自动出现 Default workspace，因此直接进入可编辑状态，但发送按钮仍受模型配置限制 |
 | 3 运行任务 | 在会话中输入指令 | 在工具与权限允许时，Agent 可以读取和编辑工作区文件、运行命令、委派工作并维护计划；超出权限策略的操作会先征求审批 |
 
@@ -249,7 +249,7 @@ Summarize this repository and identify its main packages.
 
 ### 页面打开了，但 `Send message` 为什么不可用？
 
-当前只完成了 Web 服务和本地工作区启动，还没有模型凭据。首次界面会引导登录或添加 API Key；本次关闭了引导。这证明服务已监听、页面可打开，不证明模型路由可用。模型配置继续见 DSH-103。
+当前只完成了 Web 服务和本地工作区启动，还没有模型凭据。首次界面会引导登录或添加 API Key；本次关闭了引导。这证明服务已监听、页面可打开，不证明模型路由可用。模型配置继续见 DSH-104。
 
 ### 桌面版、npm 与 Python SDK 应该怎么选？
 
@@ -271,22 +271,7 @@ Summarize this repository and identify its main packages.
 - 空安装的 Web UI 会在页面加载后自动创建并选中 `Default workspace`；已有历史数据时仍应按实际页面选择工作区。Web 服务已启动不等于模型可用，关闭浏览器也不会停止终端中的服务。
 - 不固定版本时，`npx` 可能复用本机已有的安装或缓存；需要明确取当前 `latest` 时写 `@latest`，不要把某个版本号写死为教程的长期前提。
 
-## 参考资料
-
-以下官方资料中，Web UI、CLI 与 Python SDK 的文档引用固定到 commit `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`（访问与核验日期 2026-12-28）；桌面版下载入口、npm 包元数据与 PyPI 包元数据于 2026-12-30 复核，Python SDK 的安装与导入也在当日做了隔离验证。正文不固定具体 DSH 版本，命令、界面与平台要求可能随发布变化；请以实际安装结果为准。
-
-1. 官方仓库与 npm 运行入口：[README.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/README.zh.md)，`npx @deepseek-ai/dsh web`、默认地址、自动打开浏览器与源码运行方式。
-2. npm 包元数据：[`@deepseek-ai/dsh`](https://www.npmjs.com/package/@deepseek-ai/dsh)，当前 latest 标签、`bin.dsh` 与 `engines.node`；可用 `npm view @deepseek-ai/dsh version engines bin` 复核。
-3. 桌面版下载入口：[DeepSeek Harness 官网](https://www.deepseek.com/harness/)、[官方下载页](https://www.deepseek.com/download/)，平台选项与系统要求；访问日期 2026-12-30。
-4. CLI 发布契约：[apps/cli/package.json](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/apps/cli/package.json) 的版本、Node.js `engines` 与 `bin`；[apps/cli/README.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/apps/cli/README.zh.md) 的 profile 启动语义。
-5. Web 服务行为：[packages/bundle/web-app/README.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/bundle/web-app/README.zh.md)，启动 URL、token 换 cookie、`--no-open`、`--port 0`、拒绝通配 `--host` 与浏览器失败时继续运行。
-6. 用户指南与部署边界：[docs/user/guide/index.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/user/guide/index.zh.md)、[docs/user/guide/public-deployments.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/user/guide/public-deployments.zh.md)；后者说明 loopback 使用、可信主机与反向代理或公开部署不是同一件事。
-7. 本机数据根与环境变量：[packages/util/home-paths/README.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/util/home-paths/README.zh.md)（`DSH_HOME`、`DSH_AGENTS_HOME` 的默认值与优先级）、[docs/user/guide/network-proxy.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/user/guide/network-proxy.zh.md)（测试关闭遥测所用的环境变量）。
-8. 默认工作区与首次使用：[packages/api/workspace-controller/README.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/api/workspace-controller/README.zh.md)、[packages/workspace/workspace/README.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/workspace/workspace/README.zh.md)、[packages/client/ui-workspace/README.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/client/ui-workspace/README.zh.md)，分别说明目录位置、首次初始化资格与空安装自动选中流程。
-9. Python SDK：[Python SDK 入门](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/user/guide/python-sdk.zh.md)、[python/sdk/README.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/python/sdk/README.zh.md) 与 [PyPI 包页面](https://pypi.org/project/deepseek-harness-sdk/)；说明显式 `dsh_home`、随包运行时与 Python 版本要求。
-10. Profile 模板与 CLI 参数：[official-bundles README](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/util/official-bundles/README.zh.md)、[apps/cli/README.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/apps/cli/README.zh.md)；对应 `headless`、`plugin`、`--dump-config`、`--dump-default-config`、`--from-default-profile` 与启动器/应用参数边界。
-11. 本章实测与截图：[启动与停止记录](../../../evidence/dsh102-startup-redacted.txt)、[首次进入采集记录](../../../evidence/dsh102-first-run.txt)、[本章图表源 JSON](imges/archify/local-startup-boundary.json)。
 
 ## 章节导航
 
-[← 上一篇](../01-what-is-dsh/) ｜ [返回目录](../../../) ｜ [下一篇 →](../03-configure-models/)
+[← 上一篇](../01-what-is-dsh/) ｜ [返回目录](../../../) ｜ [下一篇 →](../03-dsh-desktop-usage/)

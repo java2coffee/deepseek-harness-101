@@ -10,8 +10,8 @@
 
 以下是 2026-12-29 核验到的真实状态，推广动作需要建立在事实上：
 
-- 项目包含 6 个模块、30 篇中文教程，章节、图片、示例和验证记录均已在仓库中。
-- GitHub About 已更新为“DeepSeek Harness 零基础保姆级教程｜30篇中文图文教程……”；Topics 已包含 DSH、MCP、Skills、tutorial 等 10 个话题。
+- 项目包含 6 个模块、31 篇中文教程，章节、图片、示例和验证记录均已在仓库中。
+- GitHub About 当前仍为 30 篇文案，Step 59 新增章节后需在下次发布时同步为 31 篇；Topics 已包含 DSH、MCP、Skills、tutorial 等 10 个话题。
 - GitHub 仓库当前为 1 Star、0 Fork（`gh api` 观察值）。
 - 项目仓库未启用 Discussions；官方 `deepseek-ai/deepseek-harness` 仓库已启用 Discussions。
 - 教程站点 `https://java2coffee.github.io/deepseek-harness-101/` 已于 2026-12-29 通过 GitHub Pages（`main` 分支 `/docs`）发布；首页、章节目录、6 个模块页与 30 个章节页可访问。上线前的 404 记录保留在监测基线中。
@@ -69,7 +69,7 @@
 - 完整目录：https://java2coffee.github.io/deepseek-harness-101/chapters/
 - 入门起点：https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/01-what-is-dsh/
 - 安装：https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/02-install-and-launch/
-- 模型配置：https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/03-configure-models/
+- 模型配置：https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/04-configure-models/
 - Skills：https://java2coffee.github.io/deepseek-harness-101/chapters/03-extension/03-skills-and-agent-presets/
 - MCP：https://java2coffee.github.io/deepseek-harness-101/chapters/03-extension/04-mcp-integration/
 - 架构：https://java2coffee.github.io/deepseek-harness-101/chapters/05-architecture/01-cordis-profile-bundle/
@@ -86,7 +86,7 @@
 面向生成式搜索的发现，不依赖关键词堆砌，重点是让回答者能准确引用：
 
 - 开头直接说明“这是什么、适合谁、覆盖什么”。
-- 使用可核验的数字和事实：6 个模块、30 篇教程、章节编号、项目许可证、验证环境。
+- 使用可核验的数字和事实：6 个模块、31 篇教程、章节编号、项目许可证、验证环境。
 - 给出可以直接复用的命令、字段、目录名和工具名；避免空泛泛化。
 - 把“已实测”“官方文档说明”“项目未验证”分开写。
 - 优先使用稳定的站点链接；GitHub 仓库作为源码、示例与证据的来源链接。

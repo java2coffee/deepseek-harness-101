@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import quote
 from xml.sax.saxutils import escape
 
-from doccheck_common import PROJECT_ROOT, mask_code, parse_roadmap, read_text
+from doccheck_common import MODULE_COUNTS, PROJECT_ROOT, mask_code, parse_roadmap, read_text
 
 SITE_URL = "https://java2coffee.github.io/deepseek-harness-101"
 GITHUB_URL = "https://github.com/java2coffee/deepseek-harness-101"
@@ -23,7 +23,7 @@ LINK_RE = re.compile(r"(!?)\[([^\]\n]*)\]\(([^)\n]+)\)")
 MODULE_HEADING_RE = re.compile(r"^### (模块[一二三四五六]：.+)（\d+ 篇）$", re.MULTILINE)
 
 CONFIG_YML = """title: DeepSeek Harness 101
-description: 面向中文开发者的 DeepSeek Harness 零基础保姆级教程，包含六个模块、30 篇中文图文教程。
+description: 面向中文开发者的 DeepSeek Harness 零基础保姆级教程，包含六个模块、31 篇中文图文教程。
 url: https://java2coffee.github.io
 baseurl: /deepseek-harness-101
 lang: zh-CN
@@ -412,8 +412,9 @@ def build() -> None:
     rows, errors = parse_roadmap(root)
     if errors:
         raise SystemExit("无法构建站点：\n" + "\n".join(errors))
-    if len(rows) != 30:
-        raise SystemExit(f"ROADMAP 章节应为 30 篇，实际为 {len(rows)} 篇")
+    expected_rows = sum(MODULE_COUNTS.values())
+    if len(rows) != expected_rows:
+        raise SystemExit(f"ROADMAP 章节应为 {expected_rows} 篇，实际为 {len(rows)} 篇")
 
     for row in rows:
         title_match = re.fullmatch(r"\[(.*?)\]\((.*?)\)", row["title"])
@@ -478,7 +479,7 @@ def build() -> None:
 
     # Home page.
     home_title = "DeepSeek Harness 零基础保姆级教程"
-    home_description = "面向中文开发者的 DeepSeek Harness 零基础保姆级教程，包含六个模块、30 篇中文图文教程。"
+    home_description = "面向中文开发者的 DeepSeek Harness 零基础保姆级教程，包含六个模块、31 篇中文图文教程。"
     home_content = rewrite_links(readme, "README.md", "")
     write_page(docs / "index.md", front_matter(home_title, home_description, "page") + home_content)
 
@@ -486,7 +487,7 @@ def build() -> None:
     catalog_lines = [
         "# 完整章节目录",
         "",
-        "本教程共六个模块、30 篇文章。章节正文与图片来自项目的 `chapters/` 目录。",
+        "本教程共六个模块、31 篇文章。章节正文与图片来自项目的 `chapters/` 目录。",
         "",
     ]
     for module in nav:
@@ -500,7 +501,7 @@ def build() -> None:
         catalog_lines.append("")
     write_page(
         docs / "chapters" / "index.md",
-        front_matter("完整章节目录", "DeepSeek Harness 101 的六个模块、30 篇教程目录。", "page")
+        front_matter("完整章节目录", "DeepSeek Harness 101 的六个模块、31 篇教程目录。", "page")
         + "\n".join(catalog_lines),
     )
 

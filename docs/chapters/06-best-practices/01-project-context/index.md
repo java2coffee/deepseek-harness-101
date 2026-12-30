@@ -68,7 +68,7 @@ Skill 与指令文件分工不同。指令文件适合放“在这个仓库里�
 
 ### 前置条件
 
-- 已完成 [DSH-104](../../01-quick-start/04-workspace-and-modes/) 与 [DSH-303](../../03-extension/03-skills-and-agent-presets/)，了解工作区、标准模式与项目 Skill。
+- 已完成 [DSH-105](../../01-quick-start/05-workspace-and-modes/) 与 [DSH-303](../../03-extension/03-skills-and-agent-presets/)，了解工作区、标准模式与项目 Skill。
 - 本机有 Node.js；本次验证版本为 `v26.14.0`。
 - 全程使用临时目录与全新的 `DSH_HOME`、`DSH_AGENTS_HOME`，不要指向真实的 `~/.dsh` 或 `~/.agents`，也不要在示例中放入真实凭据。
 
@@ -104,7 +104,7 @@ cp /tmp/dsh601-demo/user-global-AGENTS.md "$DSH_AGENTS_HOME/AGENTS.md"
 dsh --profile web --no-open
 ```
 
-隔离的 `DSH_HOME` 不包含本机模型配置；请按 DSH-103 配置模型，或像本次验证一样使用受控测试提供方。
+隔离的 `DSH_HOME` 不包含本机模型配置；请按 DSH-104 配置模型，或像本次验证一样使用受控测试提供方。
 
 ### 3. 发送任务并核对三层上下文
 

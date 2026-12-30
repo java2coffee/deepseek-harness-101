@@ -69,7 +69,7 @@ RRULE:FREQ=DAILY
 
 ### 前置条件
 
-- 已完成 [DSH-105](../../01-quick-start/05-first-code-task/)，了解会话与工作区。
+- 已完成 [DSH-106](../../01-quick-start/06-first-code-task/)，了解会话与工作区。
 - 使用带 Schedule 服务的 Web profile，并确认当前 preset 提供提醒工具。
 - 只在隔离环境做实验；不要向真实用户环境创建忘记删除的定时任务。
 

@@ -79,7 +79,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 | 极简模式 `minimal` | Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比其基础表现。 |
 | 创造模式 `creator` | 用对话定制 DSH：让 Agent 编写插件，添加新功能或界面；也能组合工具和提示词，创建自己的模式。 |
 
-模式在会话开始时确定，不能在同一会话内切换；需要不同模式时请新建会话。[DSH-104](../04-workspace-and-modes/README.md) 已在 Web UI 中实际验证了标准与聊天模式的差异及模式菜单，其他模式的功能范围仍需逐项实测。
+模式在会话开始时确定，不能在同一会话内切换；需要不同模式时请新建会话。[DSH-105](../05-workspace-and-modes/README.md) 已在 Web UI 中实际验证了标准与聊天模式的差异及模式菜单，其他模式的功能范围仍需逐项实测。
 
 ![DSH 模式菜单截图：可见标准模式、PTC 模式、极简模式与创造模式](imges/java2coffee-web-modes.png)
 
@@ -133,7 +133,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 建议先沿“模块一 → 模块二 → 模块三 → 模块四”走主线；模块五适合想读源码时学，模块六适合需要建立团队规范时学。完整篇目与前置关系见[路线图](../../../ROADMAP.md)。
 
-安装与首次启动、模型配置、工作区与会话模式、第一个代码任务，分别见 [DSH-102](../02-install-and-launch/README.md)、[DSH-103](../03-configure-models/README.md)、[DSH-104](../04-workspace-and-modes/README.md) 与 [DSH-105](../05-first-code-task/README.md)；本文只建立概念边界，不重复这些操作命令。
+安装与首次启动、模型配置、工作区与会话模式、第一个代码任务，分别见 [DSH-102](../02-install-and-launch/README.md)、[DSH-104](../04-configure-models/README.md)、[DSH-105](../05-workspace-and-modes/README.md) 与 [DSH-106](../06-first-code-task/README.md)；本文只建立概念边界，不重复这些操作命令。
 
 ## 技术原理
 
@@ -181,22 +181,6 @@ DSH 不是模型 API 的替代品，而是一个可配置的运行时。Web UI�
 - 它把“模型调用—工具执行—权限与沙箱—会话记录—扩展装配”组织成可配置的运行时，解决模型进入真实工作区后的持续执行与可控性问题；Cordis 内核不承载固定的 Agent 能力，实际装配由 Profile、Bundle 与插件决定。
 - DSH `<version>` 的能力受 Profile、Preset、插件、模型与平台约束；Web UI 的会话模式在会话开始时确定；工作方式应从任务概念和源码执行两层理解，不能逐项等同。本文只建立定位、能力域与工作方式的概念边界，具体操作见后续章节。
 
-## 参考资料
-
-以下官方资料（第 1–12 项）均固定到本次核验的 commit `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`；访问与核验日期为 2026-12-28。第 13 项为来源页面的观点引用，访问日期为 2026-12-30。
-
-1. 官方文档基线：[`deepseek-ai/deepseek-harness` 的 commit `a27af8b`](https://github.com/deepseek-ai/deepseek-harness/commit/a27af8b2726eccfcbdbffc1c79b5100248bb81bc)。本章引用的官方资料固定到该 commit；正文以 `<version>` 表示所使用的 DSH 版本，请在安装版本上核对差异。
-2. 官方仓库：[README.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/README.zh.md)，项目定位、开发者预览声明与运行方式。
-3. 官方架构：[docs/architecture.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/architecture.zh.md)，Cordis、Profile 与 Bundle、核心包、轮次流程、事件与会话日志。
-4. 生命周期：[docs/agent-lifecycle.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/agent-lifecycle.zh.md)，Turn 与 Step 的时序、持久事件与实时事件的区分。
-5. 工具流水线：[docs/tool-execution-pipeline.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/tool-execution-pipeline.zh.md)，`tool/call`、审批、守卫、沙箱与 `tool/result`。
-6. 使用入口：[docs/user/guide/index.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/user/guide/index.zh.md)；[docs/user/guide/providers.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/user/guide/providers.zh.md)。
-7. 工具与扩展：[docs/tool-catalog.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/tool-catalog.zh.md)；[docs/subsystems/skills.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/subsystems/skills.zh.md)。
-8. 自动化与桌面：[docs/user/guide/schedule.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/user/guide/schedule.zh.md)；[docs/user/guide/computer-use.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/user/guide/computer-use.zh.md)。
-9. 专业能力与接入：[`office` 技能说明](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/skill/skill-office/README.zh.md)；[MCP 外部服务指南](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/user/guide/mcp-memory.zh.md)。
-10. 协作与脚本接口：[Agent Teams 说明](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/subsystems/agent-team.zh.md)；[Python SDK 指南](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/user/guide/python-sdk.zh.md)。
-11. 入口与账号：[随附 Profile 与组合包说明](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/util/official-bundles/README.zh.md)；[DeepSeek 账号模型提供方说明](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/llm/llm-deepseek-account/README.zh.md)。
-12. 入口与模式：[`apps/cli/README.zh.md`](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/apps/cli/README.zh.md)，`headless`、profile 与启动参数；[`packages/client/ui-agent-preset/src/client/locales.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/client/ui-agent-preset/src/client/locales.ts)，Web UI 模式名称与中文描述；[`packages/bundle/web-app/README.zh.md`](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/bundle/web-app/README.zh.md)，默认 `standard` 等预设说明。
 
 
 ## 章节导航

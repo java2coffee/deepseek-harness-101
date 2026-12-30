@@ -86,7 +86,7 @@ Page 1: 1224x1584 px
 
 ### 前置条件
 
-- 已完成 [DSH-103](../../01-quick-start/03-configure-models/) 与 [DSH-105](../../01-quick-start/05-first-code-task/)，知道如何选择模型与查看工具结果。
+- 已完成 [DSH-104](../../01-quick-start/04-configure-models/) 与 [DSH-106](../../01-quick-start/06-first-code-task/)，知道如何选择模型与查看工具结果。
 - 准备一份可核对的网页、一张不含敏感信息的图片，以及一份待渲染的 Office 文档。
 - 使用 Standard mode 或提供 Office 工具的组合；需要视觉能力时选择声明图片输入的模型路由。
 

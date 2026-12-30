@@ -86,7 +86,7 @@ demo stopping on SIGTERM
 
 ### 前置条件
 
-- 已完成 [DSH-105](../../01-quick-start/05-first-code-task/)，知道如何查看工具结果与 Trajectory。
+- 已完成 [DSH-106](../../01-quick-start/06-first-code-task/)，知道如何查看工具结果与 Trajectory。
 - 使用本章 [examples 目录](https://github.com/java2coffee/deepseek-harness-101/blob/main/chapters/02-core/02-shell-and-jobs/examples/README.md) 中的示例，复制到独立工作区；验证环境为 Node.js `v26.14.0`。
 - 启动长任务前确认命令会定期输出、能响应停止信号，并知道如何在测试后清理。
 

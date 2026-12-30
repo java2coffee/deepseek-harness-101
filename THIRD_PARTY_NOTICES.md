@@ -69,6 +69,21 @@ SOFTWARE.
 - 许可状态：该页免责声明只说明用于个人学习、研究或欣赏及其他非商业性、非盈利性用途，未确认允许本项目在 MIT 许可下再分发这些图片；已在项目内部发布阻塞记录中登记 `IMG-001`。图片不在本项目 MIT 许可范围内。
 - 当前树：DSH-102 包含上述三张图片；若后续确认授权、替换或移除，应同步章节、站点与本节声明。该页另有一张 `npx` 首次安装提示图未纳入当前章节。
 
+## 菜鸟教程桌面版页面图片
+
+- 来源页面：[菜鸟教程《DeepSeek Harness 桌面版使用》](https://www.runoob.com/deepseek-harness/deepseek-harness-desktop.html)，版权归原作者或权利人所有；使用条款见[菜鸟教程免责声明](https://www.runoob.com/disclaimer)。
+- 引用方式：DSH-103 当前保留并引用该页面的 6 张图片，按原图下载并重命名保存于 `chapters/01-quick-start/03-dsh-desktop-usage/imges/`。其余 4 张教程操作截图与 1 张能力概览图由维护者提供，不属于该页面图片，来源与哈希记录在 `docs/evidence/dsh103-desktop-usage.txt`。正文不单列来源，出处与许可信息统一记录于本声明。原图与本地文件名对应如下：
+  - <https://www.runoob.com/wp-content/uploads/2026/10/deepseek-harness-desktop-3.png> → `desktop-download-entry.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/10/deepseek-harness-desktop-1.png> → `desktop-install-packages.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/08/harness-0.2.1-models.jpg> → `desktop-model-settings.jpg`
+  - <https://www.runoob.com/wp-content/uploads/2026/08/harness-0.2.1-permissions.jpg> → `desktop-access-modes.jpg`
+  - <https://www.runoob.com/wp-content/uploads/2026/08/harness-0.2.1-plugins.jpg> → `desktop-plugins.jpg`
+  - <https://www.runoob.com/wp-content/uploads/2026/10/deepseek-harness-desktop-11.png> → `desktop-plugin-creator.png`
+- 文字与示例改编：DSH-103 的操作流程、示例提示词、三张表格（桌面版能力、界面分区、首次配置模型）与两个实战任务的预期结果也改写自该页面；正文不单列来源。该页面内容的再分发许可同样受上述免责声明约束，当前仅作为用户指定资料保留并登记 `IMG-002`。
+- 已移除：DSH-103 原先使用的主界面、侧栏、侧栏预览与交互图，以及已由维护者本地截图替换的工作区菜单、只读结果、写入结果与网页预览图，不再属于该页面的当前引用。
+- 许可状态：该页免责声明仅说明内容用于个人学习、研究或欣赏及其他非商业性、非盈利性用途，未确认允许本项目在 MIT 许可下再分发当前保留的 6 张图片；已登记为发布阻塞项 `IMG-002`。这些图片不在本项目 MIT 许可范围内。
+- 当前树：DSH-103 包含上述 6 张来源页面图片与 5 张维护者提供的图片；若后续确认授权、替换或移除，应同步章节、站点、检查与本节声明。
+
 ## GitHub Actions 依赖
 
 工作流引用 GitHub 官方动作，不在仓库中复制其代码：
@@ -83,5 +98,5 @@ SOFTWARE.
 ## 检查范围
 
 - 检查器与自动测试仅使用 Python 标准库，不引入第三方 Python 依赖。
-- 本项目自行采集的正式截图来自实际运行的 DSH 核验版本（记录见各章证据）；截图文件不含 EXIF 或个人数据；启动 token 已脱敏。DSH-102 另含三张第三方安装页图片，出处与许可见上节。
+- 本项目自行采集的正式截图来自实际运行的 DSH 核验版本（记录见各章证据）；截图文件不含 EXIF 或个人数据；启动 token 已脱敏。DSH-102 另含三张第三方安装页图片，DSH-103 含 6 张第三方桌面版页面图片与 5 张维护者提供的图片，出处与许可见上节。
 - 如后续提交新增第三方内容，贡献者必须同时更新本声明并确认许可允许再分发。

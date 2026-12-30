@@ -1,15 +1,16 @@
-# DSH 实测记录
+# DSH 公开证据与说明
 
-本目录保存教程的脱敏运行记录，便于读者核对正文与截图。
+本目录保存教程的脱敏运行记录与配图说明，便于读者核对正文、截图与证据边界。
 
 - [dsh-web-capture.txt](dsh-web-capture.txt)：DSH 0.4.0-rc.1 Web UI 首次启动与截图采集记录。
 - [dsh-web-startup-redacted.txt](dsh-web-startup-redacted.txt)：隔离启动时的地址记录，进程 token 已替换为 `[REDACTED]`。
 - [dsh102-startup-redacted.txt](dsh102-startup-redacted.txt)：DSH-102 的干净 `npx` 安装、启动、停止、默认监听与命令行错误观察。
 - [dsh102-first-run.txt](dsh102-first-run.txt)：DSH-102 的首次进入界面、token 交换、默认工作区与输入区状态记录。
-- [dsh103-model-settings.txt](dsh103-model-settings.txt)：DSH-103 的模型设置、只写凭据、本地模型发现与模型选择记录；使用非真实占位值和本地 `/v1/models` 测试网关。
-- [dsh103-env-fallback.txt](dsh103-env-fallback.txt)：DSH-103 的 `DEEPSEEK_API_KEY` 环境后备检测记录；未验证真实凭据。
-- [dsh104-workspace-and-modes.txt](dsh104-workspace-and-modes.txt)：DSH-104 的工作区添加、主目录与第二文件夹、模式菜单、工具边界与只读探索记录；使用脚本化受控测试模型，不是真实推理。
-- [dsh105-first-code-task.txt](dsh105-first-code-task.txt)：DSH-105 的起始失败测试、读取、补丁、测试通过、差异复核与 Read Only 审批演练记录；使用脚本化受控测试模型，不是真实推理。
+- [dsh103-desktop-usage.txt](dsh103-desktop-usage.txt)：DSH-103 的桌面版配图来源（6 张来源页面图片与 5 张维护者提供图片）、内容核对范围、隐私检查与许可状态说明；本次整理未重新执行桌面版两个实战任务。
+- [dsh104-model-settings.txt](dsh104-model-settings.txt)：DSH-104 的模型设置、只写凭据、本地模型发现与模型选择记录；使用非真实占位值和本地 `/v1/models` 测试网关。
+- [dsh104-env-fallback.txt](dsh104-env-fallback.txt)：DSH-104 的 `DEEPSEEK_API_KEY` 环境后备检测记录；未验证真实凭据。
+- [dsh105-workspace-and-modes.txt](dsh105-workspace-and-modes.txt)：DSH-105 的工作区添加、主目录与第二文件夹、模式菜单、工具边界与只读探索记录；使用脚本化受控测试模型，不是真实推理。
+- [dsh106-first-code-task.txt](dsh106-first-code-task.txt)：DSH-106 的起始失败测试、读取、补丁、测试通过、差异复核与 Read Only 审批演练记录；使用脚本化受控测试模型，不是真实推理。
 - [dsh201-file-tools.txt](dsh201-file-tools.txt)：DSH-201 的 glob/grep、四次 read、apply_patch、8 个测试通过、exit=0 与最终差异记录；使用脚本化受控测试模型。
 - [dsh202-shell-and-jobs.txt](dsh202-shell-and-jobs.txt)：DSH-202 的前台测试、后台 Job、job_output、job_kill 与最终 killed 状态记录；使用脚本化受控测试模型。
 - [dsh203-plan-goal-todo.txt](dsh203-plan-goal-todo.txt)：DSH-203 的计划评审与批准、待办清单、有限轮次 Goal 的创建与 Blocked 状态记录；未验证的 Goal 操作按官方文档说明。
@@ -36,17 +37,19 @@
 - [dsh602-models-and-cost.txt](dsh602-models-and-cost.txt)：DSH-602 的本地测试网关、标题/正文路由与推理等级、共享辅助模型设置、Session Log 上传开关和上下文估算。
 - [dsh603-security-audit.txt](dsh603-security-audit.txt)：DSH-603 的 Read Only 沙箱拒绝、`Allow once` 审批、补丁后 12 项测试与审计 PASS，以及临时副本中合成凭据的负向验证。
 
-采集使用全新的隔离 `DSH_HOME`、`DSH_AGENTS_HOME` 与工作目录，关闭遥测；未登录账号，未截取私有工作区或个人数据。DSH-101、DSH-102 未配置模型凭据；DSH-103 使用明确非真实的占位值；DSH-104、DSH-105、DSH-201 至 DSH-206 以及 DSH-301 至 DSH-305、DSH-401 至 DSH-406、DSH-501 至 DSH-505、DSH-601 至 DSH-603 使用本机回环上的脚本化受控测试模型（DSH-305 只做 CUA 只读能力查询），只按预设返回文本和工具调用，不执行真实推理，也不使用真实模型凭据。DSH-403 的 DOCX/XLSX 由本地 Python 脚本在 DSH 会话外生成；DSH-406 使用 PyPI SDK 0.3.0rc2 与受控 Messages 端点，版本差异见该章。启动 token 只在脱敏前用于本次本地访问，未保留未脱敏的原始启动日志。DSH-102 的首次界面采集还通过临时 `--patch` 将默认工作区根目录覆盖到临时 Documents，以保护本机原有目录。DSH-205 的网页、PNG 与 DOCX 都是本地生成的测试素材；DSH-206 只在隔离存储创建并已删除测试提醒。DSH-302 使用已安装 npm 包与 Node 类型擦除加载插件；DSH-404 的测试任务只在隔离存储创建并已删除；DSH-603 的负向凭据只使用运行时拼接的合成字符串。
+采集使用全新的隔离 `DSH_HOME`、`DSH_AGENTS_HOME` 与工作目录，关闭遥测；未登录账号，未截取私有工作区或个人数据。DSH-101、DSH-102 未配置模型凭据；DSH-104 使用明确非真实的占位值；DSH-105、DSH-106、DSH-201 至 DSH-206 以及 DSH-301 至 DSH-305、DSH-401 至 DSH-406、DSH-501 至 DSH-505、DSH-601 至 DSH-603 使用本机回环上的脚本化受控测试模型（DSH-305 只做 CUA 只读能力查询），只按预设返回文本和工具调用，不执行真实推理，也不使用真实模型凭据。DSH-403 的 DOCX/XLSX 由本地 Python 脚本在 DSH 会话外生成；DSH-406 使用 PyPI SDK 0.3.0rc2 与受控 Messages 端点，版本差异见该章。启动 token 只在脱敏前用于本次本地访问，未保留未脱敏的原始启动日志。DSH-102 的首次界面采集还通过临时 `--patch` 将默认工作区根目录覆盖到临时 Documents，以保护本机原有目录。DSH-205 的网页、PNG 与 DOCX 都是本地生成的测试素材；DSH-206 只在隔离存储创建并已删除测试提醒。DSH-302 使用已安装 npm 包与 Node 类型擦除加载插件；DSH-404 的测试任务只在隔离存储创建并已删除；DSH-603 的负向凭据只使用运行时拼接的合成字符串。DSH-103 未纳入上述隔离采集：其当前 6 张图片来自用户指定的第三方教程页面，另有 4 张维护者提供的本地演示截图与 1 张能力概览图；交付截图已裁去侧栏与无关工作区名称，本次整理未重新执行两个实战任务。
 
 DSH-101 的图片与图表文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/01-what-is-dsh/imges/)；正文见[章节 README](../../chapters/01-quick-start/01-what-is-dsh/README.md)。
 
 DSH-102 的图片与图表文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/02-install-and-launch/imges/)；正文见[章节 README](../../chapters/01-quick-start/02-install-and-launch/README.md)。
 
-DSH-103 的图片与图表文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/03-configure-models/imges/)；正文见[章节 README](../../chapters/01-quick-start/03-configure-models/README.md)。DSH-103 的实测只使用非真实占位密钥和本地模型发现测试网关，没有验证真实模型的推理结果。
+DSH-103 的图片文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/03-dsh-desktop-usage/imges/)；正文见[章节 README](../../chapters/01-quick-start/03-dsh-desktop-usage/README.md)。该章当前引用 11 张图片：6 张来自用户指定的桌面版使用教程页面，4 张为维护者提供的本地演示截图，1 张为维护者提供的能力概览图。示例数据为 10 项任务、8 项已完成、计划 400 分钟，网页初始完成度 80%；本次整理未在隔离环境重新执行两个实战任务，也没有使用真实模型凭据。交付截图已裁去侧栏、其他工作区名称与账户信息；来源、版权与再分发许可状态见 [THIRD_PARTY_NOTICES](../../THIRD_PARTY_NOTICES.md) 与 [BLOCKERS](../../BLOCKERS.md) 的 `IMG-002`。
 
-DSH-104 的图片文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/04-workspace-and-modes/imges/)；正文见[章节 README](../../chapters/01-quick-start/04-workspace-and-modes/README.md)。该章使用受控测试模型验证工作区与模式行为，没有使用真实模型；`@` 引用、Git 面板与 Native 目录选择器未逐项截图验证。
+DSH-104 的图片与图表文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/04-configure-models/imges/)；正文见[章节 README](../../chapters/01-quick-start/04-configure-models/README.md)。DSH-104 的实测只使用非真实占位密钥和本地模型发现测试网关，没有验证真实模型的推理结果。
 
-DSH-105 的图片文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/05-first-code-task/imges/)；正文见[章节 README](../../chapters/01-quick-start/05-first-code-task/README.md)。该章的工具执行、沙箱、审批、文件修改、测试与差异由 DSH 实际完成；assistant 文本由受控测试模型脚本产生，不是真实模型推理。
+DSH-105 的图片文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/05-workspace-and-modes/imges/)；正文见[章节 README](../../chapters/01-quick-start/05-workspace-and-modes/README.md)。该章使用受控测试模型验证工作区与模式行为，没有使用真实模型；`@` 引用、Git 面板与 Native 目录选择器未逐项截图验证。
+
+DSH-106 的图片文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/06-first-code-task/imges/)；正文见[章节 README](../../chapters/01-quick-start/06-first-code-task/README.md)。该章的工具执行、沙箱、审批、文件修改、测试与差异由 DSH 实际完成；assistant 文本由受控测试模型脚本产生，不是真实模型推理。
 
 DSH-201 的图片文件位于[该章 `imges/` 目录](../../chapters/02-core/01-files-and-code-context/imges/)；正文见[章节 README](../../chapters/02-core/01-files-and-code-context/README.md)。该章受控运行没有调用 `write`、`edit` 或 `read_image`；随附组合默认禁用 `fs-observation-policy`，不能据此认为先读后写被强制。
 

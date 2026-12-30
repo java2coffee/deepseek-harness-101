@@ -56,7 +56,7 @@ macOS 上，辅助程序 `DSH Computer Use.app` 需要**辅助功能**（读取�
 
 ### 前置条件
 
-- 已完成 [DSH-102](../../01-quick-start/02-install-and-launch/)、[DSH-103](../../01-quick-start/03-configure-models/)，知道如何打开隔离实例与模型设置。
+- 已完成 [DSH-102](../../01-quick-start/02-install-and-launch/)、[DSH-104](../../01-quick-start/04-configure-models/)，知道如何打开隔离实例与模型设置。
 - 使用 macOS 14+ 或 Windows 11 x64 的交互式桌面；本次只在 macOS 27.3.1 验证。
 - 需要图像元数据的截图任务应使用支持图片输入的模型；本次只查询权限，不涉及截图输入。
 

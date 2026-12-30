@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "DeepSeek Harness 零基础保姆级教程"
-description: "面向中文开发者的 DeepSeek Harness 零基础保姆级教程，包含六个模块、30 篇中文图文教程。"
+description: "面向中文开发者的 DeepSeek Harness 零基础保姆级教程，包含六个模块、31 篇中文图文教程。"
 ---
 
 ![DeepSeek Harness 101 教程封面](assets/DSH-cover.png)
@@ -14,7 +14,7 @@ description: "面向中文开发者的 DeepSeek Harness 零基础保姆级教程
 
 DeepSeek Harness 101 是一套面向中文开发者的 DeepSeek Harness（DSH）零基础教程。项目英文名称仍为 DeepSeek Harness 101，仓库名称保持 `deepseek-harness-101`。
 
-教程包含六个模块、30 篇中文图文文章，从安装配置、核心功能开始，逐步深入插件开发、项目实战、源码架构和工程最佳实践。每篇教程都提供真实操作截图或可复现的技术图表，关键章节配套可运行示例与验证证据；技术结论以官方文档、官方源码或实际运行结果为依据。
+教程包含六个模块、31 篇中文图文文章，从安装配置、核心功能开始，逐步深入插件开发、项目实战、源码架构和工程最佳实践。每篇教程都提供真实操作截图或可复现的技术图表，关键章节配套可运行示例与验证证据；技术结论以官方文档、官方源码或实际运行结果为依据。
 
 
 项目地址：<https://github.com/java2coffee/deepseek-harness-101>
@@ -46,7 +46,7 @@ DSH 运行在 Cordis 插件框架之上，模型适配器、工具注册表、�
 
 ![DeepSeek Harness 教程学习路线](assets/learning-roadmap.png)
 
-*图 2：六个模块、30 篇教程的学习路线。图中章节名为便于阅读的简化标题，完整标题见下方目录；模块一至四为主线，模块五、六为进阶与可选阅读方向。*
+*图 2：六个模块的学习路线。图中章节名为便于阅读的简化标题，完整标题见下方目录；模块一至四为主线，模块五、六为进阶与可选阅读方向。*
 
 ### 主线：从安装到项目实战
 
@@ -58,23 +58,24 @@ DSH 运行在 Cordis 插件框架之上，模型适配器、工具注册表、�
 
 ### 自动化与实战方向
 
-`DSH-101` 至 `DSH-105` → `DSH-201`、`DSH-202`、`DSH-206` → `DSH-304`、`DSH-305` → `DSH-402`、`DSH-403`、`DSH-404`、`DSH-406` → `DSH-602`、`DSH-603`。重点是任务拆分、外部能力接入、定时投递和安全边界。
+`DSH-101` 至 `DSH-106` → `DSH-201`、`DSH-202`、`DSH-206` → `DSH-304`、`DSH-305` → `DSH-402`、`DSH-403`、`DSH-404`、`DSH-406` → `DSH-602`、`DSH-603`。重点是任务拆分、外部能力接入、定时投递和安全边界。
 
 模块五、六作为进阶内容，可按需穿插：想读源码时先学模块五，想建立团队规范时先学模块六。各章的具体前置条件以对应章节的 README.md 为准。
 
 ## 完整章节目录
 
-本教程共六个模块、30 篇文章。点击文章名可查看各章的学习目标、主要内容、前置条件、实战案例、技术依据与参考资料。
+本教程共六个模块、31 篇文章。点击文章名可查看各章的学习目标、主要内容、前置条件、实战案例、技术依据与验证记录。
 
-### 模块一：DSH 快速入门（5 篇）
+### 模块一：DSH 快速入门（6 篇）
 
 | 编号 | 文章 | 学习重点 |
 | --- | --- | --- |
 | DSH-101 | [认识 DeepSeek Harness：定位、入口形态与能力边界](chapters/01-quick-start/01-what-is-dsh/) | 产品定位、入口形态、能力地图和学习路径 |
 | DSH-102 | [安装与首次启动：桌面版、npm 与 Python SDK](chapters/01-quick-start/02-install-and-launch/) | 三种安装入口、token 与会话、默认工作区和安全停止 |
-| DSH-103 | [配置模型与凭据：DeepSeek、第三方提供商和自定义端点](chapters/01-quick-start/03-configure-models/) | 模型与凭据分层、环境后备、四种协议、自定义端点与模型选择 |
-| DSH-104 | [工作区、会话与模式：把 DSH 带入真实项目](chapters/01-quick-start/04-workspace-and-modes/) | 工作区目录、会话上下文、标准模式与聊天模式 |
-| DSH-105 | [第一个代码任务：让 DSH 修改、运行并验证](chapters/01-quick-start/05-first-code-task/) | 指令、工具调用、审批、差异检查和测试验收 |
+| DSH-103 | [DeepSeek Harness 桌面版使用：界面、首次配置与实战任务](chapters/01-quick-start/03-dsh-desktop-usage/) | 桌面版界面、模型与工作区配置、访问模式、CSV 统计与网页生成 |
+| DSH-104 | [配置模型与凭据：DeepSeek、第三方提供商和自定义端点](chapters/01-quick-start/04-configure-models/) | 模型与凭据分层、环境后备、四种协议、自定义端点与模型选择 |
+| DSH-105 | [工作区、会话与模式：把 DSH 带入真实项目](chapters/01-quick-start/05-workspace-and-modes/) | 工作区目录、会话上下文、标准模式与聊天模式 |
+| DSH-106 | [第一个代码任务：让 DSH 修改、运行并验证](chapters/01-quick-start/06-first-code-task/) | 指令、工具调用、审批、差异检查和测试验收 |
 
 ### 模块二：DSH 核心功能（6 篇）
 
@@ -133,9 +134,9 @@ deepseek-harness-101/
 ├── .github/workflows/    # 文档检查工作流
 ├── assets/               # 封面、架构图与学习路线图
 │   └── archify/          # Archify 原生 JSON 与交互 HTML
-├── chapters/             # 六个模块、30 篇教程
+├── chapters/             # 六个模块、31 篇教程
 ├── docs/                 # GitHub Pages 教程站点
-│   └── evidence/         # 30 篇教程的脱敏实测记录
+│   └── evidence/         # 31 篇教程的公开证据与说明
 ├── scripts/              # 文档检查器、Pages 构建脚本与自动测试
 ├── CHANGELOG.md          # 版本变更记录
 ├── CONTRIBUTING.md       # 贡献指南
@@ -156,7 +157,7 @@ python3 scripts/check_all.py
 python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
 ```
 
-检查覆盖六个模块 30 篇的目录与结构、图片与 Archify 源文件配对、内部链接、锚点、占位内容和敏感信息。自动检查不能替代技术事实、图片语义、版权与语言质量的人工复核。
+检查覆盖六个模块 31 篇的目录与结构、图片与 Archify 源文件配对、内部链接、锚点、占位内容和敏感信息。自动检查不能替代技术事实、图片语义、版权与语言质量的人工复核。
 
 ## DeepSeek Harness 官方资源
 
@@ -172,10 +173,10 @@ python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
 
 贡献时请遵守以下边界：
 
-- 技术结论必须有官方依据或可复现实测，不能编造命令、输出、截图或运行结果。
+- 技术结论必须有官方依据或可复现实测，不能编造命令、输出、截图或运行结果；维护者明确指定并登记来源的资料按其核对范围使用。
 - 提交前运行 `python3 scripts/check_all.py` 和自动测试；新增或修改检查规则时要补测试。
 - 不要提交 API Key、Token、Cookie、账号信息、私有工作区内容或本机配置。
-- 截图必须来自实际运行的 DSH，先脱敏；图片放入对应章节的 `imges/`。
+- 截图必须来自实际运行的 DSH，先脱敏；图片放入对应章节的 `imges/`。维护者指定并登记来源的第三方实机截图按其许可与使用范围处理。
 - 新增或修改技术图表时使用 Archify，并保留原生 JSON、交互 HTML 与最终 SVG。
 
 ## 开源许可证

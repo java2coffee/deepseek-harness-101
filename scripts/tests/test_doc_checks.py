@@ -302,6 +302,18 @@ class CheckFixtureTests(unittest.TestCase):
         readme.write_text(updated, encoding="utf-8")
         self.assertEqual(check_chapters.run(self.root), [])
 
+    def test_completed_chapter_can_omit_optional_reference_section(self) -> None:
+        chapter = complete_chapter(self.root)
+        readme = chapter / "README.md"
+        text = readme.read_text(encoding="utf-8")
+        updated = text.replace(
+            "## 参考资料\n\n- [官方资料示例](https://example.test/reference)\n\n",
+            "",
+        )
+        self.assertNotEqual(updated, text)
+        readme.write_text(updated, encoding="utf-8")
+        self.assertEqual(check_chapters.run(self.root), [])
+
     def test_empty_optional_case_section_is_rejected(self) -> None:
         chapter = complete_chapter(self.root)
         readme = chapter / "README.md"

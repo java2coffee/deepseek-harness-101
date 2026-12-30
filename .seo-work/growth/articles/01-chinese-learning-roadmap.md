@@ -7,7 +7,7 @@
 
 很多人第一次接触 DeepSeek Harness（以下简称 DSH），会遇到两个问题：入口不止一个，相关功能又横跨安装、工具、插件、MCP、自动化、项目实战和源码架构。只看单篇文章，容易知道某个功能怎么点，却不知道下一步该学什么。
 
-DeepSeek Harness 101 把这个学习过程整理成了 6 个模块、30 篇中文图文教程。下面按项目实际目录，说明适合谁、从哪里开始、每一阶段能解决什么问题。
+DeepSeek Harness 101 把这个学习过程整理成了 6 个模块、31 篇中文图文教程。下面按项目实际目录，说明适合谁、从哪里开始、每一阶段能解决什么问题。
 
 ## 一、先确认：这套教程讲什么
 
@@ -37,11 +37,12 @@ DeepSeek Harness 101 只讨论 DSH 本身：入口、功能、扩展方式、项
 模块一从一条启动命令开始，依次处理：
 
 - 安装与首次启动；
+- 桌面版界面、首次配置与实战任务；
 - 模型路由、凭据和模型选择；
 - 工作区、会话与模式；
 - 第一个改代码、运行测试并核对差异的任务。
 
-对应章节：[DSH-102 安装与首次启动](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/02-install-and-launch/)、[DSH-103 配置模型与凭据](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/03-configure-models/)、[DSH-104 工作区、会话与模式](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/04-workspace-and-modes/)、[DSH-105 第一个代码任务](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/05-first-code-task/)。
+对应章节：[DSH-102 安装与首次启动](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/02-install-and-launch/)、[DSH-103 桌面版使用](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/03-dsh-desktop-usage/)、[DSH-104 配置模型与凭据](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/04-configure-models/)、[DSH-105 工作区、会话与模式](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/05-workspace-and-modes/)、[DSH-106 第一个代码任务](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/06-first-code-task/)。
 
 ### 2. 再掌握核心工作方式
 
@@ -76,14 +77,14 @@ DeepSeek Harness 101 只讨论 DSH 本身：入口、功能、扩展方式、项
 
 如果目标是自动化与项目交付，可以按这条路径阅读：
 
-`DSH-101` 至 `DSH-105` → `DSH-201`、`DSH-202`、`DSH-206` → `DSH-304`、`DSH-305` → `DSH-402`、`DSH-403`、`DSH-404`、`DSH-406` → `DSH-602`、`DSH-603`。
+`DSH-101` 至 `DSH-106` → `DSH-201`、`DSH-202`、`DSH-206` → `DSH-304`、`DSH-305` → `DSH-402`、`DSH-403`、`DSH-404`、`DSH-406` → `DSH-602`、`DSH-603`。
 
 ## 五、怎么判断自己学明白了
 
 每学完一个阶段，可以用下面的问题自检，而不是只看“有没有读完”：
 
 1. 能否在不复制 token、密钥和本机路径的前提下复现 DSH-102 的启动与停止？
-2. 能否解释 DSH-103 中“凭据已保存”“模型列表已加载”和“请求成功”之间的区别？
+2. 能否解释 DSH-104 中“凭据已保存”“模型列表已加载”和“请求成功”之间的区别？
 3. 能否说明文件工具、Bash、后台任务各自的输入、输出和边界？
 4. 能否在不同会话之间核对 MCP 工具的结果，而不是只相信工具名称出现在列表里？
 5. 能否说清 Skill 与 Agent 预设的差别，并用一个最小例子验证？
@@ -95,7 +96,7 @@ DeepSeek Harness 101 只讨论 DSH 本身：入口、功能、扩展方式、项
 - **使用隔离环境**：涉及凭据、Profile、工作区、插件安装和桌面操作时，先在隔离的 `DSH_HOME` 或测试 profile 中进行。
 - **不要把受控测试模型当作真实模型能力**：项目有些章节使用脚本化受控测试模型来验证工具、界面和流程，assistant 文字与用量不代表真实模型推理结果。
 
-项目共 6 个模块、30 篇教程。完整目录、学习重点和章节链接见：
+项目共 6 个模块、31 篇教程。完整目录、学习重点和章节链接见：
 
 - [项目首页](https://github.com/java2coffee/deepseek-harness-101)
 - [完整章节目录](https://java2coffee.github.io/deepseek-harness-101/chapters/)

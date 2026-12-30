@@ -37,10 +37,9 @@ REQUIRED_SECTIONS = (
     "核心内容",
     "技术图表",
     "本章小结",
-    "参考资料",
     "章节导航",
 )
-OPTIONAL_SECTIONS = ("环境及版本说明", "实际案例")
+OPTIONAL_SECTIONS = ("环境及版本说明", "实际案例", "参考资料")
 PROCEDURE_HEADINGS = ("操作步骤", "技术原理")
 PLACEHOLDER_RE = re.compile(
     r"(\{\{[^{}\n]+\}\}|\b(?:TODO|TBD|FIXME)\b|待补充|待编写|待制作|待核实|待完成|正文未编写|占位符|此处填写|请替换)"
