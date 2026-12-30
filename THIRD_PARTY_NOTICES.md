@@ -1,6 +1,6 @@
 # 第三方组件与许可证声明
 
-本文件记录仓库中出现的第三方内容、组件及其许可信息。**它不是本项目的许可证**；本项目按内容类型分别采用 CC BY 4.0（教程内容）与 MIT License（代码），范围见 [README.md](README.md#开源许可证)、[LICENSE](LICENSE) 与 [LICENSE-MIT](LICENSE-MIT)。本项目的许可证不改变第三方组件原有的许可、署名或商标要求。
+本文件记录仓库中出现的第三方内容、组件及其许可信息。**它不是本项目的许可证**；本项目采用 MIT License，范围见 [README.md](README.md#开源许可证) 与 [LICENSE](LICENSE)。本项目的许可证不改变第三方组件原有的许可、署名或商标要求。
 
 ## Archify 与生成图表
 

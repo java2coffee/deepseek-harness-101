@@ -4,6 +4,8 @@ title: "DeepSeek Harness 零基础保姆级教程"
 description: "面向中文开发者的 DeepSeek Harness 零基础保姆级教程，包含六个模块、30 篇中文图文教程。"
 ---
 
+![DeepSeek Harness 101 教程封面](assets/DSH-cover.png)
+
 # DeepSeek Harness 零基础保姆级教程
 
 > 面向中文开发者的 DeepSeek Harness（DSH）开源图文教程
@@ -144,7 +146,7 @@ DSH 运行在 Cordis 插件框架之上，模型适配器、工具注册表、�
 ```text
 deepseek-harness-101/
 ├── .github/workflows/    # 文档检查工作流
-├── assets/               # 架构图与学习路线图
+├── assets/               # 封面、架构图与学习路线图
 │   └── archify/          # Archify 原生 JSON 与交互 HTML
 ├── chapters/             # 六个模块、30 篇教程
 ├── docs/                 # GitHub Pages 教程站点
@@ -152,8 +154,7 @@ deepseek-harness-101/
 ├── scripts/              # 文档检查器、Pages 构建脚本与自动测试
 ├── CHANGELOG.md          # 版本变更记录
 ├── CONTRIBUTING.md       # 贡献指南
-├── LICENSE               # 教程内容：CC BY 4.0
-├── LICENSE-MIT           # 代码：MIT License
+├── LICENSE               # MIT License
 ├── README.md             # 项目首页
 ├── ROADMAP.md            # 章节规划与维护说明
 └── THIRD_PARTY_NOTICES.md # 第三方组件与许可证说明
@@ -194,13 +195,9 @@ python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
 
 ## 开源许可证
 
-本仓库按内容类型分别许可：
+除第三方内容外，本项目采用 [MIT License](https://opensource.org/license/mit)，完整法律文本见 [LICENSE](https://github.com/java2coffee/deepseek-harness-101/blob/main/LICENSE)。版权持有人为 `java2coffee`。
 
-- **教程内容**：文章正文、章节 README、项目文档、配图与图表采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，完整法律文本见 [LICENSE](https://github.com/java2coffee/deepseek-harness-101/blob/main/LICENSE)。转载或改编时请署名 `DeepSeek Harness 101`，注明来源、许可与是否修改。
-- **代码**：检查脚本、GitHub Actions 配置与示例代码采用 [MIT License](https://opensource.org/license/mit)，完整文本见 [LICENSE-MIT](https://github.com/java2coffee/deepseek-harness-101/blob/main/LICENSE-MIT)；保留版权与许可声明。版权持有人为 `java2coffee`。
-- **第三方内容**：图表内嵌的 Archify 运行时代码与字体等仍按各自许可证使用；完整说明见 [THIRD_PARTY_NOTICES.md](https://github.com/java2coffee/deepseek-harness-101/blob/main/THIRD_PARTY_NOTICES.md)。
-
-上述许可证不改变第三方组件原有的许可、署名或商标要求。
+教程正文、章节 README、项目文档、配图与图表、检查脚本、GitHub Actions 配置和示例代码均按该许可证提供。图表内嵌的 Archify 运行时代码与字体等第三方内容仍按各自许可证使用，详见 [THIRD_PARTY_NOTICES.md](https://github.com/java2coffee/deepseek-harness-101/blob/main/THIRD_PARTY_NOTICES.md)。
 
 ## 致谢
 

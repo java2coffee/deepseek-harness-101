@@ -66,7 +66,7 @@ DEFAULT_LAYOUT = """<!doctype html>
   </main>
   <footer class="site-footer">
     <p>DeepSeek Harness 101 是非官方社区教程，与 DeepSeek 官方没有隶属、合作或背书关系。</p>
-    <p>教程内容 CC BY 4.0 · 代码 MIT License · <a href="https://github.com/java2coffee/deepseek-harness-101" target="_blank" rel="noopener">查看 GitHub 仓库</a></p>
+    <p>MIT License · <a href="https://github.com/java2coffee/deepseek-harness-101" target="_blank" rel="noopener">查看 GitHub 仓库</a></p>
   </footer>
 </body>
 </html>

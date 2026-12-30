@@ -42,6 +42,6 @@ Chinese-speaking developers who want to learn DSH from scratch, or who already u
 
 ## License and contributions
 
-Tutorial content is licensed under CC BY 4.0; scripts and example code are licensed under MIT. Contributions are welcome through GitHub Issues and pull requests. Please check the repository’s contribution guide before opening a larger change.
+This project is licensed under the MIT License; tutorial content, scripts, and example code are covered by the same license. Contributions are welcome through GitHub Issues and pull requests. Please check the repository’s contribution guide before opening a larger change.
 
 Repository: https://github.com/java2coffee/deepseek-harness-101

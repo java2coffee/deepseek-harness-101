@@ -62,7 +62,7 @@
 
 - **Relation to DSH**：A Chinese-language open-source tutorial series about DeepSeek Harness. It covers installation, the Web UI, model providers, tools, Skills, MCP, plugins, project practice, the agent loop, and architecture. It is not a plugin.
 - **Content**：6 modules, 30 chapters; links below.
-- **License**：Tutorial content CC BY 4.0; scripts and example code MIT.
+- **License**：MIT License (tutorial content, scripts, and example code).
 - **Stars**：`1` as observed on 2026-12-29; update this number before submitting.
 - **Duplicate check**：Searched both READMEs for `java2coffee/deepseek-harness-101`; no existing entry.
 - **Why Learning & Guides**：The list has a Learning & Guides category for tutorials, handbooks, and principles. This project is a structured Chinese tutorial series rather than a plugin.
@@ -107,7 +107,7 @@ https://github.com/java2coffee/deepseek-harness-101
 | --- | --- | --- |
 | [DeepSeek Harness 101](https://github.com/java2coffee/deepseek-harness-101) | 中文图文教程 | 30 篇，覆盖安装配置、核心功能、插件/Skills/MCP、项目实战、源码架构与最佳实践 |
 
-项目教程内容采用 CC BY 4.0，代码采用 MIT License；不属于官方项目，也不含付费内容。如果不符合收录标准，忽略即可，谢谢。
+项目采用 MIT License；不属于官方项目，也不含付费内容。如果不符合收录标准，忽略即可，谢谢。
 
 ## 4. free-programming-books-zh_CN PR 文案
 
@@ -131,7 +131,7 @@ https://github.com/java2coffee/deepseek-harness-101
 
 - 项目是免费的中文图文教程，6 个模块、30 篇；
 - 非官方社区项目；
-- 教程内容 CC BY 4.0，代码 MIT；
+- 项目采用 MIT License；
 - 已确认 AI 分类中没有同一项目；
 - 只新增这一行，不修改其他条目。
 
