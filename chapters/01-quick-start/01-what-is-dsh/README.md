@@ -39,6 +39,18 @@ DSH 要处理的不是“能否发出一次模型请求”，而是模型进入�
 
 这些机制在[架构文档](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/architecture.zh.md)和[工具流水线](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/tool-execution-pipeline.zh.md)中有直接说明。
 
+### AI 工程范式的三次跃迁
+
+来源页面用三个阶段概括 AI 工程关注点的变化，并分别标注为 2023–2024 年、2025 年和 2026 年及以后：
+
+| 阶段 | 核心问题 | 优化对象 | 交互方式 |
+| --- | --- | --- | --- |
+| 提示词工程（Prompt Engineering） | 怎么把话说清楚 | Prompt 的措辞、格式和示例 | 一问一答 |
+| 上下文工程（Context Engineering） | 怎么给 AI 提供信息 | 文档、代码片段和历史对话 | 注入信息 → 生成 |
+| 驾驭工程（Harness Engineering） | 怎么让 Agent 可靠工作 | 约束、反馈回路和控制系统 | 人类掌舵，Agent 执行 |
+
+来源页面据此把 DeepSeek Harness 视为驾驭工程理念的产品化实现。这里的三阶段划分是该页面的归纳，不是 DSH 官方术语；DSH 的官方事实仍以本章引用的官方资料为准。
+
 ### 主要能力
 
 图 2 按官方说明整理能力域：中心是会话运行时，外围是入口、模型、工具、文档与桌面操作、扩展、协作和自动化。
@@ -88,6 +100,19 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 **Profile 与 Bundle 分层装配。** Profile 是 DSH home 中的具名组装，保存组合包列表和用户 patch；Bundle 是携带 patch 的 Cordis 配置分发单元。启动后有哪些工具、适配器和策略，取决于这些层如何叠加。需要审查一次启动的实际组合时，可运行 `dsh --profile web --dump-config`；官方文档说明，打印出的任何条目都可以由自己的 patch 替换。
 
 **会话日志与工具流水线是运行时的一部分。** 工具调用经过共享流水线；会话日志采用仅追加（append-only）设计，支撑重放、投影、分叉与恢复。
+
+### Harness 与相关工具的关系
+
+来源页面把 DSH 描述为位于模型 SDK 与 Agent 框架之上的完整 Harness 层，关注“Agent 如何可靠运行”和“能力如何替换”，而不是又一个 Agent 构建库。该页面给出的对比观点如下：
+
+| 工具 | 来源页面给出的定位 | 来源页面对与 DSH 关系的说法 |
+| --- | --- | --- |
+| Claude Code | 闭源商用编码助手 | 功能对标；DSH 开源、可自托管、能力可替换 |
+| Hermes Agent | 自进化个人 Agent（Nous Research） | 更侧重跨会话记忆与技能沉淀；DSH 侧重插件化组合与全程可观测，两者理念互补 |
+| OpenClaw | 本地优先的消息型 Agent | 更侧重多渠道接入与数字主权；DSH 提供 Web UI、桌面版、`headless` 与 SDK 多形态 |
+| LangGraph / AutoGen / CrewAI | Agent 构建框架（编程库） | 框架解决“如何构建”，DSH 更关注“如何稳定运行、如何替换能力” |
+
+以上对比是该来源页面的第三方观点，不代表本项目对相关产品的独立评测；DSH 侧的说法可由本章引用的官方资料核对，其他产品请以各自官方说明为准。
 
 ### 后续学习路线
 
@@ -154,7 +179,7 @@ DSH 不是模型 API 的替代品，而是一个可配置的运行时。Web UI�
 
 ## 参考资料
 
-以下官方资料（第 1–12 项）均固定到本次核验的 commit `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`；访问与核验日期为 2026-12-28。
+以下官方资料（第 1–12 项）均固定到本次核验的 commit `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`；访问与核验日期为 2026-12-28。第 13 项为来源页面的观点引用，访问日期为 2026-12-30。
 
 1. 官方文档基线：[`deepseek-ai/deepseek-harness` 的 commit `a27af8b`](https://github.com/deepseek-ai/deepseek-harness/commit/a27af8b2726eccfcbdbffc1c79b5100248bb81bc)。本章引用的官方资料固定到该 commit；正文以 `<version>` 表示所使用的 DSH 版本，请在安装版本上核对差异。
 2. 官方仓库：[README.zh.md](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/README.zh.md)，项目定位、开发者预览声明与运行方式。
@@ -168,6 +193,7 @@ DSH 不是模型 API 的替代品，而是一个可配置的运行时。Web UI�
 10. 协作与脚本接口：[Agent Teams 说明](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/subsystems/agent-team.zh.md)；[Python SDK 指南](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/docs/user/guide/python-sdk.zh.md)。
 11. 入口与账号：[随附 Profile 与组合包说明](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/util/official-bundles/README.zh.md)；[DeepSeek 账号模型提供方说明](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/llm/llm-deepseek-account/README.zh.md)。
 12. 入口与模式：[`apps/cli/README.zh.md`](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/apps/cli/README.zh.md)，`headless`、profile 与启动参数；[`packages/client/ui-agent-preset/src/client/locales.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/client/ui-agent-preset/src/client/locales.ts)，Web UI 模式名称与中文描述；[`packages/bundle/web-app/README.zh.md`](https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2726eccfcbdbffc1c79b5100248bb81bc/packages/bundle/web-app/README.zh.md)，默认 `standard` 等预设说明。
+13. 第三方观点来源：[菜鸟教程《DeepSeek Harness 简介》](https://www.runoob.com/deepseek-harness/deepseek-harness-intro.html)（访问日期 2026-12-30）。本章“AI 工程范式的三次跃迁”和“Harness 与相关工具的关系”两节对其相关段落进行改写引用；其中第三方产品对比仅代表该页面观点，不代表本项目的独立评测。
 
 ## 章节导航
 

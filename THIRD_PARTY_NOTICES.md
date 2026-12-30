@@ -53,6 +53,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## 菜鸟教程页面观点引用
+
+- 来源页面：[菜鸟教程《DeepSeek Harness 简介》](https://www.runoob.com/deepseek-harness/deepseek-harness-intro.html)，版权归原作者或权利人所有；使用条款见[菜鸟教程免责声明](https://www.runoob.com/disclaimer)。
+- 引用方式：DSH-101 的“AI 工程范式的三次跃迁”和“Harness 与相关工具的关系”两节是对该页面相关段落与表格的改写引用。当前版本的公开文件未包含该页面的图片或完整正文。
+- 观点归属：上述两节分别转述该页面的归纳和产品对比观点。“AI 工程范式的三次跃迁”的划分不是 DSH 官方术语；“Harness 与相关工具的关系”中的第三方产品定位与对比仅代表该页面观点，不是本项目的独立评测。DSH 自身的技术事实以本项目引用的官方资料为准，其他产品请以各自官方说明为准。
+
 ## GitHub Actions 依赖
 
 工作流引用 GitHub 官方动作，不在仓库中复制其代码：
