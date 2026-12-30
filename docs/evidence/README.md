@@ -43,7 +43,7 @@ DSH-101 的图片与图表文件位于[该章 `imges/` 目录](../../chapters/01
 
 DSH-102 的图片与图表文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/02-install-and-launch/imges/)；正文见[章节 README](../../chapters/01-quick-start/02-install-and-launch/README.md)。
 
-DSH-103 的图片文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/03-dsh-desktop-usage/imges/)；正文见[章节 README](../../chapters/01-quick-start/03-dsh-desktop-usage/README.md)。该章当前引用 11 张图片：6 张来自用户指定的桌面版使用教程页面，4 张为维护者提供的本地演示截图，1 张为维护者提供的能力概览图。示例数据为 10 项任务、8 项已完成、计划 400 分钟，网页初始完成度 80%；本次整理未在隔离环境重新执行两个实战任务，也没有使用真实模型凭据。交付截图已裁去侧栏、其他工作区名称与账户信息；来源、版权与再分发许可状态见 [THIRD_PARTY_NOTICES](../../THIRD_PARTY_NOTICES.md) 与 [BLOCKERS](../../BLOCKERS.md) 的 `IMG-002`。
+DSH-103 的图片文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/03-dsh-desktop-usage/imges/)；正文见[章节 README](../../chapters/01-quick-start/03-dsh-desktop-usage/README.md)。该章当前引用 11 张图片：6 张来自用户指定的桌面版使用教程页面，4 张为维护者提供的本地演示截图，1 张为维护者提供的能力概览图。示例数据为 10 项任务、8 项已完成、计划 400 分钟，网页初始完成度 80%；本次整理未在隔离环境重新执行两个实战任务，也没有使用真实模型凭据。交付截图已裁去侧栏、其他工作区名称与账户信息；来源、版权与再分发许可状态见 [THIRD_PARTY_NOTICES](../../THIRD_PARTY_NOTICES.md)。
 
 DSH-104 的图片与图表文件位于[该章 `imges/` 目录](../../chapters/01-quick-start/04-configure-models/imges/)；正文见[章节 README](../../chapters/01-quick-start/04-configure-models/README.md)。DSH-104 的实测只使用非真实占位密钥和本地模型发现测试网关，没有验证真实模型的推理结果。
 
