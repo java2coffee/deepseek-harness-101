@@ -109,4 +109,4 @@ DeepSeek Harness（DSH）用插件把模型、工具、界面与会话能力按�
 
 ## 章节导航
 
-[← 上一篇](../../01-quick-start/05-dsh-python-sdk/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../02-shell-and-jobs/README.md)
+[← 上一篇](../../01-quick-start/05-dsh-python-sdk/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../02-automation-tasks/README.md)

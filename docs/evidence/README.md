@@ -13,7 +13,8 @@
 - [dsh104-env-fallback.txt](dsh104-env-fallback.txt)：DSH-104 Step 11 历史记录（当前正文已重写）：`DEEPSEEK_API_KEY` 环境后备检测；未验证真实凭据。
 - [dsh201-file-tools.txt](dsh201-file-tools.txt)：DSH-201 原“代码上下文与文件工具”版本的历史实测记录（当前正文已重写）：glob/grep、四次 read、apply_patch、8 个测试通过、exit=0 与最终差异记录；使用脚本化受控测试模型。
 - [dsh201-plugins.txt](dsh201-plugins.txt)：DSH-201 当前插件主题的资料集成记录：8 张来源页面图片的 URL、尺寸、SHA-256 与正文图号映射；本次未重新执行插件安装或验证。
-- [dsh202-shell-and-jobs.txt](dsh202-shell-and-jobs.txt)：DSH-202 的前台测试、后台 Job、job_output、job_kill 与最终 killed 状态记录；使用脚本化受控测试模型。
+- [dsh202-shell-and-jobs.txt](dsh202-shell-and-jobs.txt)：DSH-202 原“命令执行与后台任务”版本的历史实测记录（当前正文已重写）：前台测试、后台 Job、job_output、job_kill 与最终 killed 状态；使用脚本化受控测试模型。
+- [dsh202-automation-tasks.txt](dsh202-automation-tasks.txt)：DSH-202 当前自动化任务主题的资料集成记录：8 张来源页面图片的 URL、尺寸、SHA-256、正文图号映射与验证边界；本次未重新执行创建、修改或删除提醒。
 - [dsh203-plan-goal-todo.txt](dsh203-plan-goal-todo.txt)：DSH-203 的计划评审与批准、待办清单、有限轮次 Goal 的创建与 Blocked 状态记录；未验证的 Goal 操作按官方文档说明。
 - [dsh204-subagents-and-teams.txt](dsh204-subagents-and-teams.txt)：DSH-204 的 Subagent 委派/通知与 Agent Teams 共享任务板的创建、列表和 claim 记录。
 - [dsh205-web-image-office.txt](dsh205-web-image-office.txt)：DSH-205 的本机回环 web_fetch、声明图片输入的 read_image、office 技能激活与 document_render 渲染记录。
@@ -39,7 +40,7 @@
 - [dsh602-models-and-cost.txt](dsh602-models-and-cost.txt)：DSH-602 的本地测试网关、标题/正文路由与推理等级、共享辅助模型设置、Session Log 上传开关和上下文估算。
 - [dsh603-security-audit.txt](dsh603-security-audit.txt)：DSH-603 的 Read Only 沙箱拒绝、`Allow once` 审批、补丁后 12 项测试与审计 PASS，以及临时副本中合成凭据的负向验证。
 
-采集使用全新的隔离 `DSH_HOME`、`DSH_AGENTS_HOME` 与工作目录，关闭遥测；未登录账号，未截取私有工作区或个人数据。DSH-101、DSH-102 未配置模型凭据；DSH-104 在 Step 11 使用明确非真实的占位值（当前正文已在 Step 63 重写，未重新采集）；DSH-202 至 DSH-206 以及 DSH-301 至 DSH-305、DSH-401 至 DSH-407、DSH-501 至 DSH-505、DSH-601 至 DSH-603 使用本机回环上的脚本化受控测试模型（DSH-305 只做 CUA 只读能力查询），只按预设返回文本和工具调用，不执行真实推理，也不使用真实模型凭据。DSH-201 当前版本改为插件主题，正文与 8 张图片来自用户指定的第三方教程页面，本次只做资料集成；原文件工具记录保留为历史资料。DSH-404 的 DOCX/XLSX 由本地 Python 脚本在 DSH 会话外生成；DSH-407 使用 PyPI SDK 0.3.0rc2 与受控 Messages 端点，版本差异见该章。启动 token 只在脱敏前用于本次本地访问，未保留未脱敏的原始启动日志。DSH-102 的首次界面采集还通过临时 `--patch` 将默认工作区根目录覆盖到临时 Documents，以保护本机原有目录。DSH-205 的网页、PNG 与 DOCX 都是本地生成的测试素材；DSH-206 只在隔离存储创建并已删除测试提醒。DSH-302 使用已安装 npm 包与 Node 类型擦除加载插件；DSH-405 的测试任务只在隔离存储创建并已删除；DSH-603 的负向凭据只使用运行时拼接的合成字符串。DSH-103 未纳入上述隔离采集：其当前 6 张图片来自用户指定的第三方教程页面，另有 4 张维护者提供的本地演示截图与 1 张能力概览图；交付截图已裁去侧栏与无关工作区名称，本次整理未重新执行两个实战任务。DSH-104 当前 8 张来源页面图片仍来自用户指定的第三方教程页面，另有 1 张维护者提供的概览图；本次只做资料集成，未使用真实凭据，也未重新执行模型配置或推理。DSH-105 的 2 张图片来自用户指定的 Python SDK 页面，另有 1 张维护者提供的概览图；本轮只在隔离虚拟环境完成 SDK 安装、导入、版本与 minimal.py --help 核验，未使用真实凭据，也未执行模型任务、会话复用、插件安装或日志上传。
+采集使用全新的隔离 `DSH_HOME`、`DSH_AGENTS_HOME` 与工作目录，关闭遥测；未登录账号，未截取私有工作区或个人数据。DSH-101、DSH-102 未配置模型凭据；DSH-104 在 Step 11 使用明确非真实的占位值（当前正文已在 Step 63 重写，未重新采集）；DSH-203 至 DSH-206 以及 DSH-301 至 DSH-305、DSH-401 至 DSH-407、DSH-501 至 DSH-505、DSH-601 至 DSH-603 使用本机回环上的脚本化受控测试模型（DSH-305 只做 CUA 只读能力查询），只按预设返回文本和工具调用，不执行真实推理，也不使用真实模型凭据。DSH-201 当前版本改为插件主题，DSH-202 当前版本改为自动化任务主题，两章正文与各 8 张图片均来自用户指定的第三方教程页面，本次只做资料集成；原文件工具与 shell/jobs 记录保留为历史资料。DSH-404 的 DOCX/XLSX 由本地 Python 脚本在 DSH 会话外生成；DSH-407 使用 PyPI SDK 0.3.0rc2 与受控 Messages 端点，版本差异见该章。启动 token 只在脱敏前用于本次本地访问，未保留未脱敏的原始启动日志。DSH-102 的首次界面采集还通过临时 `--patch` 将默认工作区根目录覆盖到临时 Documents，以保护本机原有目录。DSH-205 的网页、PNG 与 DOCX 都是本地生成的测试素材；DSH-206 只在隔离存储创建并已删除测试提醒。DSH-302 使用已安装 npm 包与 Node 类型擦除加载插件；DSH-405 的测试任务只在隔离存储创建并已删除；DSH-603 的负向凭据只使用运行时拼接的合成字符串。DSH-103 未纳入上述隔离采集：其当前 6 张图片来自用户指定的第三方教程页面，另有 4 张维护者提供的本地演示截图与 1 张能力概览图；交付截图已裁去侧栏与无关工作区名称，本次整理未重新执行两个实战任务。DSH-104 当前 8 张来源页面图片仍来自用户指定的第三方教程页面，另有 1 张维护者提供的概览图；本次只做资料集成，未使用真实凭据，也未重新执行模型配置或推理。DSH-105 的 2 张图片来自用户指定的 Python SDK 页面，另有 1 张维护者提供的概览图；本轮只在隔离虚拟环境完成 SDK 安装、导入、版本与 minimal.py --help 核验，未使用真实凭据，也未执行模型任务、会话复用、插件安装或日志上传。
 
 DSH-101 的图片与图表文件位于[该章 `images/` 目录](../../chapters/01-quick-start/01-what-is-dsh/images/)；正文见[章节 README](../../chapters/01-quick-start/01-what-is-dsh/README.md)。
 
@@ -53,7 +54,7 @@ DSH-105 的图片文件位于[该章 `images/` 目录](../../chapters/01-quick-s
 
 DSH-201 的图片文件位于[该章 `images/` 目录](../../chapters/02-core/01-plugins-and-verification/images/)；正文见[章节 README](../../chapters/02-core/01-plugins-and-verification/README.md)。当前版本为插件主题，引用 8 张用户指定来源页面的图片，正文不单列来源；本次只做资料集成，未重新执行插件安装、AI 开发插件或 CLI 验证。图片映射、尺寸与 SHA-256 见 [dsh201-plugins.txt](dsh201-plugins.txt)；原文件工具版本的实测记录 [dsh201-file-tools.txt](dsh201-file-tools.txt) 保留为历史资料。
 
-DSH-202 的图片文件位于[该章 `images/` 目录](../../chapters/02-core/02-shell-and-jobs/images/)；正文见[章节 README](../../chapters/02-core/02-shell-and-jobs/README.md)。该章模型工具列表包含 `bash` 与 `job_*`，不包含 `terminal_*`；没有验证 Windows PowerShell、超时晋升与完成通知。
+DSH-202 的图片文件位于[该章 `images/` 目录](../../chapters/02-core/02-automation-tasks/images/)；正文见[章节 README](../../chapters/02-core/02-automation-tasks/README.md)。当前版本为自动化任务主题，引用 8 张用户指定来源页面的图片，正文不单列来源；本次只做资料集成，未重新执行创建、修改或删除提醒。图片映射、尺寸与 SHA-256 见 [dsh202-automation-tasks.txt](dsh202-automation-tasks.txt)；原 shell/jobs 版本的实测记录 [dsh202-shell-and-jobs.txt](dsh202-shell-and-jobs.txt) 保留为历史资料。
 
 DSH-203 的图片文件位于[该章 `images/` 目录](../../chapters/02-core/03-plan-goal-todo/images/)；正文见[章节 README](../../chapters/02-core/03-plan-goal-todo/README.md)。该章验证了计划批准、待办记录与有限轮次 Goal，未验证 `/goal` 命令、暂停/恢复/完成与恢复会话后的续行。
 

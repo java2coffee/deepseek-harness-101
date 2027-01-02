@@ -119,6 +119,23 @@ SOFTWARE.
 - 图片画面：原图保留演示账号 `xxx`、演示会话标题、示例路径与插件包名（部分画面可见 RUNOOB.COM 字样）。这些画面来自公开发布的来源页面，不含真实 API 密钥；正文提醒读者使用本机的实际路径与插件来源。
 - 当前树：DSH-201 包含上述 8 张来源页面图片；若后续确认授权、替换或移除，应同步章节、站点、证据与本节声明。
 
+## 菜鸟教程自动化任务页面图片
+
+- 来源页面：[菜鸟教程《DeepSeek Harness 自动化任务》](https://www.runoob.com/deepseek-harness/deepseek-harness-schedule.html)，版权归原作者或权利人所有；使用条款见[菜鸟教程免责声明](https://www.runoob.com/disclaimer)。
+- 引用方式：DSH-202 当前保留并引用该页面的 8 张图片，按原图下载并重命名保存于 `chapters/02-core/02-automation-tasks/images/`。正文不单列来源，出处、图片映射与许可信息统一记录于本声明。原图与本地文件名对应如下：
+  - <https://www.runoob.com/wp-content/uploads/2026/10/runooob_1792917296027.png> → `01-automation-tasks-empty.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/10/runoob_1792918045565.png> → `02-task-list.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/10/runoob-1792917784134.png> → `03-rule-panel.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/10/runoob_1792918329004.png> → `04-task-menu.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/10/runoob_1792917725899.png> → `05-create-reminder-prompt.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/10/runoob_1792917763091.png> → `06-reminder-created.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/10/runoob_1792918500936.png> → `07-repeat-rule-menu.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/10/runoob_1792918530772.png> → `08-delete-confirm-dialog.png`
+- 文字引用：DSH-202 当前正文围绕自动化任务入口、两条创建路径、模式边界、六类调度规则、任务页查看/修改/暂停/恢复/立即执行/删除、投递目标与历史保留展开，内容来自该页面并按教程结构重写；其中工具名、手动创建、暂停/恢复、每次新建会话与投递语义按本机 0.4.0-rc.2 随包文档校正。正文不单列来源。原 shell/jobs 章节、2 张 Job 截图与 `examples/` 示例已从当前树移除，旧证据保留为历史资料。
+- 许可状态：该页免责声明只说明内容用于个人学习、研究或欣赏及其他非商业性、非盈利性用途，未确认允许本项目在 MIT 许可下再分发这些图片与正文；已在项目内部发布阻塞记录中登记 `IMG-006`。相关图片与文字不在本项目 MIT 许可范围内。
+- 图片画面与版本差异：原图保留演示账号 `xxx`、演示会话标题、演示工作区名、“预览版”标记与来源页面的红框标注（部分画面可见 RUNOOB.COM 字样），不含真实 API 密钥。来源页未标注 DSH 版本，其文字中的 `schedule_update`/`schedule_delete` 与当前 0.4.0-rc.2 的 `schedule_view`/`schedule_edit` 不同；DSH-206 记录了 0.4.0-rc.1 的英文界面实测，可与本章对照。
+- 当前树：DSH-202 包含上述 8 张来源页面图片；若后续确认授权、替换或移除，应同步章节、站点、证据、DSH-206 的交叉引用与本节声明。
+
 ## 菜鸟教程 Python SDK 页面图片
 
 - 来源页面：[菜鸟教程《DeepSeek Harness Python SDK 调用》](https://www.runoob.com/deepseek-harness/deepseek-harness-python-sdk.html)，版权归原作者或权利人所有；使用条款见[菜鸟教程免责声明](https://www.runoob.com/disclaimer)。
@@ -152,5 +169,5 @@ SOFTWARE.
 ## 检查范围
 
 - 检查器与自动测试仅使用 Python 标准库，不引入第三方 Python 依赖。
-- 本项目自行采集的正式截图来自实际运行的 DSH 核验版本（记录见各章证据）；截图文件不含 EXIF 或个人数据；启动 token 已脱敏。DSH-102 另含三张第三方安装页图片，DSH-103 含 6 张第三方桌面版页面图片与 5 张维护者提供的图片，DSH-104 含 8 张第三方模型配置页图片、1 张维护者提供的概览图及相应文字、表格，DSH-105 含 2 张第三方 Python SDK 页面图片、1 张维护者提供的概览图与相应文字、表格、代码示例；DSH-401 含 1 张维护者提供的概览图、1 张 Archify 架构图与 5 张本项目自行采集的界面截图，截图中的第三方插件界面许可见上节。出处与许可见上节。
-- 如后续提交新增第三方内容，贡献者必须同时更新本声明并确认许可允许再分发。DSH-104 当前包含 8 张第三方模型配置页图片与相应文字、表格（`IMG-003`）；DSH-105 当前包含 2 张第三方 Python SDK 页面图片与相应文字、表格（`IMG-004`）。两张维护者概览图另行标注，不扩大对应门禁的图片数量。
+- 本项目自行采集的正式截图来自实际运行的 DSH 核验版本（记录见各章证据）；截图文件不含 EXIF 或个人数据；启动 token 已脱敏。DSH-102 另含三张第三方安装页图片，DSH-103 含 6 张第三方桌面版页面图片与 5 张维护者提供的图片，DSH-104 含 8 张第三方模型配置页图片、1 张维护者提供的概览图及相应文字、表格，DSH-105 含 2 张第三方 Python SDK 页面图片、1 张维护者提供的概览图与相应文字、表格、代码示例，DSH-201 含 8 张第三方插件页面图片与相应正文，DSH-202 含 8 张第三方自动化任务页面图片与相应正文；DSH-401 含 1 张维护者提供的概览图、1 张 Archify 架构图与 5 张本项目自行采集的界面截图，截图中的第三方插件界面许可见上节。出处与许可见上节。
+- 如后续提交新增第三方内容，贡献者必须同时更新本声明并确认许可允许再分发。DSH-104 当前包含 8 张第三方模型配置页图片与相应文字、表格（`IMG-003`）；DSH-105 当前包含 2 张第三方 Python SDK 页面图片与相应文字、表格（`IMG-004`）；DSH-201 当前包含 8 张第三方插件页面图片与相应正文（`IMG-005`）；DSH-202 当前包含 8 张第三方自动化任务页面图片与相应正文（`IMG-006`）。维护者概览图另行标注，不扩大对应门禁的图片数量。

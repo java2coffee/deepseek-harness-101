@@ -49,9 +49,9 @@
       },
       {
         "id": "DSH-202",
-        "short": "命令执行与后台任务",
-        "title": "命令执行与后台任务：Bash、job_* 与终端工具",
-        "url": "/chapters/02-core/02-shell-and-jobs/"
+        "short": "自动化任务",
+        "title": "自动化任务：创建提醒、管理规则与核对投递",
+        "url": "/chapters/02-core/02-automation-tasks/"
       },
       {
         "id": "DSH-203",

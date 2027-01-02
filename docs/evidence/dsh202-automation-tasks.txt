@@ -1,0 +1,43 @@
+DSH-202 自动化任务：当前版本资料集成记录
+整理日期：2027-01-02
+来源页面：https://www.runoob.com/deepseek-harness/deepseek-harness-schedule.html
+页面标题：DeepSeek Harness 自动化任务
+访问结果：HTTP 200，约 77,265 字节
+版权与使用条款：版权归原作者或权利人所有；条款见 https://www.runoob.com/disclaimer
+
+范围与验证状态
+- 当前 DSH-202 正文与 8 张配图来自用户明确指定的上述来源页面；正文按教程结构重写，并按“入口与版本→规则→任务管理→投递语义→边界→操作步骤”重新组织。
+- 本次只做页面内容整理、图片下载与整合，并按本机安装版 @deepseek-ai/dsh 0.4.0-rc.2 的随包文档核对工具名与界面行为；没有在隔离 DSH 环境重新执行创建提醒、任务页修改、暂停、删除或投递验证。
+- 来源页面为带“预览版”标记的中文界面（图 5 可见），未标注 DSH 版本；其正文使用的 schedule_update、schedule_delete 与当前安装版 0.4.0-rc.2 的 schedule_view、schedule_edit 不同；截图的筛选为“全部 / 已开启 / 已结束”，未展示暂停。
+- 本机 0.4.0-rc.2 随包 docs/user/guide/schedule.zh.md 与 @deepseek-ai/dsh-tool-schedule、@deepseek-ai/dsh-schedule 的 README.zh.md 核对结果：标准 / Cordis / PTC 声明 schedule_create、schedule_list、schedule_view、schedule_edit 与时钟上下文；极简与聊天不声明；子代理能看到工具但调用被拒绝；schedule_edit 以 update/delete 完成修改、暂停、恢复与删除；自动化任务页支持手动创建、暂停/恢复、立即执行、每次新建会话，并列出“已暂停”筛选。当前指南还包含 RRULE 与“每月”等选项。
+- 项目既有 DSH-206 记录的是 0.4.0-rc.1 的英文界面实测，工具同为 schedule_view/schedule_edit，并记录了暂停/恢复入口、Run now 与 new_once。两章分别以 0.4.0-rc.1 实测和 0.4.0-rc.2 文档为边界；DSH-202 的截图来自未标版本的预览界面，不能当作任一版本的完整界面证明。
+- 本章为文章级 READY，不表示上述自动化任务流程已由本项目独立复测；图片与相应文字的再分发许可未确认，登记为 IMG-006。
+
+图片映射与文件核对
+原图 URL → 本地文件名｜正文图号｜尺寸｜字节数｜SHA-256
+- https://www.runoob.com/wp-content/uploads/2026/10/runooob_1792917296027.png → 01-automation-tasks-empty.png｜图 1｜2134×1176｜50797｜6d8a0c5b451abf7f74f80fbbb79a9b13c1f7017772251da51d6d41e28e37f1b2
+- https://www.runoob.com/wp-content/uploads/2026/10/runoob_1792918045565.png → 02-task-list.png｜图 2｜2034×696｜27008｜33d9894edc8de53ec46915ca71866ae7da57bf9cccd6c66723caeb865e9cfd07
+- https://www.runoob.com/wp-content/uploads/2026/10/runoob-1792917784134.png → 03-rule-panel.png｜图 3｜1860×958｜70612｜a29535af3e987667694b42a1577b4498964c531a2db50ae370d54c6cf37b52ef
+- https://www.runoob.com/wp-content/uploads/2026/10/runoob_1792918329004.png → 04-task-menu.png｜图 4｜1462×954｜52606｜a5ae1550b58fbbe0ab21caa5fae8ca0c277a18fb7c4db983fcffbc5c68af47f5
+- https://www.runoob.com/wp-content/uploads/2026/10/runoob_1792917725899.png → 05-create-reminder-prompt.png｜图 5｜1482×584｜18737｜89f7aa0ea5bee495d0058c9652eb07d3ea3e2fde41700a30f74935b3bd29f18e
+- https://www.runoob.com/wp-content/uploads/2026/10/runoob_1792917763091.png → 06-reminder-created.png｜图 6｜2280×1020｜69873｜24db2828171baf684efdf23dd1cb253bdbbecbaadc252a85b5306580811e0545
+- https://www.runoob.com/wp-content/uploads/2026/10/runoob_1792918500936.png → 07-repeat-rule-menu.png｜图 7｜1440×866｜26628｜254c166d8d69f761f8d5413fae13cb2690c615147098a84cafeb4cbef9cf183d
+- https://www.runoob.com/wp-content/uploads/2026/10/runoob_1792918530772.png → 08-delete-confirm-dialog.png｜图 8｜1458×908｜53092｜05039855ef585d3853df24e2a7be01962577e4459d2ea64674dc84c848492000
+
+说明
+- 页面共引用 8 张文章图片，全部下载并按原文件复制、重命名，未裁剪、重绘或修改画面；页面顶部站点图标、页脚二维码与统计脚本不属于文章图片，未下载。
+- 图 1 的空态页面、图 2 的列表、图 3 的规则页、图 4 的删除菜单来自同一组“查看天气”示例；图 5–图 8 展示创建、回执、重复菜单与删除确认。图 3 左侧同时包含创建回执，图 6 则是包含任务卡片的更完整回执视图；图注按各自可见内容说明。
+- 原图保留来源页面的演示账号、会话标题、工作区名、预览版标记与 RUNOOB.COM 标注；不含真实 API 密钥。
+
+正文对应关系
+- 图 1：自动化任务页空态与“新建 / 新建自动化任务”；正文“入口、前提与版本差异”和“或从页面手动创建”。
+- 图 2：任务列表与下次计划时间；正文“技术图表”和“在任务页核对规则”。
+- 图 3：任务详情规则字段（重复、时间、时区）；正文“技术图表”和“在任务页核对规则”。
+- 图 4：任务详情菜单中的删除入口；正文“技术图表”和“删除并核对影响面”。
+- 图 5：会话输入框中的每日提醒与“预览版”标记；正文“让模型创建提醒”。
+- 图 6：创建成功后的回执与任务卡片；正文“让模型创建提醒”。
+- 图 7：重复规则下拉选项；正文“修改规则并保存”。
+- 图 8：删除确认对话框及其影响说明；正文“删除并核对影响面”。
+
+历史记录
+- docs/evidence/dsh202-shell-and-jobs.txt 是 DSH-202 原“命令执行与后台任务”版本的历史实测记录；当前正文已改为自动化任务主题，原章节的 2 张 Job 截图与 examples/ 示例已从当前树移除。该历史记录不再作为当前正文的验证依据。

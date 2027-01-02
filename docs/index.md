@@ -81,7 +81,7 @@ DSH 运行在 Cordis 插件框架之上，模型适配器、工具注册表、�
 | 编号 | 文章 | 学习重点 |
 | --- | --- | --- |
 | DSH-201 | [插件：查找、安装、开发与验证](chapters/02-core/01-plugins-and-verification/) | 插件页查找与安装、内置插件与预设、AI 开发插件、CLI 安装与四层验证 |
-| DSH-202 | [命令执行与后台任务：Bash、job_* 与终端工具](chapters/02-core/02-shell-and-jobs/) | 前后台命令、输出收集、终止任务和终端扩展 |
+| DSH-202 | [自动化任务：创建提醒、管理规则与核对投递](chapters/02-core/02-automation-tasks/) | 提醒入口与模式边界、六类调度规则、任务管理与投递语义 |
 | DSH-203 | [长任务管理：计划模式、Goal 与待办清单](chapters/02-core/03-plan-goal-todo/) | `/plan` 评审、跨轮次 Goal、待办状态与停止条件 |
 | DSH-204 | [委派与协作：Subagent、Agent Teams 与共享任务板](chapters/02-core/04-subagents-and-agent-teams/) | 上下文隔离与继承、成员通信、任务认领和写入边界 |
 | DSH-205 | [联网、视觉与 Office：网页检索、图像输入和文档处理](chapters/02-core/05-web-image-office/) | 网页取证、图像输入、office 技能与渲染校验 |

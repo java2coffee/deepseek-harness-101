@@ -164,4 +164,4 @@ Goal 的持久 phase 会保留，但自动续行是进程本地标志；任何�
 
 ## 章节导航
 
-[← 上一篇](../02-shell-and-jobs/) ｜ [返回目录](../../../) ｜ [下一篇 →](../04-subagents-and-agent-teams/)
+[← 上一篇](../02-automation-tasks/) ｜ [返回目录](../../../) ｜ [下一篇 →](../04-subagents-and-agent-teams/)

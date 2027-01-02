@@ -73,7 +73,7 @@
     },
     {
       "id": "m2_1",
-      "label": "Bash 与后台任务",
+      "label": "自动化任务与提醒",
       "parent": "m2",
       "sublabel": "DSH-202"
     },
