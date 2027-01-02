@@ -80,19 +80,19 @@ dsh --profile web --dump-config
 
 ## 技术图表
 
-![Cordis 段落与无特权内核](imges/01-cordis-all-plugins.png)
+![Cordis 段落与无特权内核](images/01-cordis-all-plugins.png)
 
 *图 1：隔离会话中 `read` 工具详情。右侧 Payload 为 `architecture.zh.md` 的 `offset=7`、`limit=5`；Result 显示第 7–11 行，即 “`## Cordis`” 段落与“不存在需要打补丁的特权内核……”一句。裁切只显示工具结果窗口内的内容，完整读取记录见 [公开证据](../../../docs/evidence/dsh501-cordis-profile-bundle.txt)。截图来自脚本化受控测试模型会话，不执行推理；assistant 文字为脚本，`Usage 0 tok` 不代表真实 token 消耗。*
 
-![核心包表的后四行](imges/02-core-packages.png)
+![核心包表的后四行](images/02-core-packages.png)
 
 *图 2：同一会话读取 `architecture.zh.md` 第 56–59 行的工具详情：核心包表中的 `core/agent`、`core/agent-loop`、`core/scope` 与 `llm/llm` 四行及其 `ctx` 键（`ctx.agents`、`ctx.agentLoop`、无 `ctx` 键、`ctx.llm`）。截图来自脚本化受控测试模型会话，不执行推理；assistant 文字为脚本，`Usage 0 tok` 不代表真实 token 消耗。*
 
-![配置加载顺序](imges/03-config-layer-order.png)
+![配置加载顺序](images/03-config-layer-order.png)
 
 *图 3：读取 `publish.zh.md` 的工具详情，Payload 为 `offset=118`、`limit=20`；工具结果窗口可见第 118–124 行，显示“加载顺序”一节的开头：第 118 行是移除插件的说明，第 120 行是标题，第 122 行开始说明“生效配置在空根之上按以下顺序逐层组合”，第 124 行是组合包层。其余层次与覆盖语义见正文与公开证据。截图来自脚本化受控测试模型会话，不执行推理；assistant 文字为脚本，`Usage 0 tok` 不代表真实 token 消耗。*
 
-![Profile 组合包模板](imges/04-profile-bundle-templates.png)
+![Profile 组合包模板](images/04-profile-bundle-templates.png)
 
 *图 4：读取 `bundles.ts` 的工具详情，Payload 为 `offset=9`、`limit=14`，工具结果窗口可见第 9–15 行。`PROFILE_TEMPLATES` 的 `acp` 为 `dsh-base` + `dsh-acp-app`，`web` 为 `dsh-base` + `dsh-web-app`；后续模板在工具结果窗口之外。截图来自脚本化受控测试模型会话，不执行推理；assistant 文字为脚本，`Usage 0 tok` 不代表真实 token 消耗。*
 
@@ -153,4 +153,4 @@ env -u DEEPSEEK_API_KEY -u OPENAI_API_KEY -u ANTHROPIC_API_KEY \
 
 ## 章节导航
 
-[← 上一篇](../../04-projects/06-python-sdk-pipeline/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../02-agent-loop-turn/README.md)
+[← 上一篇](../../04-projects/07-python-sdk-pipeline/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../02-agent-loop-turn/README.md)

@@ -129,19 +129,19 @@ dsh --profile web --no-open
 
 ## 技术图表
 
-![Trajectory 中显示的用户全局与项目根指令基线](imges/01-instruction-baseline.png)
+![Trajectory 中显示的用户全局与项目根指令基线](images/01-instruction-baseline.png)
 
 *图 1：Trajectory 的 CONTEXT 详情，来源为 `Agent-instructions`。首轮基线包含 `$DSH_AGENTS_HOME/AGENTS.md` 的用户全局规则与项目根 `AGENTS.md`；左列可见后续 read 和 `skill` 调用。*
 
-![读取子目录文件后新增的 packages/demo/AGENTS.md 指令](imges/02-nested-instruction.png)
+![读取子目录文件后新增的 packages/demo/AGENTS.md 指令](images/02-nested-instruction.png)
 
 *图 2：成功读取 `packages/demo/src/demo.js` 后，下一次请求出现 `Additional instructions from: packages/demo/AGENTS.md`；右侧详情展示该文件的完整规则。*
 
-![输入 /release 后只列出项目 Skill release-note-helper](imges/03-project-skill-menu.png)
+![输入 /release 后只列出项目 Skill release-note-helper](images/03-project-skill-menu.png)
 
 *图 3：输入 `/release` 后的补全列表，只显示项目级 Skill `release-note-helper` 及其描述；界面同时显示当前权限 Workspace Write 与 Controlled Test Model。*
 
-![skill 工具详情中的 payload 与结果](imges/04-skill-tool-detail.png)
+![skill 工具详情中的 payload 与结果](images/04-skill-tool-detail.png)
 
 *图 4：`skill` 工具详情显示 payload `{"name":"release-note-helper"}` 与 `<skill_content>` 结果。正文后半段因抽屉高度未在裁切内完整显示，完整工具结果见公开证据。*
 

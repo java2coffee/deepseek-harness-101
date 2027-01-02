@@ -24,11 +24,11 @@
 
 ## 章节与图片
 
-- 30 篇文章的编号、目录、前置条件和状态以 [ROADMAP.md](ROADMAP.md) 为准；不要擅自增删章节或改动编号。
-- 每章有独立的 `README.md` 和 `imges/`。图片目录固定拼写为 `imges`（项目约定，**不是** `images`），自动检查会校验。
+- 31 篇文章的编号、目录、前置条件和状态以 [ROADMAP.md](ROADMAP.md) 为准；不要擅自增删章节或改动编号。
+- 每章有独立的 `README.md` 和 `images/`。图片目录固定拼写为 `images`（项目约定，**不是** `imges`），自动检查会校验。
 - 正式图片原则上为 2—5 张有教学价值的真实图片，至少 2 张；维护者明确要求整合指定教程页面的成套图片时可按内容调整，并在 `THIRD_PARTY_NOTICES.md` 登记来源与许可。
 - 截图必须来自实际运行的 DSH（或维护者指定并登记来源的第三方实机截图），不得拼接、重绘或伪造。自行截取时使用隔离环境，并移除账号、API Key、Token、Cookie、私有工作区和个人数据。
-- 技术图表统一使用 [Archify](https://github.com/tt-a1i/archify) 3.5.0 的原生 JSON 流程。图表保留 `imges/archify/` 中的 JSON 与 HTML，以及 `imges/` 下的最终 SVG/PNG；替换图片时同步更新源文件。
+- 技术图表统一使用 [Archify](https://github.com/tt-a1i/archify) 3.5.0 的原生 JSON 流程。图表保留 `images/archify/` 中的 JSON 与 HTML，以及 `images/` 下的最终 SVG/PNG；替换图片时同步更新源文件。
 - 第三方图片、图标、字体和代码应确认许可；无法确认授权的素材须登记到 `BLOCKERS.md`，在确认前不应推送到公开分支。公开仓库不附带 Archify 工具本体；重新生成图表时请按上游许可证安装固定版本。
 
 ## 代码与检查器
@@ -47,7 +47,7 @@ python3 scripts/check_all.py
 python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
 ```
 
-检查覆盖 30 篇的目录与状态、完成稿结构、图片和 Archify 源配对、内部链接、锚点与敏感信息。提交前还应人工复核技术事实、图片语义、版权与语言质量。
+检查覆盖 31 篇的目录与状态、完成稿结构、图片和 Archify 源配对、内部链接、锚点与敏感信息。提交前还应人工复核技术事实、图片语义、版权与语言质量。
 
 ## 提交 Pull Request
 

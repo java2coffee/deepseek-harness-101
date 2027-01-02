@@ -43,9 +43,9 @@
     "chapters": [
       {
         "id": "DSH-201",
-        "short": "代码上下文与文件工具",
-        "title": "代码上下文与文件工具：read、grep、glob、edit 与 apply_patch",
-        "url": "/chapters/02-core/01-files-and-code-context/"
+        "short": "插件",
+        "title": "插件：查找、安装、开发与验证",
+        "url": "/chapters/02-core/01-plugins-and-verification/"
       },
       {
         "id": "DSH-202",
@@ -124,38 +124,44 @@
       {
         "id": "DSH-401",
         "short": "项目一",
-        "title": "项目一：接手陌生仓库，完成可复现的缺陷修复",
-        "url": "/chapters/04-projects/01-bugfix-and-regression/"
+        "title": "项目一：打造你的专属 DeepSeek Harness 工作台",
+        "url": "/chapters/04-projects/01-personal-workbench/"
       },
       {
         "id": "DSH-402",
         "short": "项目二",
-        "title": "项目二：用 Agent Teams 完成跨模块重构",
-        "url": "/chapters/04-projects/02-team-refactor/"
+        "title": "项目二：接手陌生仓库，完成可复现的缺陷修复",
+        "url": "/chapters/04-projects/02-bugfix-and-regression/"
       },
       {
         "id": "DSH-403",
         "short": "项目三",
-        "title": "项目三：用 Office 技能生成并校验项目周报",
-        "url": "/chapters/04-projects/03-office-weekly-report/"
+        "title": "项目三：用 Agent Teams 完成跨模块重构",
+        "url": "/chapters/04-projects/03-team-refactor/"
       },
       {
         "id": "DSH-404",
         "short": "项目四",
-        "title": "项目四：用 Schedule 搭建每日项目巡检",
-        "url": "/chapters/04-projects/04-scheduled-project-audit/"
+        "title": "项目四：用 Office 技能生成并校验项目周报",
+        "url": "/chapters/04-projects/04-office-weekly-report/"
       },
       {
         "id": "DSH-405",
         "short": "项目五",
-        "title": "项目五：开发并验证一个可安装的插件包",
-        "url": "/chapters/04-projects/05-plugin-package/"
+        "title": "项目五：用 Schedule 搭建每日项目巡检",
+        "url": "/chapters/04-projects/05-scheduled-project-audit/"
       },
       {
         "id": "DSH-406",
         "short": "项目六",
-        "title": "项目六：用 Python SDK 将 DSH 接入自动化流水线",
-        "url": "/chapters/04-projects/06-python-sdk-pipeline/"
+        "title": "项目六：开发并验证一个可安装的插件包",
+        "url": "/chapters/04-projects/06-plugin-package/"
+      },
+      {
+        "id": "DSH-407",
+        "short": "项目七",
+        "title": "项目七：用 Python SDK 将 DSH 接入自动化流水线",
+        "url": "/chapters/04-projects/07-python-sdk-pipeline/"
       }
     ]
   },

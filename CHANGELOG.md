@@ -6,26 +6,27 @@
 
 ### Added
 
+- 新增 [DSH-401 · 项目一：打造你的专属 DeepSeek Harness 工作台](chapters/04-projects/01-personal-workbench/README.md)：正文覆盖 dshmarket 插件市场、Better Sidebar 文件/Git 面板、DSH Context 上下文与用量观察，以及图片理解、Agnes、ego lite 与本地应用自动化的验证边界；交付 1 张维护者提供的概览图、1 张 Archify 架构图与 5 张真实界面截图。原 DSH-401 至 DSH-406 顺延为 DSH-402 至 DSH-407；当前项目为六个模块 31 篇、132 张章节图片文件，学习路线图与站点已重建。
 - 建立六模块、29 篇的完整章节目录与 [ROADMAP.md](ROADMAP.md)。
 - 完成首篇教程 [DSH-101 · 认识 DeepSeek Harness](chapters/01-quick-start/01-what-is-dsh/README.md)：正文、2 张 Archify 技术图表与 1 张隔离环境 Web UI 截图；首篇通过独立质量验收，状态为 READY。
 - 完成第二篇教程 [DSH-102 · 安装与首次启动：桌面版、npm 与 Python SDK](chapters/01-quick-start/02-install-and-launch/README.md)：正文、1 张本地启动边界图与 2 张隔离环境首次界面截图；通过独立质量验收，状态为 READY。
 - 新增第三篇教程 [DSH-103 · DeepSeek Harness 桌面版使用](chapters/01-quick-start/03-dsh-desktop-usage/README.md)：正文与 11 张桌面版配图，覆盖下载安装、界面、模型与工作区配置、访问模式、CSV 统计、网页生成与插件入口；通过独立质量验收，状态为 READY。
 - 完成第四篇教程 [DSH-104 · 模型配置：DeepSeek、目录提供方与自定义提供方](chapters/01-quick-start/04-configure-models/README.md)：正文、5 张表、1 个 YAML 配置示例与 8 张来源页面配图，覆盖提供方类型、密钥只写存储、模型列表更新、自定义提供方、推理等级、图片输入与排错；通过独立质量验收，状态为 READY。
 - 完成第五篇教程 [DSH-105 · DSH Python SDK](chapters/01-quick-start/05-dsh-python-sdk/README.md)：正文、3 张表、多段 Python/YAML 示例与 3 张配图（维护者概览图、仓库示例截图、调用流程图），覆盖 SDK 安装、最小示例、`DeepSeekHarness` 调用、session id 复用、`str_replace_editor` patch、会话日志上传开关与 `danger-full-access` 边界；按当前官方文档修正页面中已移除的 `working_directory` 工具表述，通过独立质量验收，状态为 READY。
-- 完成模块二 [DSH-201 · 代码上下文与文件工具](chapters/02-core/01-files-and-code-context/README.md)：正文、3 张真实工具轨迹/测试/差异截图，以及可独立运行的 `slugify` 起始示例与回归测试；通过独立质量验收，状态为 READY。
+- 原 DSH-201 · 代码上下文与文件工具（历史版本，已于 2027-01-02 按用户要求重写为插件主题）：正文、3 张真实工具轨迹/测试/差异截图，以及可独立运行的 `slugify` 起始示例与回归测试；通过独立质量验收，状态为 READY。当前章节见本文件 Changed 条目，旧实测记录保留在 [dsh201-file-tools.txt](docs/evidence/dsh201-file-tools.txt)。
 - 完成 [DSH-202 · 命令执行与后台任务](chapters/02-core/02-shell-and-jobs/README.md)：正文、2 张真实 Job 启动/停止轨迹截图，以及可安全启动和终止的心跳脚本示例；通过独立质量验收，状态为 READY。
 - 完成 [DSH-203 · 长任务管理](chapters/02-core/03-plan-goal-todo/README.md)：正文与 4 张真实计划评审、计划全文、Goal 条带和待办清单截图；通过独立质量验收，状态为 READY。
 - 完成 [DSH-204 · 委派与协作](chapters/02-core/04-subagents-and-agent-teams/README.md)：正文与 3 张真实子代理、Team 开关和共享任务板截图；通过独立质量验收，状态为 READY。
 - 完成 [DSH-205 · 联网、视觉与 Office](chapters/02-core/05-web-image-office/README.md)：正文与 3 张真实网页抓取、图像读取和 Office 渲染工具详情截图；通过独立质量验收，状态为 READY。
 - 完成 [DSH-206 · Schedule 自动化](chapters/02-core/06-schedule-automation/README.md)：正文与 3 张真实自动化任务、规则操作和投递记录截图；通过独立质量验收，状态为 READY。
 - 完成模块三 [DSH-301 · Profile、Bundle 与插件管理](chapters/03-extension/01-profiles-and-plugin-management/README.md)、[DSH-302 · 插件开发入门](chapters/03-extension/02-first-plugin-and-tool/README.md)、[DSH-303 · Skills 与 Agent 预设](chapters/03-extension/03-skills-and-agent-presets/README.md)、[DSH-304 · MCP 扩展](chapters/03-extension/04-mcp-integration/README.md) 与 [DSH-305 · 自动电脑操作](chapters/03-extension/05-computer-use/README.md)：正文与 13 张真实界面/工具详情截图，交付本地 Bundle、greet 插件、项目 Skill/预设、最小 stdio MCP 服务器与只读 CUA 能力查询 5 个示例；通过独立质量验收，状态为 READY。
-- 完成模块四 [DSH-401 · 可复现缺陷修复](chapters/04-projects/01-bugfix-and-regression/README.md)、[DSH-402 · Agent Teams 跨模块重构](chapters/04-projects/02-team-refactor/README.md)、[DSH-403 · Office 项目周报](chapters/04-projects/03-office-weekly-report/README.md)、[DSH-404 · Schedule 项目巡检](chapters/04-projects/04-scheduled-project-audit/README.md)、[DSH-405 · 可安装插件包](chapters/04-projects/05-plugin-package/README.md) 与 [DSH-406 · Python SDK 流水线](chapters/04-projects/06-python-sdk-pipeline/README.md)：正文与 25 张真实界面/工具详情截图，交付 ledger-demo、ledger-refactor-demo、周报生成、项目巡检、dsh-greeting-bundle 与 Python 流水线 6 个示例；通过独立质量验收，状态为 READY。
+- 完成模块四 [DSH-402 · 可复现缺陷修复](chapters/04-projects/02-bugfix-and-regression/README.md)、[DSH-403 · Agent Teams 跨模块重构](chapters/04-projects/03-team-refactor/README.md)、[DSH-404 · Office 项目周报](chapters/04-projects/04-office-weekly-report/README.md)、[DSH-405 · Schedule 项目巡检](chapters/04-projects/05-scheduled-project-audit/README.md)、[DSH-406 · 可安装插件包](chapters/04-projects/06-plugin-package/README.md) 与 [DSH-407 · Python SDK 流水线](chapters/04-projects/07-python-sdk-pipeline/README.md)：正文与 25 张真实界面/工具详情截图，交付 ledger-demo、ledger-refactor-demo、周报生成、项目巡检、dsh-greeting-bundle 与 Python 流水线 6 个示例；通过独立质量验收，状态为 READY。
 - 完成模块五 [DSH-501 · 整体架构](chapters/05-architecture/01-cordis-profile-bundle/README.md)、[DSH-502 · Agent Loop](chapters/05-architecture/02-agent-loop-turn/README.md)、[DSH-503 · 工具系统](chapters/05-architecture/03-tool-pipeline/README.md)、[DSH-504 · 会话日志与持久化](chapters/05-architecture/04-session-persistence/README.md) 与 [DSH-505 · 多智能体运行时](chapters/05-architecture/05-multi-agent-runtime/README.md)：正文与 19 张真实配置、轨迹、请求、任务板截图，以固定 commit 官方资料与局部实测解释架构；通过独立质量验收，状态为 READY。
 - 完成模块六 [DSH-601 · 项目上下文设计](chapters/06-best-practices/01-project-context/README.md)、[DSH-602 · 模型与成本策略](chapters/06-best-practices/02-models-and-cost/README.md) 与 [DSH-603 · 安全与可复现交付](chapters/06-best-practices/03-security-and-reproducibility/README.md)：正文与 12 张真实指令、Skill、辅助模型、权限审批与审计截图，交付项目上下文夹具、本地测试网关与安全审计 3 个示例；通过独立质量验收，状态为 READY。
-- 将 DSH-301 至 DSH-305、DSH-401 至 DSH-406、DSH-501 至 DSH-505 与 DSH-601 至 DSH-603 的 19 份脱敏实测记录放入 [docs/evidence](docs/evidence/README.md)。
+- 将 DSH-301 至 DSH-305、DSH-402 至 DSH-407、DSH-501 至 DSH-505 与 DSH-601 至 DSH-603 的 19 份脱敏实测记录放入 [docs/evidence](docs/evidence/README.md)。
 - 增加章节结构、图片、链接与敏感信息检查脚本，以及 18 项自动测试。
 - 增加 GitHub Actions 文档检查工作流。
-- 建立各章的 `imges/` 与规划所需章节的 `examples/` 目录结构。
+- 建立各章的 `images/` 与规划所需章节的 `examples/` 目录结构。
 - 增加贡献指南、变更记录和第三方声明。
 - 加入项目许可证：[LICENSE](LICENSE)（MIT License）。
 - 将各章的公开证据与说明放入 [docs/evidence](docs/evidence/README.md)。
@@ -36,6 +37,8 @@
 
 ### Changed
 
+- 章节配图目录由 `imges/` 统一更名为 `images/`，同步更新全部正文图片链接、Archify 源 JSON 中的输出路径、公开证据、教程站点、检查脚本、自动测试与贡献说明。
+- DSH-201 按用户指定插件页面重写：标题改为“插件：查找、安装、开发与验证”，目录改为 `chapters/02-core/01-plugins-and-verification/`；正文覆盖内置插件与额外安装、插件页查找与来源核对、让 DSH 开发并安装插件、`dsh plugin --profile` 命令与安装后四层验证；引用来源页面 8 张图片，移除原 3 张文件工具截图与 `examples/` 示例。同步相邻导航、前置条件、索引、站点与公开证据；学习路线图 DSH-201 节点改为“插件查找与安装”，由 Archify 重新导出 SVG/PNG；当前项目为 31 篇、140 张章节图片文件、16 个 `examples/`。
 - DSH-104 增加维护者提供的模型配置概览图（图 0），当前引用 9 张图片（8 张来源页面图片与 1 张维护者概览图）；同步图注、公开证据、第三方声明与 `SRC-038`，页面图片仍归 `IMG-003`。
 - DSH-104 按用户指定资料重写：正文直接采用指定模型配置资料的内容、表格与图形（8 张配图、5 张表、1 个 YAML 配置示例），正文不说明来源；移除旧正文、Archify 凭据图、3 张隔离环境截图及其源文件；保留 `examples/` 目录但不再由正文引用；标题改为“模型配置：DeepSeek、目录提供方与自定义提供方”，当时章节配图总数为 128 张（模块一 41 张）。
 - DSH-103 将“技术图表”小节前移，能力概览图改编号为图 0，并同步正文的能力表指引。
@@ -59,14 +62,14 @@
 ### Security
 
 - 首次发布清单不包含内部项目管理记录、本机配置、原始生成回执、API Key、Token、Cookie 或个人信息。DSH-104 当前包含 8 张用户指定资料页面图片与相应文字、表格，来源与再分发许可状态见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)（`IMG-003`）。
-- 本项目自行采集的截图中未配置账号或真实模型凭据；DSH-104 在 Step 11 使用明确非真实的占位值（当前正文已重写）；DSH-201 至 DSH-206 与 DSH-301 至 DSH-305、DSH-401 至 DSH-406、DSH-501 至 DSH-505、DSH-601 至 DSH-603 使用本机回环上的脚本化受控测试模型（无推理）。DSH-103 当前保留 6 张指定教程页面图片（图中可见演示账号名称、模型名称与界面内容，不含密钥），另有 5 张维护者提供的桌面版截图与能力概览图；交付截图中的侧栏、其他工作区名称与账户信息已裁去。来源与许可状态见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。启动 token 在公开记录中已脱敏。
+- 本项目自行采集的截图中未配置账号或真实模型凭据；DSH-104 在 Step 11 使用明确非真实的占位值（当前正文已重写）；DSH-202 至 DSH-206 与 DSH-301 至 DSH-305、DSH-402 至 DSH-407、DSH-501 至 DSH-505、DSH-601 至 DSH-603 使用本机回环上的脚本化受控测试模型（无推理）。DSH-103 当前保留 6 张指定教程页面图片（图中可见演示账号名称、模型名称与界面内容，不含密钥），另有 5 张维护者提供的桌面版截图与能力概览图；交付截图中的侧栏、其他工作区名称与账户信息已裁去。DSH-201 当前版本改为插件主题，正文与 8 张配图来自用户指定的第三方教程页面（图中含演示账号、演示路径与示例包名，不含真实 API 密钥），本次未重新执行插件操作。来源与许可状态见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。启动 token 在公开记录中已脱敏。
 - DSH-102 的两张真实界面截图在 token 换 cookie 后采集，公开启动记录中的 token 已替换为 `[REDACTED]`，未保留未脱敏日志。
-- DSH-201 至 DSH-206 以及 DSH-301 至 DSH-305、DSH-401 至 DSH-406、DSH-501 至 DSH-505、DSH-601 至 DSH-603 使用本机回环上的脚本化受控测试模型（无推理）、隔离目录与临时测试素材；未使用真实模型凭据。DSH-305 只做 CUA 只读能力查询，没有执行桌面输入；DSH-403 的 DOCX/XLSX 是本地生成的测试文档；DSH-603 的凭据扫描失败路径只使用合成字符串，没有放入真实密钥。DSH-205 的网页素材、图片和 DOCX 均为本地生成的测试文件，DSH-206 的测试提醒只存在于隔离存储并已删除；公开记录不包含采集脚本、原始请求日志或本机 profile。
+- DSH-202 至 DSH-206 以及 DSH-301 至 DSH-305、DSH-402 至 DSH-407、DSH-501 至 DSH-505、DSH-601 至 DSH-603 使用本机回环上的脚本化受控测试模型（无推理）、隔离目录与临时测试素材；未使用真实模型凭据。DSH-305 只做 CUA 只读能力查询，没有执行桌面输入；DSH-404 的 DOCX/XLSX 是本地生成的测试文档；DSH-603 的凭据扫描失败路径只使用合成字符串，没有放入真实密钥。DSH-205 的网页素材、图片和 DOCX 均为本地生成的测试文件，DSH-206 的测试提醒只存在于隔离存储并已删除；公开记录不包含采集脚本、原始请求日志或本机 profile。
 
 ### Notes
 
 - 当前技术基线为 DSH `0.4.0-rc.1`，对应官方标签 `dsh-v0.4.0-rc.1` 与 commit `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`。
-- 六个模块共 30 篇均已通过独立质量验收并标为 READY；没有仅停留在规划的章节。
-- DSH-201 至 DSH-206 与新增 19 章的模型侧大多使用脚本化受控测试模型，验证的是 DSH 的界面、工具、沙箱、审批、协作、调度、持久化或渲染流程，不代表真实模型的能力或输出质量。各章只做了自己声明的部分验证，具体边界见正文与公开证据。
-- DSH-406 实际安装 PyPI `deepseek-harness-sdk 0.3.0rc2` 与 runtime `0.3.0rc2`，请求协议、会话格式和权限证据均按该版本的实测记录，与 `0.4.0-rc.1` 文档基线的差异在章内单独说明，未把 0.4.0-rc.1 的描述当作已在该 SDK 上验证。
+- 六个模块共 31 篇均已通过独立质量验收并标为 READY；没有仅停留在规划的章节。
+- DSH-202 至 DSH-206 与新增 19 章的模型侧大多使用脚本化受控测试模型，验证的是 DSH 的界面、工具、沙箱、审批、协作、调度、持久化或渲染流程，不代表真实模型的能力或输出质量；DSH-201 当前版本来自用户指定插件页面，未重新执行插件验收流程。各章只做了自己声明的部分验证，具体边界见正文与公开证据。
+- DSH-407 实际安装 PyPI `deepseek-harness-sdk 0.3.0rc2` 与 runtime `0.3.0rc2`，请求协议、会话格式和权限证据均按该版本的实测记录，与 `0.4.0-rc.1` 文档基线的差异在章内单独说明，未把 0.4.0-rc.1 的描述当作已在该 SDK 上验证。
 - 本项目采用 MIT License，版权持有人为 `java2coffee`；详见 [README.md](README.md#开源许可证)。第三方内容说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

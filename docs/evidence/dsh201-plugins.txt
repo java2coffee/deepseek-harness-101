@@ -1,0 +1,39 @@
+DSH-201 插件：查找、安装、开发与验证——当前版本资料集成记录
+整理日期：2027-01-02
+来源页面：https://www.runoob.com/deepseek-harness/deepseek-harness-plugins.html
+版权与使用条款：版权归原作者或权利人所有；条款见 https://www.runoob.com/disclaimer
+
+范围与验证状态
+- 当前 DSH-201 正文与 8 张配图来自用户明确指定的上述来源页面。
+- 本次只做页面内容重写、图片下载与整合，没有在隔离 DSH 环境重新执行插件页安装、AI 开发插件、dsh plugin 安装或四层验收。
+- 页面截图使用的 DSH 版本不统一（其中一张文件名含 0.2.1），界面、入口与条目可能与本机版本不同；正文提醒以本机显示为准。
+- 章节为文章级 READY，不表示上述插件流程已由本项目独立复测。图片与对应文字的再分发许可未确认，登记为 IMG-005。
+
+图片映射与文件核对
+原图 URL → 本地文件名｜尺寸｜字节数｜SHA-256
+- https://www.runoob.com/wp-content/uploads/2026/08/runoob_1792916722117.png → builtin-plugin-config.png｜2016×1010｜77272｜c1367f577dc96be49842726615480f52a57b30432200a19d56d88d8449241f54
+- https://www.runoob.com/wp-content/uploads/2026/08/harness-0.2.1-plugins.jpg → plugin-management.jpg｜2560×1640｜113041｜62bacc716247671087367e8f5aa9a8603f8689d800e60c57d7c0d9cb3ea0c667
+- https://www.runoob.com/wp-content/uploads/2026/10/runoob_1792914549446.png → create-plugin-entry.png｜1572×1018｜59513｜1391d0606efa3622ca21dbc774d7038f4230bae7cba6cfbedb93235d88a34641
+- https://www.runoob.com/wp-content/uploads/2026/08/runoob_1792915615647.png → ai-plugin-install-guide.png｜2110×1172｜93572｜206fd421dd727f32bf6f965f7804ed398d0ec6245e54af662cfa3c06807e4f11
+- https://www.runoob.com/wp-content/uploads/2026/08/runoob_1792915684017.png → add-plugin-local-path.png｜2122×1176｜87668｜1fe87ade9d0ce79031c971eb668c8732294b18c25e6ea3ee94ac851f53e41a86
+- https://www.runoob.com/wp-content/uploads/2026/08/runoob_1792915711297.png → plugin-installed.png｜2016×1036｜53908｜892e397b4fcfb0e0322cf381d7d6229bd50579ea610eca2b1043ec795d33c1a4
+- https://www.runoob.com/wp-content/uploads/2026/08/runoob_1792915782898.png → plugin-enabled.png｜2118×1088｜91306｜fd2befd75944583afc600a724f9ede6a41abceb8b702554bc17cd6b38658a59c
+- https://www.runoob.com/wp-content/uploads/2026/08/runoob_1792915885906.png → plugin-source-in-editor.png｜2352×926｜167990｜41c073d7856abe2f94c4296550882e63a0b4275ec3540c88b88361a256b418e6
+
+说明
+- 页面中 runoob_1792915684017.png 被引用两次，本文只引用一次。
+- 来源页的顶部站点图标、页脚二维码与统计脚本不属于文章图片，未下载。
+- 8 张图片均按原文件复制并重命名，未裁剪、重绘或修改画面。原图包含来源页面的演示账号、演示路径、插件包名与 RUNOOB.COM 字样；不含真实 API 密钥。
+
+正文对应关系
+- 图 1（builtin-plugin-config.png）：设置中的内置插件与会话插件。
+- 图 2（plugin-management.jpg）：插件管理页、内置插件配置、实验性插件与添加入口。
+- 图 3（create-plugin-entry.png）：从“更多”选择“创建你的插件”。
+- 图 4（ai-plugin-install-guide.png）：插件开发完成后的安装提示与演示路径。
+- 图 5（add-plugin-local-path.png）：添加插件弹窗与本地目录路径输入。
+- 图 6（plugin-installed.png）：安装完成弹窗与“立即启用”。
+- 图 7（plugin-enabled.png）：启用后侧栏入口与已安装插件列表。
+- 图 8（plugin-source-in-editor.png）：在编辑器中查看插件目录与源码。
+
+历史记录
+- docs/evidence/dsh201-file-tools.txt 是 DSH-201 原“代码上下文与文件工具”版本的历史实测记录；当前正文已改为插件主题，原章节截图与 examples/ 示例已从当前树移除。该历史记录不再作为当前正文的验证依据。

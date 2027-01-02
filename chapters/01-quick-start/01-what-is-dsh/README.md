@@ -25,7 +25,7 @@ DSH 不是模型。模型经提供方接入，包括 DeepSeek 账号登录、Dee
 
 入口形态包括 Web UI、桌面端、CLI 以及 Python 和 TypeScript SDK。Web UI 默认在 `http://127.0.0.1:3080` 启动；CLI 的随附 profile 还包括用于一次性任务的 `headless` 与 `acp`（Agent Client Protocol）；Python SDK 安装包自带匹配的运行时 wheel 与 `dsh` 命令，普通 SDK 运行不需要系统 Node.js。模型提供方或凭据配置的变更会在下一次请求时生效，不需要重启服务器。
 
-![DeepSeek Harness 位于模型、工具与 Agent 生态中的概念插图](imges/java2coffee-harness-cover.png)
+![DeepSeek Harness 位于模型、工具与 Agent 生态中的概念插图](images/java2coffee-harness-cover.png)
 
 *图 1：DeepSeek Harness 概念插图。*
 
@@ -43,7 +43,7 @@ DSH 要处理的不是“能否发出一次模型请求”，而是模型进入�
 
 要理解 Harness 为何重要，需要先看清楚我们是怎么一步步走到这里的：
 
-![AI 工程范式的三次跃迁：提示词工程、上下文工程与驾驭工程](imges/java2coffee-3-engineering-route.png)
+![AI 工程范式的三次跃迁：提示词工程、上下文工程与驾驭工程](images/java2coffee-3-engineering-route.png)
 
 *图 2：AI 工程范式的三次跃迁。*
 
@@ -59,9 +59,9 @@ DSH 要处理的不是“能否发出一次模型请求”，而是模型进入�
 
 图 3 按官方说明整理能力域：中心是会话运行时，外围是入口、模型、工具、文档与桌面操作、扩展、协作和自动化。
 
-![DeepSeek Harness 功能概览：以会话运行时为中心的能力域](imges/java2coffee-feature-overview.png)
+![DeepSeek Harness 功能概览：以会话运行时为中心的能力域](images/java2coffee-feature-overview.png)
 
-*图 3：DeepSeek Harness 功能概览。连线表示能力关系，不表示调用顺序，也不表示每个 Profile 都会启用全部节点。图表源：[JSON](imges/archify/feature-overview.json)｜[样式覆盖 CSS](imges/archify/theme-override.css)｜[Archify HTML 源（本地打开可交互）](imges/archify/feature-overview.html)。*
+*图 3：DeepSeek Harness 功能概览。连线表示能力关系，不表示调用顺序，也不表示每个 Profile 都会启用全部节点。图表源：[JSON](images/archify/feature-overview.json)｜[样式覆盖 CSS](images/archify/theme-override.css)｜[Archify HTML 源（本地打开可交互）](images/archify/feature-overview.html)。*
 
 主要功能包括：多入口的工作区与会话、可切换的模型提供方、文件/搜索/命令/网页/图像工具、计划与待办、Subagent 与 Agent Teams、Skills（技能）/插件/MCP、Office 文档工具、自动电脑操作，以及 Web Profile 的 Schedule 提醒。
 
@@ -81,7 +81,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 模式在会话开始时确定，不能在同一会话内切换；需要不同模式时请新建会话。模式与菜单会随版本变化，其他模式的功能范围仍需按本机版本逐项确认。
 
-![DSH 模式菜单截图：可见标准模式、PTC 模式、极简模式与创造模式](imges/java2coffee-web-modes.png)
+![DSH 模式菜单截图：可见标准模式、PTC 模式、极简模式与创造模式](images/java2coffee-web-modes.png)
 
 *图 4：模式菜单截图。*
 
@@ -97,7 +97,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 **插件树与可替换接缝（seam）。** Cordis 插件贡献服务、类型化事件和可逆副作用，注册随插件卸载而撤销，不存在需要打补丁的特权内核；模型适配器、工具、会话日志、沙箱、调度和 AgentLoop 都由插件提供。能力按 Service Definition、Provider、Consumer 三角色形成 seam；把文件系统和进程提供方指向远程沙箱，Bash、PTY 和 LSP 也会随之迁移。
 
-![Cordis 内核与外围插件：模型、工具、会话、界面、沙箱、AgentLoop 以及存储、调度与技能](imges/java2coffee-cordis-architecture.png)
+![Cordis 内核与外围插件：模型、工具、会话、界面、沙箱、AgentLoop 以及存储、调度与技能](images/java2coffee-cordis-architecture.png)
 
 *图 5：Cordis 架构示意图。*
 
@@ -120,7 +120,7 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 ### 后续学习路线
 
-本教程共六模块 30 篇，后续按以下路线展开：
+本教程共六模块 31 篇，后续按以下路线展开：
 
 | 模块 | 篇数 | 学习重点 |
 | --- | --- | --- |
@@ -155,9 +155,9 @@ Web UI 的每个会话选择一个随发行版交付的 Agent 预设（Preset）
 
 ## 技术图表
 
-![DeepSeek Harness 整体工作流程图：上下两条轨道分别概括概念流程与 AgentLoop 源码级关键路径，每条轨道按列自上而下排列](imges/java2coffee-overall-workflow.png)
+![DeepSeek Harness 整体工作流程图：上下两条轨道分别概括概念流程与 AgentLoop 源码级关键路径，每条轨道按列自上而下排列](images/java2coffee-overall-workflow.png)
 
-*图 6：DeepSeek Harness 整体工作流程。上轨从用户与任务视角概括行为，下轨从 AgentLoop 的事件与 Step 视角描述关键路径。图表源：[JSON](imges/archify/overall-workflow.json)｜[样式覆盖 CSS](imges/archify/theme-override.css)｜[Archify HTML 源（本地打开可交互）](imges/archify/overall-workflow.html)。*
+*图 6：DeepSeek Harness 整体工作流程。上轨从用户与任务视角概括行为，下轨从 AgentLoop 的事件与 Step 视角描述关键路径。图表源：[JSON](images/archify/overall-workflow.json)｜[样式覆盖 CSS](images/archify/theme-override.css)｜[Archify HTML 源（本地打开可交互）](images/archify/overall-workflow.html)。*
 
 读图时先确认轨道，再顺着箭头读条件。每条轨道的六个阶段按列自上而下排布：从左上角开始，读完当前列再进入右侧下一列，节点内的 01–06 标出阶段顺序。上轨是任务概念流程，可以跳过行动直接回答，也可以在检查后回到“决定下一步”，一个任务还可能跨多个 Turn；下轨是一个 Turn 内可重复的 Step 关键路径。两轨之间没有跨轨箭头，因为它们不是互相调用的组件，而是同一类工作的两种抽象。一个概念步骤可能对应多次模型请求、工具执行和审批，不能与源码节点一一等同。实线标出主干，虚线标出条件分支与回环。
 

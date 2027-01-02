@@ -11,6 +11,6 @@ dialogs_after_dismiss=0
 preview_notice_visible=false
 get_started_visible=false
 token_left_in_url=false
-screenshot=chapters/01-quick-start/01-what-is-dsh/imges/dsh-web-ui-first-run.png
+screenshot=chapters/01-quick-start/01-what-is-dsh/images/dsh-web-ui-first-run.png
 actions=first launch showed Preview Notice; clicked Continue; closed Get started dialog; captured clean default workspace
 privacy=none: fresh isolated DSH_HOME; no account/key, private workspace, or token captured; launch token redacted in startup log

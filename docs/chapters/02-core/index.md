@@ -6,7 +6,7 @@ description: "模块二：DSH 核心功能 章节列表。"
 
 # 模块二：DSH 核心功能
 
-- [DSH-201 · 代码上下文与文件工具：read、grep、glob、edit 与 apply_patch](01-files-and-code-context/)
+- [DSH-201 · 插件：查找、安装、开发与验证](01-plugins-and-verification/)
 - [DSH-202 · 命令执行与后台任务：Bash、job_* 与终端工具](02-shell-and-jobs/)
 - [DSH-203 · 长任务管理：计划模式、Goal 与待办清单](03-plan-goal-todo/)
 - [DSH-204 · 委派与协作：Subagent、Agent Teams 与共享任务板](04-subagents-and-agent-teams/)

@@ -32,8 +32,8 @@ Web 插件页
 - 这说明该 Bundle 的配置层、组件加载与界面状态相互对应；Running 只代表当前进程已加载，不等同于所有会话都已使用该能力。
 
 图片
-- imges/01-plugin-bundle-installed.png：Plugins 页面 500x380 裁切，来源完整截图 plugins.png，裁切盒 (0,0,500,380)，PNG 无附加元数据。
-- imges/02-plugin-bundle-detail.png：Bundle 详情 870x660 裁切，来源完整截图 plugin-detail.png，裁切盒 (520,60,1390,720)，PNG 无附加元数据。
+- images/01-plugin-bundle-installed.png：Plugins 页面 500x380 裁切，来源完整截图 plugins.png，裁切盒 (0,0,500,380)，PNG 无附加元数据。
+- images/02-plugin-bundle-detail.png：Bundle 详情 870x660 裁切，来源完整截图 plugin-detail.png，裁切盒 (520,60,1390,720)，PNG 无附加元数据。
 - 两张图均为真实 DSH Web UI 局部裁切，未拼接、未重绘、未使用占位图。原始截图为 1440x1100。
 
 已验证与未验证

@@ -119,11 +119,11 @@ Profile 和 Bundle 的元数据都放在 `package.json` 的 `dsh` 字段，但�
 
 ## 技术图表
 
-![Plugins 页面左侧导航、Installed 分组与内置插件分组](imges/01-plugin-bundle-installed.png)
+![Plugins 页面左侧导航、Installed 分组与内置插件分组](images/01-plugin-bundle-installed.png)
 
 *图 1：隔离 Profile 的 Plugins 页面。Installed 分组出现 `dsh-chapter301-hello-bundle`，列表行因列宽被界面省略号截断；Built-in 分组属于随附插件。截图来自实际 DSH Web UI 局部裁切。*
 
-![Bundle 详情页显示版本、组件 Running 与代码来源](imges/02-plugin-bundle-detail.png)
+![Bundle 详情页显示版本、组件 Running 与代码来源](images/02-plugin-bundle-detail.png)
 
 *图 2：同一 Bundle 的详情页，显示版本 0.1.0、Disable 操作、`Components 1 total`、唯一组件为 Running、Version information 中 Code source 为 `link:/tmp/dsh301-bundle`。Running 表示当前进程已加载该组件，不保证所有会话和模型都已看到它。*
 

@@ -135,19 +135,19 @@ main:  requested_model=primary-demo, is_title_request=false, reasoning_effort=nu
 
 ## 技术图表
 
-![Models 页面中的辅助模型设置](imges/01-auxiliary-model-settings.png)
+![Models 页面中的辅助模型设置](images/01-auxiliary-model-settings.png)
 
 *图 1：隔离实例的 Models 页面。DeepSeek API 显示 API key missing；Controlled Test Gateway 为 Custom 测试路由；Default auxiliary model 显示 Controlled Auxiliary · Cont… 与 Low。测试提供商旁的绿色状态点来自本地占位配置，不是真实凭据校验或模型可用性证明。*
 
-![关闭 Session Log 上传开关](imges/02-session-log-upload-off.png)
+![关闭 Session Log 上传开关](images/02-session-log-upload-off.png)
 
 *图 2：General 的 Data management 区域。`Upload session log when using the official model API` 已关闭，随后隔离 profile 的 `session-log-deepseek.enabled` 为 `false`。关闭上传不会停止任务自身的模型请求。*
 
-![研究运行：主模型固定回复与 Usage 0 tok](imges/03-auxiliary-title-and-usage.png)
+![研究运行：主模型固定回复与 Usage 0 tok](images/03-auxiliary-title-and-usage.png)
 
 *图 3：一次隔离会话的 Chat 局部（研究运行）。用户要求简短回答；脚本化回复显示“主模型请求命中了 primary-demo”，底部为 `Usage 0 tok`。这张裁切不含侧栏与标题；标题路由和两条请求由网关日志与公开证据确认。最终示例的固定回复措辞略有不同。*
 
-![上下文占用面板](imges/04-context-breakdown.png)
+![上下文占用面板](images/04-context-breakdown.png)
 
 *图 4：上下文面板显示 `0% of context used`、`~20 / 64K`，以及 System prompt、Tool definitions、Messages 的分类估算。它们是估算值，不是账单；本次 DSH 流式路径未收到 usage，界面显示 0。*
 

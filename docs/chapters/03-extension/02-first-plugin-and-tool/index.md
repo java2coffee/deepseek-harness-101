@@ -115,11 +115,11 @@ Cordis 以插件为单位组织能力。每个插件在加载时得到隔离的�
 
 ## 技术图表
 
-![Trajectory 中的 greet 工具调用与结果](imges/01-greet-tool-call.png)
+![Trajectory 中的 greet 工具调用与结果](images/01-greet-tool-call.png)
 
 *图 1：Trajectory 显示用户请求、脚本化 assistant 文字、TOOL 行 `greet {"name":"Ada"}` 以及结果 `Hi there, Ada!`。assistant 文字由受控测试模型脚本产生，工具调用与结果由 DSH 工具流水线产生。*
 
-![TOOL 详情中的 greet 参数、结果与 schema](imges/02-greet-tool-detail.png)
+![TOOL 详情中的 greet 参数、结果与 schema](images/02-greet-tool-detail.png)
 
 *图 2：TOOL 详情显示 Payload 为 `name: "Ada"`、Result 为 `Hi there, Ada!`，Schema 名称为 `greet`，描述为按配置的问候语问候某人，参数声明 `name` 为必填字符串。状态为 Completed，并列出 Started 与 Duration。*
 

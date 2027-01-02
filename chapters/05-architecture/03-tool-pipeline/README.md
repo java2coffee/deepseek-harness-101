@@ -64,19 +64,19 @@
 
 ## 技术图表
 
-![工具执行流水线文档](imges/01-tool-pipeline-doc.png)
+![工具执行流水线文档](images/01-tool-pipeline-doc.png)
 
 *图 1：读取 `tool-execution-pipeline.zh.md` 第 8–10 行的工具详情。可见它把 `ctx.tools.execute()` 描述为负责原始批次解析、调度、取消与 Session 调用/结果日志，并说明 `tools/pre-execute` 瀑布、单调守卫、`tools/execute` 与 `tools/post-execute` 瀑布、`projectContent`、`finalizeContent` 与 `tools/result` 的先后关系；流程图主体在工具结果窗口之外。截图来自脚本化受控测试模型会话，不执行推理；assistant 文字为脚本，`Usage 0 tok` 不代表真实 token 消耗。*
 
-![pre-execute 契约](imges/02-pre-execute-contract.png)
+![pre-execute 契约](images/02-pre-execute-contract.png)
 
 *图 2：读取 `packages/core/tools/src/events.ts` 第 8–13 行的工具详情。可见 `tools/pre-execute` 的注释：允许、拒绝、取消或在分发前询问；`next()` 委托为允许；`cancel` 选择规范的前分发取消结果；缺少审批支持会把 `ask` 变成拒绝；异步门必须观察 `exec.signal`。截图来自脚本化受控测试模型会话，不执行推理；assistant 文字为脚本，`Usage 0 tok` 不代表真实 token 消耗。*
 
-![只读拒绝与升权审批](imges/03-approval-readonly-escalation.png)
+![只读拒绝与升权审批](images/03-approval-readonly-escalation.png)
 
 *图 3：Read Only 模式下的真实会话。可见 `Read · approval-note.md`，随后是 `Edit · Error: Patch rejected before any change (1 problems):` 的工具结果；下一行 assistant 文字说明按工具返回的升权提示申请工作区内修改权限；底部审批卡显示 “Waiting for approval” 与 “Allow this operation with workspace-write permissions: 将受控补丁写入隔离工作区的说明文件，用于观察单次审批与工具结果记录。”，并提供 Reject 与 Allow once。截图来自脚本化受控测试模型会话，不执行推理；assistant 文字为脚本，`Usage 0 tok` 不代表真实 token 消耗。*
 
-![审批通过后的编辑结果](imges/04-approved-edit-result.png)
+![审批通过后的编辑结果](images/04-approved-edit-result.png)
 
 *图 4：点选 Allow once 后的同一会话。可见 “Completed in 1s”、两段脚本文本与 `Edited approval-note.md` 的 `+1 −1` 变更卡片；访问模式指示不在裁切内，模式保持 Read Only 由会话日志与验证记录说明。截图来自脚本化受控测试模型会话，不执行推理；assistant 文字为脚本，`Usage 0 tok` 不代表真实 token 消耗。*
 

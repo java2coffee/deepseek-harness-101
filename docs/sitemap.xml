@@ -9,7 +9,7 @@
   <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/04-configure-models/</loc></url>
   <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/05-dsh-python-sdk/</loc></url>
   <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/</loc></url>
-  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/01-files-and-code-context/</loc></url>
+  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/01-plugins-and-verification/</loc></url>
   <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/02-shell-and-jobs/</loc></url>
   <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/03-plan-goal-todo/</loc></url>
   <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/04-subagents-and-agent-teams/</loc></url>
@@ -22,12 +22,13 @@
   <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/03-extension/04-mcp-integration/</loc></url>
   <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/03-extension/05-computer-use/</loc></url>
   <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/</loc></url>
-  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/01-bugfix-and-regression/</loc></url>
-  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/02-team-refactor/</loc></url>
-  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/03-office-weekly-report/</loc></url>
-  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/04-scheduled-project-audit/</loc></url>
-  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/05-plugin-package/</loc></url>
-  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/06-python-sdk-pipeline/</loc></url>
+  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/01-personal-workbench/</loc></url>
+  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/02-bugfix-and-regression/</loc></url>
+  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/03-team-refactor/</loc></url>
+  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/04-office-weekly-report/</loc></url>
+  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/05-scheduled-project-audit/</loc></url>
+  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/06-plugin-package/</loc></url>
+  <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/07-python-sdk-pipeline/</loc></url>
   <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/05-architecture/</loc></url>
   <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/05-architecture/01-cordis-profile-bundle/</loc></url>
   <url><loc>https://java2coffee.github.io/deepseek-harness-101/chapters/05-architecture/02-agent-loop-turn/</loc></url>

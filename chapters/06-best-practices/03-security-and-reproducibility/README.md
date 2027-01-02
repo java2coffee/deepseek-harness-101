@@ -68,7 +68,7 @@ Error: Patch rejected before any change (1 problems):
 
 ### 前置条件
 
-- 已完成 [DSH-103](../../01-quick-start/03-dsh-desktop-usage/README.md)、[DSH-401](../../04-projects/01-bugfix-and-regression/README.md) 与 [DSH-602](../02-models-and-cost/README.md)，能读懂权限、审批与验收证据。
+- 已完成 [DSH-103](../../01-quick-start/03-dsh-desktop-usage/README.md)、[DSH-402](../../04-projects/02-bugfix-and-regression/README.md) 与 [DSH-602](../02-models-and-cost/README.md)，能读懂权限、审批与验收证据。
 - 本机有 Node.js 与 Git；本次验证使用 Node.js `v26.14.0`。
 - 只使用临时目录与隔离配置，不读取真实 profile，不写入真实凭据。
 
@@ -121,19 +121,19 @@ dsh --profile web --no-open
 
 ## 技术图表
 
-![Access mode 菜单中的三个权限预设](imges/01-permission-menu.png)
+![Access mode 菜单中的三个权限预设](images/01-permission-menu.png)
 
 *图 1：真实的 Access mode 菜单，列出 Read Only、Workspace Write 与 Full access；Workspace Write 带勾选标记，输入区当前也显示 Workspace Write。*
 
-![切换为 Read Only 后的工作区与输入区](imges/02-readonly-selected.png)
+![切换为 Read Only 后的工作区与输入区](images/02-readonly-selected.png)
 
 *图 2：选择 Read Only 后的新会话界面。工作区为 demo-workspace，模式为 Standard mode，权限触发器显示 Read Only，模型为 Controlled Test Model；任务尚未发送。*
 
-![Read Only 会话中的真实审批卡](imges/03-approval.png)
+![Read Only 会话中的真实审批卡](images/03-approval.png)
 
 *图 3：Chat 中的真实审批卡，显示 `Waiting for approval`、`Allow this operation with workspace-write permissions` 的说明与 `Reject`、`Allow once` 按钮。上方可见基线测试的 `exit code 1`、被拒绝的 Edit 行与申请升权的文字；被拒工具结果的完整沙箱说明见公开证据。*
 
-![bash 工具详情中的测试与审计结果](imges/04-audit-result.png)
+![bash 工具详情中的测试与审计结果](images/04-audit-result.png)
 
 *图 4：Trajectory 与 bash 工具详情。Payload 为 `node scripts/audit.mjs; echo "exit=$?"`，Result 可见测试点号、`Tests: PASS (exit 0)`、变更文件、`Scope: PASS`、`Secret scan: PASS (10 text files)` 与 `Result: PASS`；完整结果末尾的 `exit=0` 未在裁切内显示，见公开证据。*
 

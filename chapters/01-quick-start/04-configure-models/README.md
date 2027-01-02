@@ -18,7 +18,7 @@ DeepSeek Harness 可以使用 DeepSeek 官方的配置，也可以使用第三�
 
 ## 核心内容
 
-![DSH Model Configuration](imges/java2coffee-dsh-model-config.png)
+![DSH Model Configuration](images/java2coffee-dsh-model-config.png)
 
 *图 0：DeepSeek Harness 模型配置概览。概括 DeepSeek 官方、目录提供方与自定义提供方，以及保存配置、选择模型、开始会话的流程；具体字段与排错以正文为准。*
 
@@ -50,7 +50,7 @@ DeepSeek Harness 可以使用 DeepSeek 官方的配置，也可以使用第三�
 
 ## 技术图表
 
-![本机模型设置页，显示 DeepSeek 账号、DeepSeek API 与添加模型提供商入口](imges/model-settings-page.jpg)
+![本机模型设置页，显示 DeepSeek 账号、DeepSeek API 与添加模型提供商入口](images/model-settings-page.jpg)
 
 *图 1：模型设置页同时显示 DeepSeek 账号与 DeepSeek API 提供方。API 路线点击 DeepSeek 卡片的编辑，输入自己的密钥并保存；已登录账号可用的模型以账号服务返回的列表为准。界面与模型列表会随版本变化。*
 
@@ -76,19 +76,19 @@ DeepSeek Harness 可以使用 DeepSeek 官方的配置，也可以使用第三�
 
 目录提供方由 DSH 的已安装目录提供端点、协议和模型列表。选择添加提供方，选取 Anthropic 或 OpenAI 等提供方，输入其 API 密钥并保存。已安装目录会自动带来端点、协议和模型列表，不需要你手填。
 
-![添加目录提供方时选择已安装目录中的提供方](imges/add-provider.png)
+![添加目录提供方时选择已安装目录中的提供方](images/add-provider.png)
 
 *图 2：添加提供方时从已安装目录中选择提供方。目录会自动带来端点、协议和模型列表。*
 
 比如设置智谱的 coding plan 套餐：
 
-![选择智谱 coding plan 提供方并填写 API 密钥](imges/zhipu-coding-plan.png)
+![选择智谱 coding plan 提供方并填写 API 密钥](images/zhipu-coding-plan.png)
 
 *图 3：以智谱 coding plan 为例，选择 `zai-coding-cn` 提供方后填写 API 密钥并保存。*
 
 设置完成后，就可以在对话框的模型列表中看到添加好的模型：
 
-![对话框模型选择器中显示已添加的智谱模型](imges/model-selector-glm.png)
+![对话框模型选择器中显示已添加的智谱模型](images/model-selector-glm.png)
 
 *图 4：保存后，新添加的模型按提供方分组出现在对话框的模型选择器中。*
 
@@ -107,17 +107,17 @@ DeepSeek Harness 可以使用 DeepSeek 官方的配置，也可以使用第三�
 
 公司网关、自建服务器等目录中不存在的端点，用自定义提供方接入。
 
-![模型设置页中的添加提供方与添加自定义提供方入口](imges/add-custom-provider.png)
+![模型设置页中的添加提供方与添加自定义提供方入口](images/add-custom-provider.png)
 
 *图 5：模型设置页中的“添加提供方”与“添加自定义提供方”入口。*
 
 选择添加模型提供商 → 自定义模型 API，填写下列字段。不同版本的入口也可能显示为“添加提供方 → 添加自定义提供方”。
 
-![自定义模型 API 表单：Provider ID、显示名称、API 地址与 API 协议](imges/custom-provider-form.jpg)
+![自定义模型 API 表单：Provider ID、显示名称、API 地址与 API 协议](images/custom-provider-form.jpg)
 
 *图 6：自定义模型 API 表单的上半部分，包含 Provider ID、显示名称、API 地址与 API 协议等字段；表单下方还有 API 密钥与模型目录。*
 
-![自定义提供方的核心字段：Provider ID、显示名称、API 地址、API 协议与 API 密钥](imges/custom-provider-fields.png)
+![自定义提供方的核心字段：Provider ID、显示名称、API 地址、API 协议与 API 密钥](images/custom-provider-fields.png)
 
 *图 7：自定义提供方的核心字段。Provider ID 是小写标识，在请求中唯一标识该提供方，并用于派生凭据名。*
 
@@ -148,7 +148,7 @@ Provider ID 是永久的，因为请求、已保存会话、模型默认值和�
 2. 展开该模型的模型选项，在输入类型中勾选图片，并保留所需的文本类型。
 3. 保存后，在新会话中选中该模型，再添加一张测试图片。
 
-![自定义模型的模型选项提供文本与图片输入类型](imges/image-input-options.jpg)
+![自定义模型的模型选项提供文本与图片输入类型](images/image-input-options.jpg)
 
 *图 8：展开自定义模型的模型选项，在输入类型中勾选图片，并保留文本类型。*
 

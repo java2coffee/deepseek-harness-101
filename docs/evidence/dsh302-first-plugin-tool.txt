@@ -29,8 +29,8 @@ DSH 版本：0.4.0-rc.1（已安装 npm 包；官方标签 dsh-v0.4.0-rc.1 对�
 - 本次仍使用脚本模型，不能把该回复理解为真实模型的能力判断。
 
 图片
-- imges/01-greet-tool-call.png：Trajectory 局部 1000x300，裁切盒 (280,120,1280,420)，来源 trajectory.png，PNG 无附加元数据。
-- imges/02-greet-tool-detail.png：TOOL 详情局部 1000x462，裁切盒 (270,170,1440,710)，来源 tool-expanded.png，PNG 无附加元数据。
+- images/01-greet-tool-call.png：Trajectory 局部 1000x300，裁切盒 (280,120,1280,420)，来源 trajectory.png，PNG 无附加元数据。
+- images/02-greet-tool-detail.png：TOOL 详情局部 1000x462，裁切盒 (270,170,1440,710)，来源 tool-expanded.png，PNG 无附加元数据。
 - 两张图均为真实 DSH Web UI 局部裁切，未拼接、未重绘、未使用占位图；原始截图为 1440x1100。
 
 已验证与未验证

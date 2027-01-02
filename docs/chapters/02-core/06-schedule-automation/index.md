@@ -120,15 +120,15 @@ Schedule 将任务保存在宿主的隔离存储中，按 RRULE、Cron 或引导
 
 ## 技术图表
 
-![自动化任务页](imges/01-schedule-task-list.png)
+![自动化任务页](images/01-schedule-task-list.png)
 
 *图 1：真实的 Automation tasks 页面。Enabled 过滤下显示任务“每天核对 slugify 测试”、频率 Daily at 09:00 与下次计划时间 Dec 29, 2026, 09:00。*
 
-![任务规则与操作菜单](imges/02-schedule-rule-and-actions.png)
+![任务规则与操作菜单](images/02-schedule-rule-and-actions.png)
 
 *图 2：同一任务在隔离会话中的详情。可见 Create and reuse、Workspace、Every day、Interval、09:00、Time zone=UTC+08:00 · China Standard Time，以及 Run now / Delete task 菜单。规则时区 Asia/Shanghai 与 Linked session：Pending creation 见正文和公开证据，未出现在这张裁切内。*
 
-![投递记录与关联会话](imges/03-delivery-record.png)
+![投递记录与关联会话](images/03-delivery-record.png)
 
 *图 3：点击 Run now 后的 Records。记录时间为 2026-12-28 23:02（界面显示 11:02 PM），包含任务标题、保存的指令与 Linked session 按钮。它确认投递，不确认模型完成工作；完整实测见 [公开证据](../../../evidence/dsh206-schedule.txt)。*
 

@@ -176,8 +176,8 @@ def run(root: Path) -> list[str]:
         if not chapter.is_dir():
             errors.append(f"{row['id']}: 章节目录不存在（{row['path']}）")
             continue
-        if not (chapter / "imges").is_dir():
-            errors.append(f"{row['id']}: 缺少独立 imges/ 目录")
+        if not (chapter / "images").is_dir():
+            errors.append(f"{row['id']}: 缺少独立 images/ 目录")
         if not readme.is_file():
             errors.append(f"{row['id']}: 缺少 README.md")
             continue

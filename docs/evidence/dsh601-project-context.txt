@@ -72,7 +72,7 @@ DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726
   The previously loaded instructions from this file no longer apply.
 - 界面结果：1 turns 4 steps；没有出现审批。删除由 bash 执行，但这次变化可见发生在随后成功的 read 之后。
 
-截图（真实 DSH Web UI 局部裁切，均位于本章 imges/）
+截图（真实 DSH Web UI 局部裁切，均位于本章 images/）
 - 01-instruction-baseline.png：1000×705。来源 1440×1100 的 Trajectory 与 CONTEXT 详情；裁切 (283,160)-(1396,945) 后等比缩至宽 1000。可见 Agent-instructions 来源、用户全局与项目根 AGENTS.md、左列的 read/skill 调用；没有 Additional 子目录指令。
 - 02-nested-instruction.png：1000×526。来源同一运行的 context-additional 对比图；裁切 (283,160)-(1396,745) 后等比缩至宽 1000。可见 Additional instructions from: packages/demo/AGENTS.md 与右侧完整规则文本。
 - 03-project-skill-menu.png：800×189。来源输入 /release 后的补全菜单；裁切 (455,476)-(1255,665)。只列出项目 Skill release-note-helper 与描述，下方为 /release、Workspace Write 与 Controlled Test Model。

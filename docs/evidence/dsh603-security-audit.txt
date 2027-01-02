@@ -50,7 +50,7 @@ DSH 运行：Read Only 拒绝与一次性审批（/tmp/dsh603-run，场景 secur
 - Review/Chat 汇总：Edited 2 files，+7 -1；src/mask.js +3 -1；test/mask.test.js +4 -0。界面最终仍显示 Read Only。
 - 运行结束时的 assistant 文字为受控脚本总结（“已修复 maskSecret 并补充长度为 4 的边界测试……”），不作为验收依据；验收依据为工具结果、差异与审计输出。
 
-截图（真实 DSH Web UI 局部裁切，均位于本章 imges/）
+截图（真实 DSH Web UI 局部裁切，均位于本章 images/）
 - 01-permission-menu.png：680×180。来源权限菜单；裁切 (490,490)-(1170,670)。可见 Read Only、Workspace Write（勾选）、Full access 三个选项、当前 Workspace Write 触发器与 Controlled Test Model 名称。
 - 02-readonly-selected.png：800×175。来源选择 Read Only 后的新会话界面；裁切 (460,490)-(1260,665)。可见工作区 demo-workspace、Standard mode、空输入区、Read Only 权限触发器与 Controlled Test Model；任务尚未发送。
 - 03-approval.png：820×910。来源 Chat 审批卡；裁切 (310,180)-(1130,1090)。可见四个 Read 行、基线 Bash 的 exit code 1、被拒绝的 Edit 行、申请升权文字、申请升权后的 Edit 行与 Waiting for approval 卡片、Reject/Allow once。被拒工具结果的完整沙箱说明不在 Chat 裁切内，见上。

@@ -17,7 +17,7 @@
 
 ### 标题
 
-社区教程资源：DeepSeek Harness 101（30 篇中文图文教程，非官方）
+社区教程资源：DeepSeek Harness 101（31 篇中文图文教程，非官方）
 
 ### 正文
 
@@ -29,7 +29,7 @@
 
 在线教程：https://java2coffee.github.io/deepseek-harness-101/
 
-内容包含 6 个模块、30 篇教程：
+内容包含 6 个模块、31 篇教程：
 
 - 快速入门：认识 DSH、安装、桌面版使用、模型配置与 Python SDK；
 - 核心功能：文件工具、Bash、计划/Goal、Subagent、Agent Teams、MCP、Schedule；
@@ -46,7 +46,7 @@
 
 ### 短版
 
-> 分享一套非官方的 DeepSeek Harness 中文图文教程：6 个模块、30 篇文章，覆盖安装、模型配置、Python SDK、核心功能、插件、Skills、MCP、项目实战、源码架构与最佳实践。项目记录了各章验证环境和未验证范围，适合中文开发者查阅：https://java2coffee.github.io/deepseek-harness-101/
+> 分享一套非官方的 DeepSeek Harness 中文图文教程：6 个模块、31 篇文章，覆盖安装、模型配置、Python SDK、核心功能、插件、Skills、MCP、项目实战、源码架构与最佳实践。项目记录了各章验证环境和未验证范围，适合中文开发者查阅：https://java2coffee.github.io/deepseek-harness-101/
 
 ## 2. Awesome DeepSeek Harness PR 文案
 
@@ -76,7 +76,7 @@
 ### 建议条目（README.zh.md）
 
 ```markdown
-| [java2coffee/deepseek-harness-101](https://github.com/java2coffee/deepseek-harness-101) | 30 篇中文图文教程，覆盖 DSH 安装、工具、Skills、MCP、插件、项目实战、架构与最佳实践 | 1 |
+| [java2coffee/deepseek-harness-101](https://github.com/java2coffee/deepseek-harness-101) | 31 篇中文图文教程，覆盖 DSH 安装、工具、Skills、MCP、插件、项目实战、架构与最佳实践 | 1 |
 ```
 
 提交前以仓库最新格式与当前星数为准。项目没有 `dsh-plugin` 主题，因为它是教程而不是插件；不要为了进入列表而添加不相关标签。
@@ -89,7 +89,7 @@
 
 ### Issue 标题
 
-建议收录教程资源：DeepSeek Harness 101（30 篇中文图文教程）
+建议收录教程资源：DeepSeek Harness 101（31 篇中文图文教程）
 
 ### Issue 正文
 
@@ -99,13 +99,13 @@
 
 https://github.com/java2coffee/deepseek-harness-101
 
-它包含 6 个模块、30 篇中文图文教程，覆盖安装、模型配置、Python SDK、文件工具、Bash、Subagent、Agent Teams、Skills、MCP、插件、项目实战、Cordis 插件树、Agent Loop、工具流水线、会话日志与最佳实践。
+它包含 6 个模块、31 篇中文图文教程，覆盖安装、模型配置、Python SDK、文件工具、Bash、Subagent、Agent Teams、Skills、MCP、插件、项目实战、Cordis 插件树、Agent Loop、工具流水线、会话日志与最佳实践。
 
 建议在“分析教程”表中补充一行：
 
 | 教程 | 形式 | 内容 |
 | --- | --- | --- |
-| [DeepSeek Harness 101](https://github.com/java2coffee/deepseek-harness-101) | 中文图文教程 | 30 篇，覆盖安装配置、核心功能、插件/Skills/MCP、项目实战、源码架构与最佳实践 |
+| [DeepSeek Harness 101](https://github.com/java2coffee/deepseek-harness-101) | 中文图文教程 | 31 篇，覆盖安装配置、核心功能、插件/Skills/MCP、项目实战、源码架构与最佳实践 |
 
 项目采用 MIT License；不属于官方项目，也不含付费内容。如果不符合收录标准，忽略即可，谢谢。
 
@@ -129,7 +129,7 @@ https://github.com/java2coffee/deepseek-harness-101
 
 ### PR 正文建议
 
-- 项目是免费的中文图文教程，6 个模块、30 篇；
+- 项目是免费的中文图文教程，6 个模块、31 篇；
 - 非官方社区项目；
 - 项目采用 MIT License；
 - 已确认 AI 分类中没有同一项目；

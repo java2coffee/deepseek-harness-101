@@ -32,7 +32,7 @@ DSH-102 说明了如何安装桌面版；本章继续完成“第一次真正用
 
 下面这张图汇总桌面版的定位与六类能力，可与下方的能力表对照阅读。
 
-![DeepSeek Harness 桌面版能力概览](imges/java2coffee-dsh-desktop-scaneiro.png)
+![DeepSeek Harness 桌面版能力概览](images/java2coffee-dsh-desktop-scaneiro.png)
 
 *图 0：DeepSeek Harness 桌面版能力概览。该图汇总桌面版的定位与文件处理、编程开发、工作区管理、插件、自动化任务、执行轨迹六类能力；它是能力概览图，不是实机界面截图。具体可用范围取决于安装版本、Profile 与已启用插件。*
 
@@ -65,11 +65,11 @@ DSH-102 说明了如何安装桌面版；本章继续完成“第一次真正用
 
 打开 [DeepSeek Harness 官网](https://www.deepseek.com/harness/)，在下载入口选择与系统匹配的安装包。macOS 使用 Apple 芯片版本，下载 DMG 后把应用拖入“应用程序”；Windows 使用 64 位安装程序，按安装向导完成。
 
-![DeepSeek Harness 官网的桌面版下载入口](imges/desktop-download-entry.png)
+![DeepSeek Harness 官网的桌面版下载入口](images/desktop-download-entry.png)
 
 *图 1：官网的桌面版下载入口会根据当前系统给出推荐，并列出其他系统选项。下载链接与系统要求会随官网更新。*
 
-![macOS 安装窗口：将 DeepSeek Harness 拖入 Applications 文件夹](imges/desktop-install-packages.png)
+![macOS 安装窗口：将 DeepSeek Harness 拖入 Applications 文件夹](images/desktop-install-packages.png)
 
 *图 2：macOS 安装窗口把应用图标与 Applications 文件夹并排显示，拖入后即可从应用程序或启动台打开。*
 
@@ -89,11 +89,11 @@ DSH-102 说明了如何安装桌面版；本章继续完成“第一次真正用
 
 DSH 的一个核心设计是“一切皆插件”。点击左侧“插件”可以查看并管理当前提供的扩展：官方插件提供产品自带或官方维护的能力；社区插件来自第三方，安装前需要自行评估来源和权限；插件管理用于检查已安装扩展、启用状态和重启提示。当前版本是否展示某个分类、是否提供“发现”页签，取决于已安装的组合包和插件索引。
 
-![插件页中的内置插件与实验性插件](imges/desktop-plugins.jpg)
+![插件页中的内置插件与实验性插件](images/desktop-plugins.jpg)
 
 *图 3：桌面版的插件管理页。上半部分是内置插件配置，下半部分是实验性插件与开关；插件列表、分类和可用操作会随版本变化。*
 
-![插件页中的官方插件列表](imges/desktop-plugin-creator.png)
+![插件页中的官方插件列表](images/desktop-plugin-creator.png)
 
 *图 4：插件页的“官方”分组示例，条目右侧显示启用开关。截图展示的是官方插件列表，不是创造模式界面；该图也不代表已经安装或运行了某个第三方插件。*
 
@@ -148,7 +148,7 @@ task,minutes,done
 | 模型 | 指定执行任务的模型 | 按应用内当前可用模型列表选择 |
 | 自定义端点 | 连接兼容的模型接口 | 仅在了解兼容性和数据安全要求时配置 |
 
-![模型设置页：DeepSeek 账号、DeepSeek（API 方式）卡片与其他提供方](imges/desktop-model-settings.jpg)
+![模型设置页：DeepSeek 账号、DeepSeek（API 方式）卡片与其他提供方](images/desktop-model-settings.jpg)
 
 *图 5：模型设置页把 DeepSeek 账号、DeepSeek（API 方式）和其他模型提供方分开展示。实际可用的模型列表取决于提供方与凭据状态。*
 
@@ -158,7 +158,7 @@ task,minutes,done
 
 在侧栏工作区标题旁点击添加按钮，用系统文件夹选择器选中 `desktop-demo`。也可以在新会话的输入区上方打开工作区菜单，选择“添加工作区…”。添加成功后，还要确认**当前会话**的工作区已经切换为 `desktop-demo`；屏幕底部的输入区会显示当前工作区名称。
 
-![新会话工作区菜单中选中 desktop-demo](imges/desktop-workspace-select.jpg)
+![新会话工作区菜单中选中 desktop-demo](images/desktop-workspace-select.jpg)
 
 *图 6：输入区上方的工作区菜单中已选中 desktop-demo。此图只截取菜单上部，用于说明当前工作区的选择位置；实际工作区名称以本机为准。*
 
@@ -182,7 +182,7 @@ Agent 预设选择“标准模式”。添加工作区后还要在输入区底�
 - **工作区内修改**：允许在当前工作区内修改，适合生成或编辑文件。
 - **完全权限**：权限更大，只在明确了解任务和命令范围时使用。
 
-![访问模式菜单：仅可查看、工作区内修改、完全权限](imges/desktop-access-modes.jpg)
+![访问模式菜单：仅可查看、工作区内修改、完全权限](images/desktop-access-modes.jpg)
 
 *图 7：访问模式菜单。Agent 预设与访问模式是两套独立设置；只读任务应先选“仅可查看”，不要用提示词代替权限设置。*
 
@@ -196,7 +196,7 @@ Agent 预设选择“标准模式”。添加工作区后还要在输入区底�
 列出实际读取的文件，不修改或删除任何文件。
 ```
 
-![只读任务的结果：任务总数 10、已完成 8、计划总分钟数 400](imges/desktop-read-result.jpg)
+![只读任务的结果：任务总数 10、已完成 8、计划总分钟数 400](images/desktop-read-result.jpg)
 
 *图 8：同一工作区中的只读统计结果。界面显示任务总数 10 项、已完成 8 项、未完成 2 项，计划总时长 400 分钟；已完成任务合计 290 分钟，未完成任务合计 110 分钟，并列出实际读取的 README.md 与 tasks.csv。未完成的两项是“创建与使用 Skills”和“自动化任务与执行轨迹分析”。*
 
@@ -214,7 +214,7 @@ Agent 预设选择“标准模式”。添加工作区后还要在输入区底�
 完成后检查文件是否存在，说明如何预览。
 ```
 
-![生成网页后的结果与预览说明](imges/desktop-write-result.jpg)
+![生成网页后的结果与预览说明](images/desktop-write-result.jpg)
 
 *图 9：生成任务完成后的对话。界面报告 index.html 已存在，README.md 与 tasks.csv 的 SHA-256 校验值未变化，并核对内嵌数据为 10 项任务、8 项已完成、总计 400 分钟，同时给出预览说明。*
 
@@ -226,7 +226,7 @@ Agent 预设选择“标准模式”。添加工作区后还要在输入区底�
 
 从工作区打开 index.html，检查标题、任务列表、计划分钟数和勾选功能。示例页面的初始状态为 10 项任务、8 项已完成，完成进度按任务数为 80%（8 / 10 项），累计已完成 290 / 400 分钟。
 
-![生成的 DeepSeek Harness 学习计划网页，初始完成度为 80%](imges/desktop-web-preview.jpg)
+![生成的 DeepSeek Harness 学习计划网页，初始完成度为 80%](images/desktop-web-preview.jpg)
 
 *图 10：生成的静态网页在浏览器中的初始状态。页面展示 10 项任务、计划 400 分钟、初始已完成 8 项；完成进度按任务数为 80%（8 / 10 项），累计已完成 290 / 400 分钟。*
 

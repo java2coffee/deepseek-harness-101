@@ -23,7 +23,7 @@ LINK_RE = re.compile(r"(!?)\[([^\]\n]*)\]\(([^)\n]+)\)")
 MODULE_HEADING_RE = re.compile(r"^### (模块[一二三四五六]：.+)（\d+ 篇）$", re.MULTILINE)
 
 CONFIG_YML = """title: DeepSeek Harness 101
-description: 面向中文开发者的 DeepSeek Harness 零基础保姆级教程，包含六个模块、30 篇中文图文教程。
+description: 面向中文开发者的 DeepSeek Harness 零基础保姆级教程，包含六个模块、31 篇中文图文教程。
 url: https://java2coffee.github.io
 baseurl: /deepseek-harness-101
 lang: zh-CN
@@ -338,7 +338,7 @@ def map_target(target: str, source_rel: str, page_dir: str, *, is_image: bool) -
             site_path = resolved
     elif resolved.startswith("docs/evidence/") and not is_dir_target and resolved.endswith(".txt"):
         site_path = resolved[len("docs/"):]
-    elif resolved.startswith("chapters/") and "/imges/" in resolved and not is_dir_target:
+    elif resolved.startswith("chapters/") and "/images/" in resolved and not is_dir_target:
         site_path = resolved
     else:
         chapter_match = re.fullmatch(r"chapters/([^/]+)/([^/]+)/README\.md", resolved)
@@ -473,13 +473,13 @@ def build() -> None:
     shutil.copytree(root / "assets", docs / "assets", dirs_exist_ok=True)
     for row in rows:
         chapter = root / row["path"]
-        source_images = chapter / "imges"
+        source_images = chapter / "images"
         if source_images.is_dir():
-            shutil.copytree(source_images, docs / row["path"] / "imges", dirs_exist_ok=True)
+            shutil.copytree(source_images, docs / row["path"] / "images", dirs_exist_ok=True)
 
     # Home page.
     home_title = "DeepSeek Harness 零基础保姆级教程"
-    home_description = "面向中文开发者的 DeepSeek Harness 零基础保姆级教程，包含六个模块、30 篇中文图文教程。"
+    home_description = "面向中文开发者的 DeepSeek Harness 零基础保姆级教程，包含六个模块、31 篇中文图文教程。"
     home_content = rewrite_links(readme, "README.md", "")
     write_page(docs / "index.md", front_matter(home_title, home_description, "page") + home_content)
 
@@ -487,7 +487,7 @@ def build() -> None:
     catalog_lines = [
         "# 完整章节目录",
         "",
-        "本教程共六个模块、30 篇文章。章节正文与图片来自项目的 `chapters/` 目录。",
+        "本教程共六个模块、31 篇文章。章节正文与图片来自项目的 `chapters/` 目录。",
         "",
     ]
     for module in nav:
@@ -501,7 +501,7 @@ def build() -> None:
         catalog_lines.append("")
     write_page(
         docs / "chapters" / "index.md",
-        front_matter("完整章节目录", "DeepSeek Harness 101 的六个模块、30 篇教程目录。", "page")
+        front_matter("完整章节目录", "DeepSeek Harness 101 的六个模块、31 篇教程目录。", "page")
         + "\n".join(catalog_lines),
     )
 

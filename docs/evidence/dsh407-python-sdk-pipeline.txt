@@ -1,0 +1,53 @@
+DSH-407 用 Python SDK 接入自动化流水线：隔离实测记录
+核验日期：2026-12-29
+官方基线：DSH 0.4.0-rc.1，标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+实际 SDK：PyPI 最新 deepseek-harness-sdk 0.3.0rc2（requires-python >=3.10）与 deepseek-harness-runtime-bin 0.3.0rc2；随附 dsh --version 输出 0.3.0-rc.2
+环境：macOS 27.3.1 arm64；Python 3.12 虚拟环境；Google Chrome 159.0.8154.113（仅用于查看会话）；隔离 DSH_HOME、HOME、/tmp 一次性工作区；本机回环脚本化端点 127.0.0.1:8804
+
+官方包名与接口核对
+- 官方 Python SDK 入门（0.4.0-rc.1）的安装命令是 python -m pip install deepseek-harness-sdk；公共代码导入 from deepseek_harness import DeepSeekHarness。
+- 2026-12-29 查询 PyPI JSON：deepseek-harness-sdk 的最新版本为 0.3.0rc2，列出 0.0.0.dev0 至 0.3.0rc2 的发布；deepseek-harness-runtime-bin 最新同为 0.3.0rc2，提供 macOS arm64/x86_64、Linux aarch64/x86_64 与 Windows amd64 wheel。0.3.0rc2 与官方 0.4.0-rc.1 文档存在版本差。
+- 安装后的 deepseek_harness 导出 DeepSeekHarness、DeepSeekHarnessConfig、HarnessClient、HarnessConfig、RunResult、SdkProtocolError 等。DeepSeekHarness.__init__ 接受 DeepSeekHarnessConfig 或关键字参数；run(input, *, session_id=None, on_notification=None, time_zone=None) 返回 RunResult。
+- 实际命令行：python3.12 -m venv /tmp/dsh406-venv；pip install deepseek-harness-sdk；pip list 显示 deepseek-harness-sdk 0.3.0rc2 与 deepseek-harness-runtime-bin 0.3.0rc2；/tmp/dsh406-venv/bin/dsh --version 输出 0.3.0-rc.2。
+- 官方 0.4.0-rc.1 文档要求 Python 3.10+、Git、Linux x64/arm64、macOS 14+ arm64 或 Windows x64；本次只验证 macOS arm64 与 Python 3.12。
+
+隔离方式
+- 从未读取或使用本机 ~/.dsh profile；SDK 收到显式 dsh_home=/tmp/dsh406-run3/dsh-home（独立 HOME），拒绝使用 ~/.dsh 的路径规则由示例 run_pipeline.py 检查。
+- 示例夹具复制到 TMPDIR 下的全新 ledger-demo 目录；仓库中的示例目录未修改。临时 DSH_HOME 只包含生成的 profiles/sdk-minimal 与 sessions 等隔离数据。
+- 凭据使用占位值 DEEPSEEK_API_KEY=test-placeholder，仅通过环境变量传给子进程；未写入报告或日志。未使用真实 DeepSeek 端点。
+
+模型与测试夹具的边界
+- 本轮没有真实模型凭据。未验证真实模型推理；验证使用本机回环上的脚本化端点，按 DeepSeek runtime 实际发出的 POST /v1/messages（Anthropic Messages 风格 SSE）实现，只返回预设文本与 bash 工具调用。
+- 模型不执行推理；assistant 文字为脚本。bash 命令、ledger.py 的真实修改、unittest 的执行、会话持久化与 Web UI 渲染均由 DSH 实际处理。界面显示 Usage 0 tok，原因是测试端点未返回真实用量。
+- 模型发出的 bash 命令为：python3 -m unittest -q（初始失败）；python3 - <<'PY' ... 将 ledger.py 的 parse_amount 补上 .replace(",", "") ... PY；python3 -m unittest -q; echo exit=$?（通过）。
+
+实际运行
+- 运行示例流水线（使用受控端点，model=controlled-test-model，session-id sdk-pipeline-003）：finish_reason=completed，elapsed_seconds=3.889，host_test_exit_code=0，report=/tmp/dsh406-run3/pipeline-report.json。
+- 最终响应：已完成：初始 unittest 运行报告 FAILED (errors=2)，原因都是 parse_amount 没有去掉千位分隔符；只修改了 ledger.py 中 parse_amount 的实现，加入移除逗号的步骤；重新运行 python3 -m unittest -q 后测试全部通过并打印 exit=0，测试文件未改动。受控测试模型以脚本发出命令，命令、文件修改与测试由 DSH 运行时真实执行。
+- 宿主机独立测试输出：Ran 3 tests in 0.000s / OK；报告字段 finish_reason=completed、sdk_version=0.3.0rc2、profile=sdk-minimal、provider=deepseek-official、model=controlled-test-model、session_id=sdk-pipeline-003、elapsed_seconds=3.889、host_test_exit_code=0。
+- acceptance.py 在宿主机重新运行测试并比较哈希：ok=true、test_exit_code=0、test_output=“Ran 3 tests ... OK”、test_file_unchanged=true、implementation_changed=true。
+- 示例目录的离线验收测试 python -m unittest test_pipeline -v 为 3 项通过；夹具初始运行 python3 -m unittest -q 报告 FAILED (errors=2)。SDK 运行后只有 ledger.py 与夹具不同：parse_amount 的返回从 Decimal(text.replace("$", "").strip()) 变为 Decimal(text.replace("$", "").replace(",", "").strip())。
+- 受控端点日志显示 3 次模型请求，tools 为 bash、read_image；工具结果分别出现 FAILED (errors=2)、patched ledger.py 与 Ran 3 tests ... OK exit=0。请求日志在内部 step30-validation/requests.jsonl。
+
+协议与版本发现（真实失败）
+- 实际安装的 0.3.0rc2 runtime 请求 POST /v1/messages，并带 stream=true、thinking、output_config、tools[].input_schema 等字段；只实现 /v1/chat/completions 的测试端点返回 HTTP 404，SDK 侧 finish_reason=error、final_response 为空。改用 Messages 风格脚本端点后才得到 completed。官方 0.4.0-rc.1 文档只写 DeepSeek 兼容端点；版本差异需要接入时核对。
+- 官方 0.4.0-rc.1 的 sdk-minimal 参考写“danger-full-access 策略允许 shell 修改进程可访问的任何路径”。本次 0.3.0rc2 的原始 SDK 会话（未在 Web 打开，如 run2 与 run3 的 turn/end 之前事件）没有 permission/preset、sandbox/mode 或 approval/policy 事件，无法用它确认 SDK 运行时的权限。后来在 0.4.0-rc.1 Web profile 中打开 run3 会话时（turn/end 的 seq 27 之后，约 10 分钟后的 time），查看器追加了 session/end-seed 及 permission/preset=workspace-write、sandbox/mode=workspace-write、approval/policy=ask 事件，Web 页脚显示 Workspace Write。这些事件属于 Web 查看器的 Standard mode，不是 SDK 原始运行的证据。不能据此假定 SDK 侧只读或可写；两端均要求使用一次性工作区/容器。
+
+会话日志与 Web 打开
+- SDK 会话文件位于 <dsh_home>/sessions/<工作区编码>/sdk-pipeline-003/session.v4.jsonl，未压缩；含 3 条 tool/call、3 条 tool/result、turn/end completed。sdk-minimal profile 位于 <dsh_home>/profiles/sdk-minimal。
+- 直接使用 0.4.0-rc.1 Web profile 指向同一 DSH_HOME 时，启动日志报：session artifact ".../session.v4.jsonl" uses .jsonl, but this backend is configured for compression "zstd"; use a separate root or select the matching compression mode。workspace 服务未激活，Web 侧无会话。随 SDK 附带的 0.3.0-rc.2 运行时自带的 web profile 也采用 zstd，产生同类错误。
+- 在隔离环境以 --patch 覆盖 session-persistence-jsonl：root 指向同一 sessions 目录，compression: none；启动 0.4.0-rc.1 Web profile 后，可在隔离 ledger-demo 工作区下看到 SDK 会话。首次打开前侧栏显示 Untitled，点击后显示标题“运行 python3 -m unittest -q”；会话显示 1 turns 4 steps、用户提示、三条助手说明、最终响应与 Usage 0 tok。
+- Trajectory 中三次 bash 调用的摘要可见：初始 unittest（结果含 ERROR: test_sign_and_spacing 等回溯）、修改 ledger.py 的 heredoc（patched ledger.py）、重跑 unittest（Ran 3 tests in 0.000s OK exit=0）。第一次工具详情显示 Payload、Result、Schema 与 Timing 455 ms。
+
+公开证据与图片
+- 均为真实 DSH Web UI 局部裁切，视口 1440x1100；查看会话时使用上述 compression: none 的只读启动 patch：
+  images/01-sdk-session-chat.png（840x520）：SDK 会话标题、用户提示、助手说明、最终响应与 Usage 0 tok。
+  images/02-sdk-trajectory.png（1000x417）：三次 bash 调用与结果摘要；1 turns 4 steps 计数位于页面底部输入区，未包含在该裁切，见会话统计。
+  images/03-sdk-bash-tool-detail.png（1000x435）：bash Payload、初始失败 Result、Schema 与 Timing。
+- 图片均为真实界面裁切后等比缩放至宽度不超过 1000px，PNG 无附加元数据；未拼接、未重绘。裁切盒与来源见内部 step30-validation/README.md。
+
+未验证
+- 真实 DeepSeek 端点与真实凭据、真实模型修复质量、Python 3.10/3.11、Linux/Windows、Git 安装与 editable 安装、最新 SDK 与官方 0.4.0-rc.1 的匹配套件、Team 与 str_replace_editor 补丁、图片输入、审批交互、/goal、/plan、/compact 等命令入口、长时间/并发会话、自动压缩、越出工作区写入与网络访问、0.3.0rc2 的 sdk-minimal 限制是否与 0.4.0-rc.1 文档一致（原始会话无权限事件）。
+- 本次 Web 截图由 0.4.0-rc.1 主程序读取 0.3.0rc2 SDK 写入的未压缩会话，必须使用 compression: none 覆盖；不是标准 sdk-minimal profile 的 UI，也没有修改真实 profile 或仓库夹具。
+
+参考：docs/user/guide/python-sdk.zh.md、python/sdk/README.zh.md、python/sdk/examples/minimal.py、packages/bundle/sdk-minimal/README.zh.md、docs/architecture.zh.md（均对应上述 commit）。

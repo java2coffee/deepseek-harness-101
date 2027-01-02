@@ -67,15 +67,15 @@ assistant 消息中的每个 `tool-call` 块会进入工具批次。按官方流
 
 ## 技术图表
 
-![Agent 生命周期的输入与轮次开启](imges/01-turn-lifecycle-sequence.png)
+![Agent 生命周期的输入与轮次开启](images/01-turn-lifecycle-sequence.png)
 
 *图 1：读取 `agent-lifecycle.zh.md` 第 20–27 行的工具详情。可见时序源中的 `followup(content)`、两次 `agent/inbox` 通知、`agent/status` running、`turn/start`，以及“领取待处理的 next-step 输入与一条排队提示词”的注释；后续时序在工具结果窗口之外。截图来自脚本化受控测试模型会话，不执行推理；assistant 文字为脚本，`Usage 0 tok` 不代表真实 token 消耗。*
 
-![一个 Turn 的四个 Step](imges/02-trajectory-four-steps.png)
+![一个 Turn 的四个 Step](images/02-trajectory-four-steps.png)
 
 *图 2：隔离会话的 Trajectory 视图（裁切）。可见 1 个 Turn 下依次为 3 次 `read` 工具调用（`agent-lifecycle.zh.md`、`agent.ts` offset=340 与 offset=630）与最后一行脚本文本；步骤边界与事件序号由会话日志核对。截图来自脚本化受控测试模型会话，不执行推理；assistant 文字为脚本，`Usage 0 tok` 不代表真实 token 消耗。*
 
-![agent/request 与 request 准备](imges/03-request-prep.png)
+![agent/request 与 request 准备](images/03-request-prep.png)
 
 *图 3：读取 `agent.ts` 第 630–635 行的工具详情。可见 `agent/request` waterfall 从 `seedConfig` 取候选控制参数并发起调用；后续的提供方/模型/推理强度校验、`prepareCall()` 与 `request/header` 记录在图外。截图来自脚本化受控测试模型会话，不执行推理；assistant 文字为脚本，`Usage 0 tok` 不代表真实 token 消耗。*
 

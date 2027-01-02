@@ -102,15 +102,15 @@ Subagent 运行时按 provider 管理委派；本地 spawn/fork 子代理保留�
 
 ## 技术图表
 
-![Subagent 结果与成员面板](imges/01-subagent-result.png)
+![Subagent 结果与成员面板](images/01-subagent-result.png)
 
 *图 1：真实父会话局部。父级先说明委派，随后收到 reviewer 的完成通知；Session panel 显示 Subagents 1 与成员“核对测试覆盖”。子代理返回的是脚本化结论，没有调用文件工具。*
 
-![模型菜单中的 Team 开关](imges/02-enable-agent-teams.png)
+![模型菜单中的 Team 开关](images/02-enable-agent-teams.png)
 
 *图 2：模型菜单二级面板，Enable agent teamwork 开关处于 On；该面板同时说明共享任务板的作用与更高的 token 成本。开关前后的 aria-checked 记录见公开证据。*
 
-![Team 共享任务板](imges/03-shared-task-board.png)
+![Team 共享任务板](images/03-shared-task-board.png)
 
 *图 3：Team 模式下的真实会话。Session panel 的 Shared tasks 分栏列出两个任务；会话文字说明第一个任务已 claim 为 in_progress、第二个仍为 pending。Team 模型按钮标记与 task-1 revision=2、owner=lead 的工具结果见 [公开证据](../../../docs/evidence/dsh204-subagents-and-teams.txt)。*
 

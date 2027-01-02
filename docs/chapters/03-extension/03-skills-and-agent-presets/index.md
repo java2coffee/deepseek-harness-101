@@ -110,15 +110,15 @@ Skill 注册表按 scope 分层，提供方在 `apply` 时同步注册，`list()
 
 ## 技术图表
 
-![skill 工具详情显示项目 Skill 正文与资源基目录](imges/01-skill-tool-detail.png)
+![skill 工具详情显示项目 Skill 正文与资源基目录](images/01-skill-tool-detail.png)
 
 *图 1：TOOL 详情中 `skill` 的 Payload 为 `name: "release-note-helper"`，Result 含 `<skill_content>`、`<skill_resources>`，资源基目录为 `/private/tmp/dsh303-skill-ui/demo-workspace/.dsh/skills/release-note-helper`，并显示指令正文。assistant 文字由受控测试模型脚本产生，工具读取由 DSH 完成。*
 
-![Agent 预设设置中的内置预设与默认项](imges/02-agent-preset-default.png)
+![Agent 预设设置中的内置预设与默认项](images/02-agent-preset-default.png)
 
 *图 2：`Settings → Agent presets` 的内置预设列表。左侧默认卡片标题被界面省略为 `Standa...`，带 `New task default` 标记和 `standard` id；另有 Chat mode、PTC mode、Minimal mode、Creator mode。界面为英文。*
 
-![自定义分组中的 Release Notes 预设](imges/03-custom-agent-preset.png)
+![自定义分组中的 Release Notes 预设](images/03-custom-agent-preset.png)
 
 *图 3：设置页滚动到 Custom 分组后显示 `Release Notes` 卡片，带 `Custom` 标记，id 为 `release`，描述说明这是没有子插件的最小预设。该卡片来自本次 `--patch` overlay 注册，未保存到 Profile。*
 

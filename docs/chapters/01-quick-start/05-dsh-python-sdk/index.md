@@ -25,7 +25,7 @@ Web UI 适合在浏览器里查看和交互；当你想在 Python 程序里调�
 
 ## 核心内容
 
-![DeepSeek Harness Python SDK](imges/java2coffee-dsh-python-sdk.png)
+![DeepSeek Harness Python SDK](images/java2coffee-dsh-python-sdk.png)
 
 
 ### Python SDK 解决什么问题
@@ -75,15 +75,15 @@ SDK 安装后自带一份匹配版本的运行时，普通 SDK 运行不需要�
 
 ## 技术图表
 
-![DeepSeek Harness Python SDK 能力与调用流程概览](imges/java2coffee-dsh-python-sdk.png)
+![DeepSeek Harness Python SDK 能力与调用流程概览](images/java2coffee-dsh-python-sdk.png)
 
 *图 0：DSH Python SDK 的能力与调用流程概览。图中的“返回结果”同时列出 `final_response` 与会话日志：`final_response` 是 `run()` 的返回值，会话日志则写入 `<dsh_home>/sessions`，不是返回值的一部分；Windows 上的持久 shell 为 `pwsh`。*
 
-![仓库文件树中的 minimal.py 示例](imges/python-sdk-minimal-example.png)
+![仓库文件树中的 minimal.py 示例](images/python-sdk-minimal-example.png)
 
 *图 1：仓库文件树中的 `minimal.py` 示例入口。图中的 `examples/jsonrpc-agent` 目录来自较早版本；本章命令使用当前路径 `python/sdk/examples/minimal.py`。*
 
-![Python SDK 调用流程](imges/python-sdk-flow.png)
+![Python SDK 调用流程](images/python-sdk-flow.png)
 
 *图 2：Python SDK 调用流程（`sdk-minimal` profile）。图中 `h.run(task, session_id)` 为流程示意，实际 `session_id` 是仅关键字参数，应写作 `h.run(task, session_id=...)`；`working_directory` 工具也已在官方 v0.2.2-rc.3 升级指南中标记移除，当前版本由用户上下文提供工作目录，以正文表格为准。*
 
@@ -271,7 +271,7 @@ Linux／macOS 上的持久 `bash`（Windows 为 `pwsh`）与 `read_image`；`str
 
 ### 任何 OpenAI 兼容端点都可以直接使用吗？
 
-不一定。SDK 需要 DeepSeek 兼容的端点与凭据，接入前要确认代理支持所安装运行时使用的请求协议。项目中的 [DSH-406](../../04-projects/06-python-sdk-pipeline/) 实际安装的 SDK 版本向 `/v1/messages` 发请求，只实现 OpenAI Chat Completions 的本地网关返回了 404。
+不一定。SDK 需要 DeepSeek 兼容的端点与凭据，接入前要确认代理支持所安装运行时使用的请求协议。项目中的 [DSH-407](../../04-projects/07-python-sdk-pipeline/) 实际安装的 SDK 版本向 `/v1/messages` 发请求，只实现 OpenAI Chat Completions 的本地网关返回了 404。
 
 ## 本章小结
 
@@ -283,4 +283,4 @@ Linux／macOS 上的持久 `bash`（Windows 为 `pwsh`）与 `read_image`；`str
 
 ## 章节导航
 
-[← 上一篇](../04-configure-models/) ｜ [返回目录](../../../) ｜ [下一篇 →](../../02-core/01-files-and-code-context/)
+[← 上一篇](../04-configure-models/) ｜ [返回目录](../../../) ｜ [下一篇 →](../../02-core/01-plugins-and-verification/)

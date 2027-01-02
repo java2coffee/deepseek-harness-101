@@ -117,11 +117,11 @@ dsh --profile web --patch dsh-mcp.patch.yml --no-open --port 8802
 
 ## 技术图表
 
-![MCP 写入工具详情](imges/01-mcp-write-tool.png)
+![MCP 写入工具详情](images/01-mcp-write-tool.png)
 
 *图 1：真实 DSH 会话 A 的工具详情。可见模型请求、`mcp__dshecho__remember` 的输入和输出 `Stored validation-drink=oolong-304a`。assistant 文字是脚本化测试模型的预设回复，不是真实推理结果。*
 
-![MCP 召回工具详情](imges/02-mcp-recall-tool.png)
+![MCP 召回工具详情](images/02-mcp-recall-tool.png)
 
 *图 2：新建会话 B 后对同一键调用 `mcp__dshecho__recall`，输出 `Recalled validation-drink=oolong-304a`。这张 820×575 的裁切只包含会话 B 的对话与工具结果，不包含侧栏；会话 A 的写入、会话 B 的召回与同一 Host 内的隔离存储见正文和公开证据。*
 

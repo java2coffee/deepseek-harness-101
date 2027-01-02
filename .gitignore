@@ -60,4 +60,4 @@ playwright-report/
 /SOURCES.md
 /VERSION.md
 
-# 注意：章节的 imges/ 目录属于教程交付物，必须纳入版本管理，不得忽略。
+# 注意：章节的 images/ 目录属于教程交付物，必须纳入版本管理，不得忽略。

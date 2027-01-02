@@ -71,8 +71,8 @@ Web 会话（已验证）
 - packages/core/agent-loop/src/agent.ts：turn() 约 329/353/380/415 行，agent/request 约 633–648 行，buildRequest() 约 666 行起。
 - packages/core/agent-loop/README.zh.md：一个步骤做什么、请求 header 与适配器默认值、轮次与步骤流程、失败与取消。
 - docs/tool-execution-pipeline.zh.md：tool/call 与 tool/result 的位置。
-- 图片：chapters/05-architecture/02-agent-loop-turn/imges/01-turn-lifecycle-sequence.png、02-trajectory-four-steps.png、03-request-prep.png。
+- 图片：chapters/05-architecture/02-agent-loop-turn/images/01-turn-lifecycle-sequence.png、02-trajectory-four-steps.png、03-request-prep.png。
 
 测试结果
 - 本文不设独立 examples，也没有单元测试；验证对象为配置导出、官方文档/源码摘录、真实 read 工具详情与会话日志。
-- 2026-12-29 对本章运行 scripts/check_chapters.py 时未出现本章错误；同次及最终全仓检查的失败项来自其他并行生产章节，不计入本文结论。图片检查由章节 imges/ 内 PNG 的尺寸、元数据与引用核对完成。
+- 2026-12-29 对本章运行 scripts/check_chapters.py 时未出现本章错误；同次及最终全仓检查的失败项来自其他并行生产章节，不计入本文结论。图片检查由章节 images/ 内 PNG 的尺寸、元数据与引用核对完成。

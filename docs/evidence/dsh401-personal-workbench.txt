@@ -1,0 +1,134 @@
+DSH-401 实测记录：打造你的专属 DeepSeek Harness 工作台
+====================================================
+
+核验日期：2027-01-01
+DSH：@deepseek-ai/dsh 0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Chrome 159.0.8154.113；DSH Web UI 英文界面
+
+一、隔离与边界
+
+- 使用全新 DSH_HOME、DSH_AGENTS_HOME、HOME、Documents 与测试工作区；启动时关闭遥测。
+- Profile 为 web；插件由 DSH CLI 安装到隔离的 DSH_HOME/profiles/web，不使用读者或维护者的真实 Profile。
+- 插件版本：dshmarket 1.89.4、dsh-better-sidebar 0.37.0、dsh-context 0.103.0。
+- 三个插件通过 CLI 安装；Plugins → Add plugin 对话框已打开核对，但未在界面中点击 Install 完成安装。
+- 模型侧使用 127.0.0.1:8805 的脚本化受控测试模型（controlled-test-model），不执行推理，没有真实 API 密钥。
+- 受控端点不返回 usage，因此界面中的计费 Token 为 0、费用为 —；这不表示上下文为空，也不是真实模型费用。
+- 页面访问 token 未写入本记录；截图来自隔离环境，已裁切掉浏览器地址栏与无关侧栏。
+- 2027-01-01 修订：章节操作步骤按 DSH Desktop 入口书写；桌面版安装路径按三个插件的官方桌面版说明与 DSH-103 核对，未在 DSH Desktop 中重新执行安装与截图。
+
+二、插件安装
+
+命令（在隔离环境执行）：
+
+  dsh plugin --profile web add dshmarket@1.89.4 dsh-better-sidebar@0.37.0 dsh-context@0.103.0
+
+结果摘要：
+
+  dependencies:
+  + dsh-better-sidebar 0.37.0
+  + dsh-context 0.103.0
+  + dshmarket 1.89.4
+  Done in 1m 18.2s using pnpm v10.27.0
+
+命令退出码 0。pnpm 输出包含若干 DSH 宿主包的 peer 依赖未安装提示；启动 DSH
+0.4.0-rc.1 后三个插件均加载，未手工向 Profile 安装 DSH 宿主包。
+
+启动后界面核对：
+
+- Plugins → My plugins：Installed 中可见 Better Sidebar、Context (dsh-context)、dshmarket。
+- 左侧出现 Plugin Market 与 Context Insights 入口。
+- Plugin Market 页面加载完成，显示目录数量、兼容性提示与已安装标记，
+  其中 dsh-context 与 DSH-better-sidebar 标为 Installed。
+- Add plugin 对话框显示包名/仓库地址/本地目录输入框与第三方插件权限提示。
+
+三、测试工作区与报告任务
+
+测试工作区为一次性 Git 仓库，包含 README.md、package.json、src/greeting.js、
+test/greeting.test.js；在任务前完成一次基线提交。
+
+发送给受控测试模型的任务：
+
+  请分析当前工作区，生成一份 Markdown 格式的项目分析报告。
+  内容包括项目概况、目录结构、主要功能和技术架构。
+  将报告保存为 workspace-report.md，不修改现有项目源码。
+  对于不能确认的信息，请明确标注。
+
+受控模型按脚本发出以下工具调用（DSH 真实执行）：
+
+1. read README.md、read package.json、glob **/*；
+   glob 结果列出 README.md、package.json、src/greeting.js、test/greeting.test.js。
+2. apply_patch 新增 workspace-report.md；工具结果确认文件已写入。
+3. read workspace-report.md；工具结果返回报告正文。
+4. bash：git status --short；工具结果只返回：
+     ?? workspace-report.md
+
+会话显示 Completed，1 turns、5 steps。会话标题为脚本返回的
+“生成项目分析报告并复核变更”。页面显示 Usage 0 tok，因为端点未返回 usage。
+
+四、Better Sidebar 界面核对
+
+- 会话底部工作台初始为折叠状态；点击 Expand bottom panel 后出现
+  Files、Side Chat、Git、Clues (beta)、Tasks、Terminal 入口。
+- Files 面板列出工作区文件，包括 README.md、package.json、workspace-report.md 等；
+  workspace-report.md 显示未跟踪状态 U。
+- 选中 workspace-report.md 后，右侧打开 Preview / Live / Edit 视图，报告可读。
+- 点击 Edit 后在文件末尾追加一行并保存；随后读取文件确认该行已写入。
+- Git 面板读取同一工作区仓库，显示 Changes 1、分支 main*、No upstream。
+- 没有执行 git commit、git push 或远程操作。
+- Clues、Tasks、Timeline、子 Agent 拓扑与 Terminal 未在本文逐项验证。
+
+五、DSH Context 界面核对
+
+- 会话顶部 Context 标签页包含 Context Stats、Token Stats、Timing Stats、
+  Current Context、Context Browser、Context Timeline、Context Events 与 File Activity。
+- 本次运行显示 1 turn、5 steps、6 次工具调用（read 3、apply_patch 1、bash 1、glob 1）
+  与 1 次命令执行（git）。
+- Token Stats 显示 0；Context Browser 显示 Estimated ≈ 11.8k、Actual 0，
+  并列出系统提示、工具定义、用户消息、注入上下文、技能注入、助手消息与工具结果估算。
+- Current Context 显示 42 / 1.0M tokens、0.0% of context used（受控端点未返回 usage）。
+- 左侧 Context Insights 页面显示 1 个会话、6 次工具调用、4 tools · 6 calls 的工具调用统计、
+  270ms 活跃时间与 1 次命令执行；计费 Token 0、预估费用 —、
+  提示没有价格表映射（controlled-test-model 不在 models.dev 价格表中）。
+- Fleet 页面在无子 Agent 时显示空状态。
+- `/context` 命令与偏好设置未在本文单独验证。
+
+六、配图与截图
+
+章节引用 7 张配图：1 张维护者提供的概览图、1 张 Archify 架构图与 5 张真实界面截图。
+
+维护者提供的概览图（非实机截图）：
+
+  java2coffee-dsh-dashboard.png  1672×941，3,094,171 字节，
+  SHA-256 de3bff99bc0be949816468a6b352fccb9a4deb424c1a3591d98ecc3443ca2f62。
+  2027-01-01 由维护者加入，用于概括三层能力与验证边界；图中“CLI 安装已验证”
+  与本章隔离验证一致，不代表已在 DSH Desktop 中重新安装。
+
+5 张界面截图为真实 DSH Web UI 截图裁切后等比缩放至 1000px 宽：
+
+  01-plugin-install.png   Plugins / Add plugin（源画布 1440×1100，裁切 (280,0,1440,800)）
+  02-plugin-market.png    Plugin Market（源画布 1440×1100，裁切 (280,0,1440,1100)）
+  03-files-preview.png    Better Sidebar Files 与预览（源画布 1440×1100，裁切 (280,0,1440,1100)）
+  04-context-tab.png      DSH Context 标签页（源画布 1440×1100，裁切 (280,0,1440,1100)）
+  05-context-insights.png Context Insights（源画布 1440×1100，裁切 (280,0,1440,1100)）
+
+未拼接、重绘或伪造界面。架构图为 Archify 3.5.0 从本章原生 JSON 生成并导出；
+全部门禁通过。图表关系表示能力分层与验证边界，不表示调用顺序。
+
+七、未验证范围
+
+- 未使用真实视觉模型上传图片验证识图。
+- 未安装或验证具体 Agnes 插件，未调用 Agnes 生成图片或视频，未产生费用。
+- 未安装或验证 ego lite 的 DSH 集成，未执行网页搜索/浏览任务。
+- 未验证 DSH Computer Use 对 Notes、Calendar 或 Finder 的操作；DSH-305 也只做能力查询，没有执行应用操作。
+- 未在 DSH Desktop 中重新安装三个插件，未验证桌面版 Profile 安装、Windows、Linux、其他 DSH 版本或其他 Node 版本；桌面版操作路径按插件官方说明与 DSH-103 核对。
+- 受控测试模型不能代表真实模型的生成质量、识图能力或诊断质量。
+
+八、公开来源
+
+- dshmarket：https://github.com/dsh-market/dsh-market
+- Better Sidebar：https://github.com/omdsh-dev/DSH-better-sidebar
+- DSH Context：https://github.com/bowenliang123/dsh-context
+- Agnes AI 文档：https://agnes-ai.cn/zh-Hans/docs/overview
+- Agnes AI 官方模型目录：https://github.com/AgnesAI-Labs/AgnesAI-Models
+- ego lite：https://github.com/citrolabs/ego-lite
+- DSH 官方工具目录与 Computer Use 文档（commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）

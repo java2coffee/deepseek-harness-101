@@ -127,11 +127,11 @@ node heartbeat.js demo
 
 ## 技术图表
 
-![Trajectory 中的后台任务启动与运行中输出](imges/01-background-job-start.png)
+![Trajectory 中的后台任务启动与运行中输出](images/01-background-job-start.png)
 
 *图 1：真实 Trajectory 局部。前台测试结束后，后台启动返回 job id，`job_list` 显示 `running`；底部 `job_output` 返回 `demo started`、`demo tick=1`、`demo tick=2` 与 `[status: running]`。*
 
-![停止请求、剩余输出与最终 killed 状态](imges/02-job-output-and-stop.png)
+![停止请求、剩余输出与最终 killed 状态](images/02-job-output-and-stop.png)
 
 *图 2：同一会话的后续轨迹。顶部再次显示运行中的 `job_output`，随后 `job_kill` 返回取消请求，第二次 `job_output` 才显示 SIGTERM 停止行与 `[status: killed]`，最后 `job_list` 显示 killed。完整输出见 [公开证据](../../../docs/evidence/dsh202-shell-and-jobs.txt)。*
 
@@ -171,4 +171,4 @@ node heartbeat.js demo
 
 ## 章节导航
 
-[← 上一篇](../01-files-and-code-context/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../03-plan-goal-todo/README.md)
+[← 上一篇](../01-plugins-and-verification/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../03-plan-goal-todo/README.md)

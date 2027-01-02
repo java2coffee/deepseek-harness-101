@@ -35,7 +35,7 @@ c63424c0e5533412abeae9f02f4f48153980ef292ab06a36cd1d5ad138a3ddd0  desktop-write-
 
 说明：`java2coffee-dsh-desktop-scaneiro.png` 是能力概览图（1672×941），不是实机界面截图。4 张本地演示截图的原始文件由维护者提供，本次交付版本已裁去与教程无关的侧栏区域和其他工作区名称，并将文件转存为有效 JPEG：`desktop-read-result.jpg` 为 1760×1435，`desktop-web-preview.jpg` 为 1715×1475，`desktop-workspace-select.jpg` 为 1983×410，`desktop-write-result.jpg` 为 1720×1360。
 
-Step 61 中，维护者用本地演示截图替换了来源页面对应的工作区菜单、只读结果、写入结果与网页预览图；不再被正文引用的主界面、侧栏、侧栏预览与交互图已从本章 `imges/` 移除，替换前的未被引用图片也已移除。仍保留的 6 张第三方图片的来源映射与再分发许可状态记录在 `THIRD_PARTY_NOTICES.md`；再分发许可仍待确认。
+Step 61 中，维护者用本地演示截图替换了来源页面对应的工作区菜单、只读结果、写入结果与网页预览图；不再被正文引用的主界面、侧栏、侧栏预览与交互图已从本章 `images/` 移除，替换前的未被引用图片也已移除。仍保留的 6 张第三方图片的来源映射与再分发许可状态记录在 `THIRD_PARTY_NOTICES.md`；再分发许可仍待确认。
 
 二、内容核对范围
 

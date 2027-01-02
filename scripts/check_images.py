@@ -149,7 +149,7 @@ def chapter_dir_for(markdown: Path, root: Path) -> Path | None:
 
 def validate_archify_pair(chapter: Path, output: Path, root: Path) -> list[str]:
     errors: list[str] = []
-    archive = chapter / "imges" / "archify"
+    archive = chapter / "images" / "archify"
     stem = output.stem
     if stem.startswith("java2coffee-"):
         canonical_stem = stem.removeprefix("java2coffee-")
@@ -159,9 +159,9 @@ def validate_archify_pair(chapter: Path, output: Path, root: Path) -> list[str]:
     html = archive / f"{stem}.html"
     location = rel_posix(chapter, root)
     if not source.is_file():
-        errors.append(f"{location}: 图表 {output.name} 缺少 Archify 源文件 imges/archify/{stem}.json")
+        errors.append(f"{location}: 图表 {output.name} 缺少 Archify 源文件 images/archify/{stem}.json")
     if not html.is_file():
-        errors.append(f"{location}: 图表 {output.name} 缺少 Archify HTML imges/archify/{stem}.html")
+        errors.append(f"{location}: 图表 {output.name} 缺少 Archify HTML images/archify/{stem}.html")
     return errors
 
 
@@ -246,14 +246,14 @@ def run(root: Path) -> list[str]:
                 errors.append(f"{location}: 图片引用指向目录（{reference.target}）")
                 continue
             if chapter is not None:
-                allowed_root = (chapter / "imges").resolve()
+                allowed_root = (chapter / "images").resolve()
                 try:
                     target.resolve().relative_to(allowed_root)
                 except ValueError:
-                    errors.append(f"{location}: 章节图片不在本章 imges/ 目录（{reference.target}）")
+                    errors.append(f"{location}: 章节图片不在本章 images/ 目录（{reference.target}）")
                     continue
-                if "images" in target.parts:
-                    errors.append(f"{location}: 禁止使用 images 目录，必须严格使用 imges（{reference.target}）")
+                if "imges" in target.parts:
+                    errors.append(f"{location}: 禁止使用 imges 目录，必须严格使用 images（{reference.target}）")
             ok, detail = validate_image_file(target)
             if not ok:
                 errors.append(f"{location}: 图片无效（{rel_posix(target, root)}：{detail}）")
@@ -265,11 +265,11 @@ def run(root: Path) -> list[str]:
 
     # 2. Validate all chapter image files, even unreferenced ones.
     for chapter_id, chapter in chapters.items():
-        imges = chapter / "imges"
-        if not imges.is_dir():
+        images = chapter / "images"
+        if not images.is_dir():
             # Directory completeness belongs to check_chapters.py; avoid duplicate noise here.
             continue
-        for path in sorted(imges.rglob("*")):
+        for path in sorted(images.rglob("*")):
             if not path.is_file() or path.name == ".gitkeep":
                 continue
             if path.suffix.lower() in IMAGE_SUFFIXES:
@@ -277,13 +277,13 @@ def run(root: Path) -> list[str]:
                 if not ok:
                     errors.append(f"{rel_posix(path, root)}: 图片文件无效（{detail}）")
 
-    # 3. Validate Archify source/HTML/output pairs inside each chapter imges.
+    # 3. Validate Archify source/HTML/output pairs inside each chapter images.
     for chapter_id, chapter in chapters.items():
-        imges = chapter / "imges"
-        archive = imges / "archify"
-        if not imges.is_dir():
+        images = chapter / "images"
+        archive = images / "archify"
+        if not images.is_dir():
             continue
-        for svg in sorted(imges.rglob("*.svg")):
+        for svg in sorted(images.rglob("*.svg")):
             if archive in svg.parents:
                 continue
             errors.extend(validate_archify_pair(chapter, svg, root))
@@ -298,8 +298,8 @@ def run(root: Path) -> list[str]:
                         errors.append(f"{rel_posix(source, root)}: Archify 源文件缺少受支持的 diagram_type")
                     if not isinstance(data.get("meta"), dict) or not data["meta"].get("title") or not data["meta"].get("output"):
                         errors.append(f"{rel_posix(source, root)}: Archify 源文件缺少 meta.title 或 meta.output")
-                    elif data["meta"].get("output") and not str(data["meta"]["output"]).endswith(f"imges/archify/{svg.stem}.html"):
-                        errors.append(f"{rel_posix(source, root)}: meta.output 未指向同 stem 的 imges/archify HTML")
+                    elif data["meta"].get("output") and not str(data["meta"]["output"]).endswith(f"images/archify/{svg.stem}.html"):
+                        errors.append(f"{rel_posix(source, root)}: meta.output 未指向同 stem 的 images/archify HTML")
         archive_sources = sorted(archive.glob("*.json")) if archive.is_dir() else []
         for source in archive_sources:
             try:
@@ -311,18 +311,18 @@ def run(root: Path) -> list[str]:
             stem = source.stem
             html = archive / f"{stem}.html"
             if not html.is_file():
-                errors.append(f"{rel_posix(source, root)}: 缺少对应的 Archify HTML（imges/archify/{stem}.html）")
+                errors.append(f"{rel_posix(source, root)}: 缺少对应的 Archify HTML（images/archify/{stem}.html）")
             else:
                 html_text = read_text(html).lower()
                 if "<html" not in html_text or "</html>" not in html_text or "archify" not in html_text:
                     errors.append(f"{rel_posix(html, root)}: 不是可识别的 Archify HTML 交付物")
             if isinstance(data.get("meta"), dict) and data["meta"].get("output"):
-                if not str(data["meta"]["output"]).endswith(f"imges/archify/{stem}.html"):
-                    errors.append(f"{rel_posix(source, root)}: meta.output 未指向同 stem 的 imges/archify HTML")
-            if not final_image_candidates(imges, stem):
+                if not str(data["meta"]["output"]).endswith(f"images/archify/{stem}.html"):
+                    errors.append(f"{rel_posix(source, root)}: meta.output 未指向同 stem 的 images/archify HTML")
+            if not final_image_candidates(images, stem):
                 errors.append(
-                    f"{rel_posix(source, root)}: 缺少对应的最终图片 imges/{stem}.svg/.png "
-                    f"或 imges/java2coffee-{stem}.svg/.png"
+                    f"{rel_posix(source, root)}: 缺少对应的最终图片 images/{stem}.svg/.png "
+                    f"或 images/java2coffee-{stem}.svg/.png"
                 )
 
     # 3b. Validate project-level Archify source/HTML/output pairs under assets/.
@@ -340,10 +340,10 @@ def run(root: Path) -> list[str]:
         if count < 2:
             errors.append(f"{rel_posix(readme, root)}: 已完成章节至少需要 2 张有效图片，当前 {count} 张")
 
-    # 5. Reject a wrongly spelled images/ directory under chapters.
+    # 5. Reject a wrongly spelled imges/ directory under chapters.
     for directory in (root / "chapters").rglob("*") if (root / "chapters").is_dir() else []:
-        if directory.is_dir() and directory.name == "images":
-            errors.append(f"{rel_posix(directory, root)}: 发现错误拼写目录 images/，必须使用 imges/")
+        if directory.is_dir() and directory.name == "imges":
+            errors.append(f"{rel_posix(directory, root)}: 发现错误拼写目录 imges/，必须使用 images/")
 
     run.stats = {  # type: ignore[attr-defined]
         "completed": sum(1 for row in rows if (root / row["path"] / "README.md").is_file() and get_status(read_text(root / row["path"] / "README.md")) in DONE_STATUSES),

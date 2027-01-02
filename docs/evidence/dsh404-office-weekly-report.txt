@@ -1,0 +1,57 @@
+DSH-404 项目四：用 Office 技能生成并校验项目周报——隔离实测记录
+核验日期：2026-12-29
+DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Google Chrome 159.0.8154.113；DSH Web UI 英文界面；Python 3.12.8、python-docx 1.2.0、openpyxl 3.1.5
+
+隔离方式
+- 每次运行使用全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作目录与临时 Documents；关闭遥测。
+- 工作区由 chapters/04-projects/04-office-weekly-report/examples 复制到临时目录；在该副本中初始化 Git 并做一次基线提交，仅用于产生 diff。
+- 未使用本机现有 profile，未读取或复制真实 API Key、登录态或已有会话。受控模型走本机回环 127.0.0.1:8803，不连接外部模型服务。
+- 示例中的项目、人员、周期、工时与风险均为教学模拟数据；周报 DOCX 与脚本注释也标注了“示例数据，不代表真实项目”。
+
+模型与测试夹具的边界
+- 本轮没有真实模型凭据。运行使用本机回环上的受控测试模型：脚本化 OpenAI Chat Completions 兼容端点，按预设发出 skill、document_render、document_recalculate、document_convert、bash 调用，不执行推理。
+- 受控模型提供方在隔离 patch 中声明 input: [text, image]，因此 DSH 允许该路由接收渲染图片；它只确认收到图片与尺寸/路径，不做视觉审阅，不判断版式或内容。
+- 受控模型使用占位凭据，UI 显示 Controlled Test Model。assistant 文字为脚本内容；Office 技能加载、工具激活、LibreOffice 渲染、工作簿重算、格式转换与 shell 复制由 DSH 实际完成。
+- 运行界面中的 Usage 0 tok 是因为受控端点没有返回 usage，不代表真实 token 消耗。
+
+示例生成（DSH 会话外执行，实际运行）
+- scripts/build_weekly_report.py 读取 data/weekly.json，用 python-docx 1.2.0 与 openpyxl 3.1.5 生成 weekly-report.docx（38527 字节、2 页）与 weekly-metrics.xlsx。
+- scripts/validate_weekly_report.py 输出：docx 3 tables、detail rows 9 - OK；xlsx source cached values E11/F11/E12/E13/E14 均为 None；headers、task rows 与 formulas - OK；PASS。
+- 任务数据：8 条任务，5 Done、2 In Progress、1 Blocked；预估合计 35 小时，实际合计 27 小时，完成率 5/8=62.5%，剩余 8 小时；5 个公式单元格为 E11=SUM(E2:E9)、F11=SUM(F2:F9)、E12=COUNTIF(D2:D9,"Done")/COUNTA(D2:D9)、E13=COUNTIF(D2:D9,"Blocked")、E14=E11-F11。
+
+Office 技能与工具激活
+- 发送：请加载 office 技能，校验工作区中的项目周报：渲染 weekly-report.docx 第 1 页；渲染 weekly-metrics.xlsx 的 Weekly 工作表；重算该工作簿并复制结果后再次渲染核对；把 DOCX 转成 PDF 并复制后渲染第 1 页。最后报告产物与限制。
+- 第一次模型请求的工具列表不包含 document_render、document_convert、document_recalculate；受控模型调用 skill(name=office) 成功后，Trajectory 显示 Tools Updated · 3 added，下一次请求出现这三个工具。
+- 界面为 1 turns 10 steps；工具结果包含 skill 返回值与后续渲染、重算、转换结果。
+
+渲染
+- document_render({"input":"weekly-report.docx","pages":[1]})：Rendered 1 image … (2 in the document) at 144 DPI with libreoffice. Page 1: 1224x1584 px。DOCX 共 2 页，第 1 页显示标题、元数据表、本周摘要、本周完成任务表、风险与阻塞、下周计划、全部任务明细开头。
+- document_render({"input":"weekly-metrics.xlsx","sheet":"Weekly","range":"A1:G14"})：Rendered 1 image … at 144 DPI with libreoffice. Fonts not installed and substituted: Calibri. Sheet "Weekly" A1:G14: 1252x441 px。
+- 工作簿显式单元格使用 Arial，但源工作簿仍保留未被单元格使用的默认 Calibri 字体项；重算后由 LibreOffice 保存的文件不再出现该字体提示。
+- 未调用 document_render 渲染 DOCX 第 2 页；仅渲染第 1 页并核对。
+
+重算与缓存确认
+- document_recalculate({"input":"weekly-metrics.xlsx","format":"xlsx"})：Recalculated … to xlsx (9484 bytes): /tmp/…/weekly-metrics.xlsx；结果提示立即用 shell 复制临时文件，并报告 Fonts not installed and substituted: Calibri。
+- 用 shell 执行 mkdir -p out 并复制到 out/weekly-metrics-recalculated.xlsx。
+- 再次渲染 out/weekly-metrics-recalculated.xlsx 的 Weekly A1:G14：1252x441 px，未再报告 Calibri。
+- 对复制后的文件运行 validate_weekly_report.py --recalculated：recalculated cached values E11=35、F11=27、E12=0.625、E13=1、E14=8；PASS。源工作簿 data_only 读取为 None，证明渲染显示值与持久化缓存值是两回事。
+
+转换与 PDF 渲染
+- document_convert({"input":"weekly-report.docx","format":"pdf"})：Converted … to pdf (203305 bytes, 2 pages): /tmp/…/weekly-report.pdf；提示立即用 shell 复制。
+- 用 shell 复制到 out/weekly-report.pdf。
+- document_render({"input":"out/weekly-report.pdf","pages":[1]})（省略 renderer）：Rendered 1 image … (2 in the document) at 144 DPI with libreoffice. Page 1: 1224x1584 px。
+- 另一次同一示例的隔离运行中，显式 document_render(..., renderer="poppler") 返回错误：Poppler was not found: subprocess-local: command "pdfinfo" was not found on PATH。该安装没有可用的 Poppler 可执行文件；省略 renderer 时按配置回退到 LibreOffice 并成功。
+
+图片（全部为真实 DSH Web UI 局部裁切，宽度不超过 1000px，PNG 无额外元数据）
+- images/01-weekly-report-page1.png：image-preview-1.png，裁切盒 (325,35,1115,1065)，790×1030；DSH 图片预览中的 DOCX 第 1 页。
+- images/02-metrics-weekly.png：image-preview-4.png，裁切盒 (90,330,1350,800)，缩至 1000×373；重算工作簿的 Weekly A1:G14 预览。
+- images/03-recalculate-result.png：tool-3-expanded.png，裁切盒 (440,130,1440,970)，1000×840；document_recalculate 工具详情，含 9484 字节与 missingFonts。
+- images/04-pdf-page1.png：image-preview-5.png，裁切盒 (325,35,1115,1065)，790×1030；转换后 PDF 第 1 页的预览。
+- images/05-convert-result.png：tool-6-expanded.png，裁切盒 (440,130,1440,970)，1000×840；document_convert 工具详情，203305 字节、2 页。
+
+工具边界与未验证范围
+- 已验证：office 技能加载后 3 个工具激活、DOCX 第 1 页渲染、Weekly 工作表区域渲染、公式重算与缓存值、DOCX→PDF 转换、PDF 第 1 页默认渲染器渲染。
+- 未验证：Microsoft Word/Excel 原生应用的显示一致性、DOCX 编辑、Excel 复杂公式/图表/透视表、PowerPoint、CSV/ODS 转换、Poppler 可用时的渲染、其他字体与分页环境、真实模型对内容的视觉审阅。
+- 运行后确认没有遗留的 DSH 或受控模型进程；示例仓库与 out/ 产物只存在于隔离临时目录，没有创建 Schedule 任务。
+- 参考：packages/skill/skill-office/README.zh.md、packages/document/tool-document/README.zh.md、packages/document/office-kit/README.zh.md、docs/subsystems/office-kit.zh.md、docs/tool-catalog.zh.md（均对应上述 commit）。

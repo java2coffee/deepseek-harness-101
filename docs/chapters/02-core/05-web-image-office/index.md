@@ -132,15 +132,15 @@ Office 技能只注册说明与目录摘要，不注册工具；`tool-document` 
 
 ## 技术图表
 
-![web_fetch 工具详情](imges/01-web-fetch-result.png)
+![web_fetch 工具详情](images/01-web-fetch-result.png)
 
 *图 1：真实的 `web_fetch` 详情抽屉。结果包含 HTTP 200、外部内容警告、标题、段落与“工具核对表”小节标题；表格主体在工具结果中，但未显示在这张裁切内，见公开证据。来源是本机回环服务器，不是公网站点。*
 
-![read_image 工具详情与真实图片](imges/02-read-image-result.png)
+![read_image 工具详情与真实图片](images/02-read-image-result.png)
 
 *图 2：真实的 `read_image` 详情。容器先给出路径、类型、760×420 与字节数，随后显示真实 PNG；受控模型没有执行视觉推理。*
 
-![Office 技能激活与 document_render 结果](imges/03-office-render-result.png)
+![Office 技能激活与 document_render 结果](images/03-office-render-result.png)
 
 *图 3：同一会话的 Office 流程。`skill(office)` 后出现 `Tools Updated · 3 added`，`document_render` 返回一页图片并在详情中显示缩略渲染。完整结果见 [公开证据](../../../evidence/dsh205-web-image-office.txt)。*
 

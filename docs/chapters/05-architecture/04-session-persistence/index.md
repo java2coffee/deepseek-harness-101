@@ -68,19 +68,19 @@ description: "DeepSeek Harness 101 教程：会话日志与持久化：模型可
 
 ## 技术图表
 
-![重启后恢复的同一会话](imges/01-restored-session.png)
+![重启后恢复的同一会话](images/01-restored-session.png)
 
 *图 1：用同一隔离 `DSH_HOME` 重启 DSH 后重新打开已有会话，标题、任务、折叠的 `Completed in 1s`、执行文本与 `Usage 0 tok` 都仍在；不是新建会话。裁切未展开步骤列表，7 步执行记录见后续会话日志与验证记录。受控测试模型不执行推理，assistant 文字为脚本。*
 
-![原始会话日志视图](imges/02-session-log.png)
+![原始会话日志视图](images/02-session-log.png)
 
 *图 2：实验性 Session inspector 的 Raw log 顶部。可见权限、沙箱、审批、收件箱、`turn/start`、`step/start`、`system/message`、4 条 `user/message`、`request/header` 与 `request/context`；顶层事件行的 `Index` 为事件 `seq`，展开的 stream 子行为流内块索引。*
 
-![request/header 的原始数据](imges/03-request-header-detail.png)
+![request/header 的原始数据](images/03-request-header-detail.png)
 
 *图 3：选中 `request/header`（seq 13）后的 Raw data。provider 为 `controlled-test`、model 为 `controlled-test-model`，`tools` 是 32 项，全部来自该条日志记录。*
 
-![重启后日志尾部](imges/04-session-tail.png)
+![重启后日志尾部](images/04-session-tail.png)
 
 *图 4：同一日志的后段。可见 `tool/call`、`job/registered`、`job/settled`、`tool/result`、`workspace/changes`、`turn/end`，以及重启后追加的 `session/end-seed`（seq 66）。这是追加写，旧事件未被改写。*
 

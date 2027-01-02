@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "DeepSeek Harness 零基础保姆级教程"
-description: "面向中文开发者的 DeepSeek Harness 零基础保姆级教程，包含六个模块、30 篇中文图文教程。"
+description: "面向中文开发者的 DeepSeek Harness 零基础保姆级教程，包含六个模块、31 篇中文图文教程。"
 ---
 
 ![DeepSeek Harness 101 教程封面](assets/DSH-cover.png)
@@ -14,7 +14,7 @@ description: "面向中文开发者的 DeepSeek Harness 零基础保姆级教程
 
 DeepSeek Harness 101 是一套面向中文开发者的 DeepSeek Harness（DSH）零基础教程。项目英文名称仍为 DeepSeek Harness 101，仓库名称保持 `deepseek-harness-101`。
 
-教程包含六个模块、30 篇中文图文文章，从安装配置、核心功能开始，逐步深入插件开发、项目实战、源码架构和工程最佳实践。每篇教程都提供真实操作截图或可复现的技术图表，关键章节配套可运行示例与验证证据；技术结论以官方文档、官方源码或实际运行结果为依据。
+教程包含六个模块、31 篇中文图文文章，从安装配置、核心功能开始，逐步深入插件开发、项目实战、源码架构和工程最佳实践。每篇教程都提供真实操作截图或可复现的技术图表，关键章节配套可运行示例与验证证据；技术结论以官方文档、官方源码或实际运行结果为依据。
 
 
 项目地址：<https://github.com/java2coffee/deepseek-harness-101>
@@ -54,17 +54,17 @@ DSH 运行在 Cordis 插件框架之上，模型适配器、工具注册表、�
 
 ### 插件与架构方向
 
-`DSH-101` → `DSH-102` → `DSH-201` → `DSH-301` → `DSH-302` → `DSH-501` → `DSH-502` → `DSH-503` → `DSH-504` → `DSH-505`，配合 `DSH-405` 完成可安装插件包。重点理解 Profile/Bundle 分层、Cordis 插件和工具执行流水线。
+`DSH-101` → `DSH-102` → `DSH-201` → `DSH-301` → `DSH-302` → `DSH-501` → `DSH-502` → `DSH-503` → `DSH-504` → `DSH-505`，配合 `DSH-406` 完成可安装插件包。重点理解 Profile/Bundle 分层、Cordis 插件和工具执行流水线。
 
 ### 自动化与实战方向
 
-`DSH-101` 至 `DSH-105` → `DSH-201`、`DSH-202`、`DSH-206` → `DSH-304`、`DSH-305` → `DSH-402`、`DSH-403`、`DSH-404`、`DSH-406` → `DSH-602`、`DSH-603`。重点是任务拆分、外部能力接入、定时投递和安全边界。
+`DSH-101` 至 `DSH-105` → `DSH-201`、`DSH-202`、`DSH-206` → `DSH-304`、`DSH-305` → `DSH-403`、`DSH-404`、`DSH-405`、`DSH-407` → `DSH-602`、`DSH-603`。重点是任务拆分、外部能力接入、定时投递和安全边界。
 
 模块五、六作为进阶内容，可按需穿插：想读源码时先学模块五，想建立团队规范时先学模块六。各章的具体前置条件以对应章节的 README.md 为准。
 
 ## 完整章节目录
 
-本教程共六个模块、30 篇文章。点击文章名可查看各章的学习目标、主要内容、前置条件、实战案例、技术依据与验证记录。
+本教程共六个模块、31 篇文章。点击文章名可查看各章的学习目标、主要内容、前置条件、实战案例、技术依据与验证记录。
 
 ### 模块一：DSH 快速入门（5 篇）
 
@@ -80,7 +80,7 @@ DSH 运行在 Cordis 插件框架之上，模型适配器、工具注册表、�
 
 | 编号 | 文章 | 学习重点 |
 | --- | --- | --- |
-| DSH-201 | [代码上下文与文件工具：read、grep、glob、edit 与 apply_patch](chapters/02-core/01-files-and-code-context/) | 定位文件、读取上下文、最小修改和可核对输出 |
+| DSH-201 | [插件：查找、安装、开发与验证](chapters/02-core/01-plugins-and-verification/) | 插件页查找与安装、内置插件与预设、AI 开发插件、CLI 安装与四层验证 |
 | DSH-202 | [命令执行与后台任务：Bash、job_* 与终端工具](chapters/02-core/02-shell-and-jobs/) | 前后台命令、输出收集、终止任务和终端扩展 |
 | DSH-203 | [长任务管理：计划模式、Goal 与待办清单](chapters/02-core/03-plan-goal-todo/) | `/plan` 评审、跨轮次 Goal、待办状态与停止条件 |
 | DSH-204 | [委派与协作：Subagent、Agent Teams 与共享任务板](chapters/02-core/04-subagents-and-agent-teams/) | 上下文隔离与继承、成员通信、任务认领和写入边界 |
@@ -97,16 +97,17 @@ DSH 运行在 Cordis 插件框架之上，模型适配器、工具注册表、�
 | DSH-304 | [MCP 扩展：接入外部工具、资源与项目记忆](chapters/03-extension/04-mcp-integration/) | stdio 与 Streamable HTTP、工具发现、记忆验证和安全边界 |
 | DSH-305 | [自动电脑操作：让 DSH 在授权桌面应用中执行任务](chapters/03-extension/05-computer-use/) | 系统权限、应用授权、PTC 操作和失败边界 |
 
-### 模块四：DSH 项目实战（6 篇）
+### 模块四：DSH 项目实战（7 篇）
 
 | 编号 | 文章 | 学习重点 |
 | --- | --- | --- |
-| DSH-401 | [项目一：接手陌生仓库，完成可复现的缺陷修复](chapters/04-projects/01-bugfix-and-regression/) | 复现、定位、回归测试、最小修复和验收证据 |
-| DSH-402 | [项目二：用 Agent Teams 完成跨模块重构](chapters/04-projects/02-team-refactor/) | 任务拆分、共享任务板、集成复核和测试回归 |
-| DSH-403 | [项目三：用 Office 技能生成并校验项目周报](chapters/04-projects/03-office-weekly-report/) | 本地项目数据、Word 周报、渲染预览和交付校验 |
-| DSH-404 | [项目四：用 Schedule 搭建每日项目巡检](chapters/04-projects/04-scheduled-project-audit/) | 定时投递、检查清单、运行记录和清理策略 |
-| DSH-405 | [项目五：开发并验证一个可安装的插件包](chapters/04-projects/05-plugin-package/) | Bundle 清单、工具注册、版本兼容、安装和卸载验证 |
-| DSH-406 | [项目六：用 Python SDK 将 DSH 接入自动化流水线](chapters/04-projects/06-python-sdk-pipeline/) | 隔离 Home、`DeepSeekHarness`、会话复用和结果验收 |
+| DSH-401 | [项目一：打造你的专属 DeepSeek Harness 工作台](chapters/04-projects/01-personal-workbench/) | 插件市场、Better Sidebar、DSH Context 与扩展能力验证边界 |
+| DSH-402 | [项目二：接手陌生仓库，完成可复现的缺陷修复](chapters/04-projects/02-bugfix-and-regression/) | 复现、定位、回归测试、最小修复和验收证据 |
+| DSH-403 | [项目三：用 Agent Teams 完成跨模块重构](chapters/04-projects/03-team-refactor/) | 任务拆分、共享任务板、集成复核和测试回归 |
+| DSH-404 | [项目四：用 Office 技能生成并校验项目周报](chapters/04-projects/04-office-weekly-report/) | 本地项目数据、Word 周报、渲染预览和交付校验 |
+| DSH-405 | [项目五：用 Schedule 搭建每日项目巡检](chapters/04-projects/05-scheduled-project-audit/) | 定时投递、检查清单、运行记录和清理策略 |
+| DSH-406 | [项目六：开发并验证一个可安装的插件包](chapters/04-projects/06-plugin-package/) | Bundle 清单、工具注册、版本兼容、安装和卸载验证 |
+| DSH-407 | [项目七：用 Python SDK 将 DSH 接入自动化流水线](chapters/04-projects/07-python-sdk-pipeline/) | 隔离 Home、`DeepSeekHarness`、会话复用和结果验收 |
 
 ### 模块五：DSH 技术架构与源码分析（5 篇）
 
@@ -133,9 +134,9 @@ deepseek-harness-101/
 ├── .github/workflows/    # 文档检查工作流
 ├── assets/               # 封面、架构图与学习路线图
 │   └── archify/          # Archify 原生 JSON 与交互 HTML
-├── chapters/             # 六个模块、30 篇教程
+├── chapters/             # 六个模块、31 篇教程
 ├── docs/                 # GitHub Pages 教程站点
-│   └── evidence/         # 30 篇教程的公开证据与说明
+│   └── evidence/         # 31 篇教程的公开证据与说明
 ├── scripts/              # 文档检查器、Pages 构建脚本与自动测试
 ├── CHANGELOG.md          # 版本变更记录
 ├── CONTRIBUTING.md       # 贡献指南
@@ -145,7 +146,7 @@ deepseek-harness-101/
 └── THIRD_PARTY_NOTICES.md # 第三方组件与许可证说明
 ```
 
-每个章节拥有独立目录，正式图片位于该章的 `imges/` 目录（这是项目固定拼写，不是 `images`），需要独立代码的章节使用 `examples/`。章节内的图表在 `imges/archify/` 中保留原生 JSON、交互 HTML 与最终图片；项目级架构图与学习路线图的源文件位于 `assets/archify/`。
+每个章节拥有独立目录，正式图片位于该章的 `images/` 目录（项目固定目录名，不是 `imges`），需要独立代码的章节使用 `examples/`。章节内的图表在 `images/archify/` 中保留原生 JSON、交互 HTML 与最终图片；项目级架构图与学习路线图的源文件位于 `assets/archify/`。
 
 GitHub Pages 站点由 `scripts/build_pages.py` 从 `README.md` 与 `chapters/` 生成到 `docs/`；章节正文仍以 `chapters/` 为唯一来源。修改章节或首页后，可以重新运行该脚本更新站点。
 
@@ -156,7 +157,7 @@ python3 scripts/check_all.py
 python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
 ```
 
-检查覆盖六个模块 30 篇的目录与结构、图片与 Archify 源文件配对、内部链接、锚点、占位内容和敏感信息。自动检查不能替代技术事实、图片语义、版权与语言质量的人工复核。
+检查覆盖六个模块 31 篇的目录与结构、图片与 Archify 源文件配对、内部链接、锚点、占位内容和敏感信息。自动检查不能替代技术事实、图片语义、版权与语言质量的人工复核。
 
 ## DeepSeek Harness 官方资源
 
@@ -175,7 +176,7 @@ python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
 - 技术结论必须有官方依据或可复现实测，不能编造命令、输出、截图或运行结果；维护者明确指定并登记来源的资料按其核对范围使用。
 - 提交前运行 `python3 scripts/check_all.py` 和自动测试；新增或修改检查规则时要补测试。
 - 不要提交 API Key、Token、Cookie、账号信息、私有工作区内容或本机配置。
-- 截图必须来自实际运行的 DSH，先脱敏；图片放入对应章节的 `imges/`。维护者指定并登记来源的第三方实机截图按其许可与使用范围处理。
+- 截图必须来自实际运行的 DSH，先脱敏；图片放入对应章节的 `images/`。维护者指定并登记来源的第三方实机截图按其许可与使用范围处理。
 - 新增或修改技术图表时使用 Archify，并保留原生 JSON、交互 HTML 与最终 SVG。
 
 ## 开源许可证

@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "个人 DSH 工作台：核心能力与验证边界",
+    "subtitle": "管理、观察与扩展三层能力；核心插件已验证，外部接入逐项核实",
+    "locale": "zh-CN",
+    "output": "images/archify/workbench-architecture.html",
+    "quality_profile": "showcase",
+    "visual_preset": "editorial"
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 3
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "frontend",
+      "icon": "globe",
+      "label": "DSH 客户端",
+      "sublabel": "Web UI / 桌面版 · 用户入口",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "runtime",
+      "type": "backend",
+      "icon": "sync",
+      "label": "会话运行时",
+      "sublabel": "AgentLoop · 工具流水线 · 上下文",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "workspace",
+      "type": "database",
+      "icon": "database",
+      "label": "工作区与 Git",
+      "sublabel": "文件 · 生成的报告 · 变更记录",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "market",
+      "type": "backend",
+      "icon": "bookmark",
+      "label": "dshmarket",
+      "sublabel": "插件市场页面 · 本文已验证",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "sidebar",
+      "type": "backend",
+      "icon": "edit",
+      "label": "Better Sidebar",
+      "sublabel": "文件预览与 Git · 本文已验证",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "context",
+      "type": "backend",
+      "icon": "chart",
+      "label": "DSH Context",
+      "sublabel": "Context 与 Insights · 本文已验证",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "vision",
+      "type": "external",
+      "icon": "eye",
+      "label": "视觉输入模型",
+      "sublabel": "图片理解取决于模型与提供方",
+      "row": 2,
+      "col": 0
+    },
+    {
+      "id": "agnes",
+      "type": "external",
+      "icon": "cloud",
+      "label": "Agnes API",
+      "sublabel": "图片 / 视频生成 · 本文未执行",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "id": "automation",
+      "type": "external",
+      "icon": "bot",
+      "label": "ego lite / 本地应用",
+      "sublabel": "浏览器与桌面操作 · 需授权接入",
+      "row": 2,
+      "col": 2
+    }
+  ],
+  "connections": [
+    {
+      "id": "client-runtime",
+      "from": "client",
+      "to": "runtime",
+      "label": "提交任务",
+      "variant": "emphasis"
+    },
+    {
+      "id": "runtime-workspace",
+      "from": "runtime",
+      "to": "workspace",
+      "label": "文件与命令工具",
+      "variant": "emphasis"
+    },
+    {
+      "id": "client-market",
+      "from": "client",
+      "to": "market",
+      "label": "Plugins → Add plugin"
+    },
+    {
+      "id": "client-sidebar",
+      "from": "client",
+      "to": "sidebar",
+      "label": "展开底部工作台"
+    },
+    {
+      "id": "sidebar-workspace",
+      "from": "sidebar",
+      "to": "workspace",
+      "label": "预览与差异",
+      "variant": "dashed"
+    },
+    {
+      "id": "client-context",
+      "from": "client",
+      "to": "context",
+      "label": "Context 标签页"
+    },
+    {
+      "id": "context-runtime",
+      "from": "context",
+      "to": "runtime",
+      "label": "读取会话统计",
+      "variant": "dashed"
+    },
+    {
+      "id": "runtime-vision",
+      "from": "runtime",
+      "to": "vision",
+      "label": "请求推理 / 图片输入",
+      "variant": "emphasis"
+    },
+    {
+      "id": "runtime-agnes",
+      "from": "runtime",
+      "to": "agnes",
+      "label": "媒体生成工具（需插件桥接）",
+      "variant": "dashed"
+    },
+    {
+      "id": "runtime-automation",
+      "from": "runtime",
+      "to": "automation",
+      "label": "浏览器 / 桌面工具（需授权）",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "已验证的核心路径",
+      "items": [
+        "隔离 profile 安装 dshmarket 1.89.4、dsh-better-sidebar 0.37.0、dsh-context 0.103.0。",
+        "插件市场页面可打开，Better Sidebar 可预览报告，DSH Context 可查看会话上下文与 Insights。"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "扩展能力的边界",
+      "items": [
+        "Agnes、ego lite 的接入方式与账户权限需按官方资料核实；本文未执行生成或网页任务。",
+        "图片理解取决于模型是否支持视觉输入；本地应用操作遵循 DSH-305 的授权边界。"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "指标口径",
+      "items": [
+        "上下文占用量、累计计费 Token、缓存命中率与预估费用是不同指标。",
+        "受控测试端点未返回 usage，截图中计费 Token 为 0；费用以服务商账单为准。"
+      ]
+    }
+  ]
+}

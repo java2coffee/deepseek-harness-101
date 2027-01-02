@@ -1,12 +1,12 @@
 ---
 layout: page
 title: "完整章节目录"
-description: "DeepSeek Harness 101 的六个模块、30 篇教程目录。"
+description: "DeepSeek Harness 101 的六个模块、31 篇教程目录。"
 ---
 
 # 完整章节目录
 
-本教程共六个模块、30 篇文章。章节正文与图片来自项目的 `chapters/` 目录。
+本教程共六个模块、31 篇文章。章节正文与图片来自项目的 `chapters/` 目录。
 
 ## 模块一：DSH 快速入门
 
@@ -18,7 +18,7 @@ description: "DeepSeek Harness 101 的六个模块、30 篇教程目录。"
 
 ## 模块二：DSH 核心功能
 
-- [DSH-201 · 代码上下文与文件工具：read、grep、glob、edit 与 apply_patch](02-core/01-files-and-code-context/)
+- [DSH-201 · 插件：查找、安装、开发与验证](02-core/01-plugins-and-verification/)
 - [DSH-202 · 命令执行与后台任务：Bash、job_* 与终端工具](02-core/02-shell-and-jobs/)
 - [DSH-203 · 长任务管理：计划模式、Goal 与待办清单](02-core/03-plan-goal-todo/)
 - [DSH-204 · 委派与协作：Subagent、Agent Teams 与共享任务板](02-core/04-subagents-and-agent-teams/)
@@ -35,12 +35,13 @@ description: "DeepSeek Harness 101 的六个模块、30 篇教程目录。"
 
 ## 模块四：DSH 项目实战
 
-- [DSH-401 · 项目一：接手陌生仓库，完成可复现的缺陷修复](04-projects/01-bugfix-and-regression/)
-- [DSH-402 · 项目二：用 Agent Teams 完成跨模块重构](04-projects/02-team-refactor/)
-- [DSH-403 · 项目三：用 Office 技能生成并校验项目周报](04-projects/03-office-weekly-report/)
-- [DSH-404 · 项目四：用 Schedule 搭建每日项目巡检](04-projects/04-scheduled-project-audit/)
-- [DSH-405 · 项目五：开发并验证一个可安装的插件包](04-projects/05-plugin-package/)
-- [DSH-406 · 项目六：用 Python SDK 将 DSH 接入自动化流水线](04-projects/06-python-sdk-pipeline/)
+- [DSH-401 · 项目一：打造你的专属 DeepSeek Harness 工作台](04-projects/01-personal-workbench/)
+- [DSH-402 · 项目二：接手陌生仓库，完成可复现的缺陷修复](04-projects/02-bugfix-and-regression/)
+- [DSH-403 · 项目三：用 Agent Teams 完成跨模块重构](04-projects/03-team-refactor/)
+- [DSH-404 · 项目四：用 Office 技能生成并校验项目周报](04-projects/04-office-weekly-report/)
+- [DSH-405 · 项目五：用 Schedule 搭建每日项目巡检](04-projects/05-scheduled-project-audit/)
+- [DSH-406 · 项目六：开发并验证一个可安装的插件包](04-projects/06-plugin-package/)
+- [DSH-407 · 项目七：用 Python SDK 将 DSH 接入自动化流水线](04-projects/07-python-sdk-pipeline/)
 
 ## 模块五：DSH 技术架构与源码分析
 

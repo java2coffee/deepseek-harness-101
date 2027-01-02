@@ -5,7 +5,7 @@ DSH 版本：0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726
 
 隔离方式
 - 每次运行使用全新 DSH_HOME、DSH_AGENTS_HOME、独立 HOME、临时工作目录和临时 Documents；关闭遥测。
-- 示例从 chapters/02-core/01-files-and-code-context/examples 复制到临时目录 demo-workspace，并在该副本中执行 git init 与初始提交。
+- 示例从当时的 chapters/02-core/01-files-and-code-context/examples 复制到临时目录 demo-workspace，并在该副本中执行 git init 与初始提交（该示例已于 2027-01-02 随 DSH-201 重写移除；复现时可换用任意只读测试仓库）。
 - 未使用本机现有 profile，未读取或复制真实 API Key、登录态或已有会话。
 
 模型与测试夹具的边界

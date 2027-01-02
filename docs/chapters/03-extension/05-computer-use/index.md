@@ -108,19 +108,19 @@ methods = 25 项（含 getCapabilities、getApp、screenshot、click、typeText 
 
 ## 技术图表
 
-![Computer use 插件详情与系统权限](imges/01-cua-permissions.png)
+![Computer use 插件详情与系统权限](images/01-cua-permissions.png)
 
 *图 1：隔离实例的真实 Computer use 详情页。可见 `Disable`、系统权限中的 Accessibility `Allowed` 与 Screen Recording `Request permission`。这张裁切到 Screen Recording 行为止，偏好开关与已保存应用权限不在此图内；它们的状态见正文、图 2 与公开证据。状态来自本次 macOS 机器，不代表其他机器。*
 
-![关闭系统鼠标键盘请求偏好](imges/02-cua-system-input-preference.png)
+![关闭系统鼠标键盘请求偏好](images/02-cua-system-input-preference.png)
 
 *图 2：同一插件页面的 Preferences 区域。开关已关闭；对应隔离 profile 的 `ui-cua.blockSystemInput: true`，随后 `getCapabilities()` 返回 `systemInput=false`。*
 
-![只读能力查询的工具详情](imges/03-cua-capabilities-allowed.png)
+![只读能力查询的工具详情](images/03-cua-capabilities-allowed.png)
 
 *图 3：Standard 模式会话展开 `Computer use` 工具后的只读调用。输入是 `getCapabilities`，输出可见 `permissions.accessibility=true`、`screenRecording=false`、`sessionLocked=false`、`systemInput=true`、`platform=macos` 等字段。assistant 文字为脚本化测试模型预设回复，不执行推理。*
 
-![阻止系统输入后的能力查询](imges/04-cua-capabilities-blocked.png)
+![阻止系统输入后的能力查询](images/04-cua-capabilities-blocked.png)
 
 *图 4：关闭偏好后新会话的同一查询，输出中 `systemInput=false`，其余已显示字段保持一致。两次调用都没有选择应用、截图或发送输入。*
 
@@ -165,4 +165,4 @@ methods = 25 项（含 getCapabilities、getApp、screenshot、click、typeText 
 
 ## 章节导航
 
-[← 上一篇](../04-mcp-integration/) ｜ [返回目录](../../../) ｜ [下一篇 →](../../04-projects/01-bugfix-and-regression/)
+[← 上一篇：DSH-304 MCP 扩展](../04-mcp-integration/) ｜ [返回目录](../../../) ｜ [下一篇：DSH-401 打造你的专属 DeepSeek Harness 工作台 →](../../04-projects/01-personal-workbench/)

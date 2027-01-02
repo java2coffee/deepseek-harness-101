@@ -43,11 +43,11 @@ current_model_button_after_selection=Select model, current local-test-model
 test_gateway_log=one GET /v1/models with Authorization: Bearer; no POST or chat completion request
 test_gateway_auth_header_value_not_logged=true
 
-screenshot_model_settings=chapters/01-quick-start/04-configure-models/imges/model-settings.png
+screenshot_model_settings=chapters/01-quick-start/04-configure-models/images/model-settings.png
 screenshot_model_settings_sha256=1b1e2aeae041a22627caa67f6e570b05553e03bac96abc4d96bb3c04a6a7530b
-screenshot_custom_form=chapters/01-quick-start/04-configure-models/imges/custom-provider-form.png
+screenshot_custom_form=chapters/01-quick-start/04-configure-models/images/custom-provider-form.png
 screenshot_custom_form_sha256=f188579fb68ad1dd7ae5767f03c94f383ef7a0729e781722d3270b2014ca3904
-screenshot_model_selector=chapters/01-quick-start/04-configure-models/imges/model-selector.png
+screenshot_model_selector=chapters/01-quick-start/04-configure-models/images/model-selector.png
 screenshot_model_selector_sha256=5dc16264b3d3be56542bf3aa7092aba0831d14d0e2e8aebe324738da54801863
 
 scope=The screenshots verify configuration, write-only credential handling, local model discovery, and model selection. They do not verify a real provider credential, real inference, quota, protocol compatibility with a real gateway, or model output. No chat/generation request was sent.

@@ -34,9 +34,9 @@ Skill 发现、优先级与按需加载
 - 该 overlay 仅作用于本次启动，没有写回 Profile 的包配置；没有在设置页选择该预设作为默认项，也没有用它运行会话。plugins 为空意味着该预设不挂载工具与 Skill。
 
 图片
-- imges/01-skill-tool-detail.png：TOOL 详情局部 1000x479，裁切盒 (270,170,1440,730)，来源 tool-expanded.png，PNG 无附加元数据。
-- imges/02-agent-preset-default.png：Agent presets 设置页上部 815x830，裁切盒 (320,130,1135,960)，来源 presets.png，PNG 无附加元数据。
-- imges/03-custom-agent-preset.png：设置页 Custom 分组 815x310，裁切盒 (320,610,1135,920)，来源 presets-scrolled.png，PNG 无附加元数据。
+- images/01-skill-tool-detail.png：TOOL 详情局部 1000x479，裁切盒 (270,170,1440,730)，来源 tool-expanded.png，PNG 无附加元数据。
+- images/02-agent-preset-default.png：Agent presets 设置页上部 815x830，裁切盒 (320,130,1135,960)，来源 presets.png，PNG 无附加元数据。
+- images/03-custom-agent-preset.png：设置页 Custom 分组 815x310，裁切盒 (320,610,1135,920)，来源 presets-scrolled.png，PNG 无附加元数据。
 - 三张图均为真实 DSH Web UI 局部裁切，未拼接、未重绘、未使用占位图；原始截图为 1440x1100。
 
 已验证与未验证

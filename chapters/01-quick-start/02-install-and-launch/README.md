@@ -18,7 +18,7 @@ DSH-101 说明了 DSH 适合放在什么位置；本章回到“第一次把它�
 ## 核心内容
 
 ### 三种入口怎么选
-![DeepSeek Harness 三种安装方式](imges/java2coffee-dsh-installation.png)
+![DeepSeek Harness 三种安装方式](images/java2coffee-dsh-installation.png)
 
 | 入口 | 适用平台 | 主要依赖 | 适合场景 |
 | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ DSH-101 说明了 DSH 适合放在什么位置；本章回到“第一次把它�
 
 1. 打开 [DeepSeek Harness 官网](https://www.deepseek.com/harness/) 或[官方下载页](https://www.deepseek.com/download/)，按当前平台选择安装包。官网当前列出 macOS（Apple 芯片）、Windows（x64）与 Linux（x64 AppImage），当前官方直链为 [macOS（Apple 芯片）](https://download.deepseek.com/desktop/dsh-latest-macos-arm64.dmg)、[Windows（x64）](https://download.deepseek.com/desktop/dsh-latest-windows-x64.exe) 与 [Linux（x64 AppImage）](https://download.deepseek.com/desktop/dsh-latest-linux-x64.AppImage)；文件名中的 `dsh-latest` 表示最新版，不固定版本。页面与下载链接会随版本更新，若直链失效，请回到官网重新获取。
 
-![DeepSeek Harness 官网桌面端下载入口](imges/desktop-download-page.png)
+![DeepSeek Harness 官网桌面端下载入口](images/desktop-download-page.png)
 
 *图 1：官网桌面端下载入口。页面内容与版本会随官网更新，请以实际下载页为准。*
 
@@ -61,7 +61,7 @@ DSH-101 说明了 DSH 适合放在什么位置；本章回到“第一次把它�
 
 确认模型能正常响应、能够看到工作区文件后，再尝试生成文档、整理表格或修改代码等任务。桌面版支持后台任务以及本地文件读写能力，但具体能力、审批行为和插件支持取决于安装版本与所安装的插件。
 
-![DeepSeek Harness 桌面端界面示例](imges/desktop-app-interface.png)
+![DeepSeek Harness 桌面端界面示例](images/desktop-app-interface.png)
 
 *图 2：桌面端界面示例。左侧为工作区与会话，右侧为对话区；具体布局与可用插件会随版本变化。*
 
@@ -94,7 +94,7 @@ dsh web
 
 首次运行需要下载包并初始化 `web` profile，耗时由网络决定；`npx` 可能询问是否安装，确认后输入 `y`。启动成功后终端会打印 `dsh web:` 开头的访问地址，等待出现该行再操作。
 
-![dsh web 的终端输出](imges/npm-web-ui-terminal.png)
+![dsh web 的终端输出](images/npm-web-ui-terminal.png)
 
 *图 3：`dsh web` 的终端输出示例。地址格式、是否自动打开浏览器等提示会随版本与启动参数变化；以本机实际输出为准。*
 
@@ -173,7 +173,7 @@ with DeepSeekHarness(
 print(result.final_response)
 ```
 
-每次启动都必须显式给出 `dsh_home`（或非空 `DSH_HOME`）；SDK 不会静默读取 `~/.dsh`。`cwd` 是 agent 工作区，`profile` 选择组合；上例使用 `sdk-minimal`。SDK 会延迟启动内置的 `dsh --profile sdk-minimal` 进程，并在上下文管理器退出前复用。`run()` 返回结果对象，`final_response` 是最终助手文本。自定义端点前先确认它与所装运行时的请求协议一致；SDK 的安装、最小示例、会话复用与 `danger-full-access` 边界见 [DSH-105](../05-dsh-python-sdk/README.md)，完整流水线示例见 DSH-406。
+每次启动都必须显式给出 `dsh_home`（或非空 `DSH_HOME`）；SDK 不会静默读取 `~/.dsh`。`cwd` 是 agent 工作区，`profile` 选择组合；上例使用 `sdk-minimal`。SDK 会延迟启动内置的 `dsh --profile sdk-minimal` 进程，并在上下文管理器退出前复用。`run()` 返回结果对象，`final_response` 是最终助手文本。自定义端点前先确认它与所装运行时的请求协议一致；SDK 的安装、最小示例、会话复用与 `danger-full-access` 边界见 [DSH-105](../05-dsh-python-sdk/README.md)，完整流水线示例见 DSH-407。
 
 ### 首次配置与第一个任务
 
@@ -228,9 +228,9 @@ Summarize this repository and identify its main packages.
 
 ## 技术图表
 
-![DSH Web UI 的本地启动与访问边界：npm registry 提供包，npx/CLI 启动 Web 服务，浏览器通过回环边界用 token 换取会话，服务读写本机数据目录](imges/java2coffee-local-startup-boundary.png)
+![DSH Web UI 的本地启动与访问边界：npm registry 提供包，npx/CLI 启动 Web 服务，浏览器通过回环边界用 token 换取会话，服务读写本机数据目录](images/java2coffee-local-startup-boundary.png)
 
-*图 4：DSH Web UI 的本地启动与访问边界。实线为启动与访问主路径，虚线表示模型凭据或空安装初始化等条件路径；只描述 npm/Web UI 的本机回环使用，不覆盖桌面版、Python SDK 或公网部署。图表源：[JSON](imges/archify/local-startup-boundary.json)｜[Archify HTML 源（本地打开可交互）](imges/archify/local-startup-boundary.html)。*
+*图 4：DSH Web UI 的本地启动与访问边界。实线为启动与访问主路径，虚线表示模型凭据或空安装初始化等条件路径；只描述 npm/Web UI 的本机回环使用，不覆盖桌面版、Python SDK 或公网部署。图表源：[JSON](images/archify/local-startup-boundary.json)｜[Archify HTML 源（本地打开可交互）](images/archify/local-startup-boundary.html)。*
 
 图中上半部说明 npm registry 只负责取包，浏览器和 Web 服务之间用“带 token 的启动 URL”建立第一次访问；底部三个节点是本机持久状态。默认工作区位于 `Documents/deepseek-harness/default-workspace`，与默认的 `~/.dsh`、`~/.agents` 是不同位置。图只展开 npm/Web UI 的启动和认证主线，不重复 DSH-101 的通用功能架构；反向代理、TLS、`--host` 非回环绑定、SSH 转发、桌面版与 Python SDK 均不在本图范围内。
 

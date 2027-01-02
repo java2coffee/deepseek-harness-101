@@ -22,7 +22,7 @@ MODULE_COUNTS = {
     "01-quick-start": 5,
     "02-core": 6,
     "03-extension": 5,
-    "04-projects": 6,
+    "04-projects": 7,
     "05-architecture": 5,
     "06-best-practices": 3,
 }

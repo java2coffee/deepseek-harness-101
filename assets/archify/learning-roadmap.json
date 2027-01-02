@@ -67,7 +67,7 @@
     },
     {
       "id": "m2_0",
-      "label": "文件与代码上下文",
+      "label": "插件查找与安装",
       "parent": "m2",
       "sublabel": "DSH-201"
     },
@@ -141,43 +141,49 @@
       "id": "m4",
       "label": "模块四：DSH 项目实战",
       "parent": "root",
-      "sublabel": "6 篇 · 主线"
+      "sublabel": "7 篇 · 主线"
     },
     {
       "id": "m4_0",
-      "label": "缺陷修复",
+      "label": "个人工作台",
       "parent": "m4",
       "sublabel": "DSH-401"
     },
     {
       "id": "m4_1",
-      "label": "Agent Teams 重构",
+      "label": "缺陷修复",
       "parent": "m4",
       "sublabel": "DSH-402"
     },
     {
       "id": "m4_2",
-      "label": "Office 周报",
+      "label": "Agent Teams 重构",
       "parent": "m4",
       "sublabel": "DSH-403"
     },
     {
       "id": "m4_3",
-      "label": "每日项目巡检",
+      "label": "Office 周报",
       "parent": "m4",
       "sublabel": "DSH-404"
     },
     {
       "id": "m4_4",
-      "label": "可安装插件包",
+      "label": "每日项目巡检",
       "parent": "m4",
       "sublabel": "DSH-405"
     },
     {
       "id": "m4_5",
-      "label": "Python SDK 流水线",
+      "label": "可安装插件包",
       "parent": "m4",
       "sublabel": "DSH-406"
+    },
+    {
+      "id": "m4_6",
+      "label": "Python SDK 流水线",
+      "parent": "m4",
+      "sublabel": "DSH-407"
     },
     {
       "id": "m5",

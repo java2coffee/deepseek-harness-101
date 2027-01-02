@@ -80,19 +80,19 @@ Team 不创建隔离工作区，成员默认继承创建者的当前工作目录
 
 ## 技术图表
 
-![Subagents 成员面板](imges/01-subagent-members.png)
+![Subagents 成员面板](images/01-subagent-members.png)
 
 *图 1：受控运行的 Session panel。Subagents 2 显示“继承上下文核对”和“全新上下文核对”两个成员均已出现完成勾选；这是面板投影，具体名称与来源见工具结果和子会话日志。*
 
-![Subagent 运行轨迹](imges/02-subagent-runtime-trace.png)
+![Subagent 运行轨迹](images/02-subagent-runtime-trace.png)
 
 *图 2：同一运行的 Trajectory。依次可见 `subagent`、`subagent_fork`、`list_agents`（`running=2, limit=8`）、两次 `send_message` 的 `message delivered` 结果、`wait_agent` 的 `{"timedOut":false}` 和两条 `Background subagent ... finished` 通知。*
 
-![Team 共享任务板](imges/03-team-task-board.png)
+![Team 共享任务板](images/03-team-task-board.png)
 
 *图 3：Team 会话重启后的 Shared tasks。两项任务都在，第一项已展开，显示描述与 `Owner: lead`，第二项仍列出；任务来自根会话日志的重放。*
 
-![Team 任务工具轨迹](imges/04-team-task-trace.png)
+![Team 任务工具轨迹](images/04-team-task-trace.png)
 
 *图 4：Team 运行的 Trajectory。可见两次 `team_task_create` 对 `task-1`、`task-2` 的返回、`team_task_list`，以及 `team_task_update` 调用后 `task-1` 返回 revision 2。右侧长参数与长结果被裁切，完整动作与所有权变化见公开证据。*
 

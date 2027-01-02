@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 1488 686" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="blueprint" data-quality-profile="showcase" data-tree-ui="" data-tree-direction="down" data-reader-fit="intrinsic-height" data-reader-min-text="10" style="--flow-cycle: 9.672s; width: 1488px; height: 686px; min-width: 0px;" width="1488" height="686" xmlns="http://www.w3.org/2000/svg" data-theme="light"><style>
+<svg viewBox="0 0 1488 755" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="blueprint" data-quality-profile="showcase" data-tree-ui="" data-tree-direction="down" data-reader-fit="intrinsic-height" data-reader-min-text="10" style="--flow-cycle: 9.672s; width: 1488px; height: 755px; min-width: 0px;" width="1488" height="755" xmlns="http://www.w3.org/2000/svg" data-theme="light"><style>
 /*
 JetBrains Mono variable WOFF2 subsets from Google Fonts service revision v24.
 These fixed bytes are shared by the viewer and its SVG/raster exports.
@@ -797,109 +797,120 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 @keyframes archify-relay-comet-26 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   2.256% { opacity: var(--flow-peak, 0.9); }
+  28.197% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  31.204%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+}
+@keyframes archify-relay-wake-26 { 
+  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  28.197% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  45.115%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+}
+@keyframes archify-relay-comet-27 { 
+  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  2.256% { opacity: var(--flow-peak, 0.9); }
   26.01% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
   29.018%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
-@keyframes archify-relay-wake-26 { 
+@keyframes archify-relay-wake-27 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   26.01% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
   42.928%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
-@keyframes archify-relay-comet-27 { 
+@keyframes archify-relay-comet-28 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   1.579% { opacity: var(--flow-peak, 0.9); }
   7.895% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
   10.903%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
-@keyframes archify-relay-wake-27 { 
+@keyframes archify-relay-wake-28 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   7.895% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
   24.813%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
-@keyframes archify-relay-comet-28 { 
+@keyframes archify-relay-comet-29 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   1.874% { opacity: var(--flow-peak, 0.9); }
   9.372% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
   12.38%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
-@keyframes archify-relay-wake-28 { 
+@keyframes archify-relay-wake-29 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   9.372% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
   26.29%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
-@keyframes archify-relay-comet-29 { 
+@keyframes archify-relay-comet-30 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   2.256% { opacity: var(--flow-peak, 0.9); }
   14.005% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
   17.012%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
-@keyframes archify-relay-wake-29 { 
+@keyframes archify-relay-wake-30 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   14.005% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
   30.923%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
-@keyframes archify-relay-comet-30 { 
+@keyframes archify-relay-comet-31 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   2.256% { opacity: var(--flow-peak, 0.9); }
   18.637% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
   21.645%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
-@keyframes archify-relay-wake-30 { 
+@keyframes archify-relay-wake-31 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   18.637% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
   35.555%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
-@keyframes archify-relay-comet-31 { 
+@keyframes archify-relay-comet-32 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   2.256% { opacity: var(--flow-peak, 0.9); }
   23.269% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
   26.277%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
-@keyframes archify-relay-wake-31 { 
+@keyframes archify-relay-wake-32 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   23.269% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
   40.187%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
-@keyframes archify-relay-comet-32 { 
+@keyframes archify-relay-comet-33 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   2.256% { opacity: var(--flow-peak, 0.9); }
   28.197% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
   31.204%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
-@keyframes archify-relay-wake-32 { 
+@keyframes archify-relay-wake-33 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   28.197% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
   45.115%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
-@keyframes archify-relay-comet-33 { 
+@keyframes archify-relay-comet-34 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   1.579% { opacity: var(--flow-peak, 0.9); }
   7.895% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
   10.903%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
-@keyframes archify-relay-wake-33 { 
+@keyframes archify-relay-wake-34 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   7.895% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
   24.813%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
-@keyframes archify-relay-comet-34 { 
+@keyframes archify-relay-comet-35 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   1.874% { opacity: var(--flow-peak, 0.9); }
   9.372% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
   12.38%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
-@keyframes archify-relay-wake-34 { 
+@keyframes archify-relay-wake-35 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   9.372% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
   26.29%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
-@keyframes archify-relay-comet-35 { 
+@keyframes archify-relay-comet-36 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   2.256% { opacity: var(--flow-peak, 0.9); }
   14.005% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
   17.012%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
-@keyframes archify-relay-wake-35 { 
+@keyframes archify-relay-wake-36 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   14.005% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
   30.923%, 100% { stroke-dashoffset: 0px; opacity: 0; }
@@ -984,143 +995,149 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 }
 @keyframes archify-relay-node-13 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
+  38.8% { filter: var(--ambient-node-base-filter, none); }
+  41.055%, 46.695% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  61.357% { filter: var(--ambient-node-base-filter, none); }
+}
+@keyframes archify-relay-node-14 { 
+  0%, 100% { filter: var(--ambient-node-base-filter, none); }
   19.438% { filter: var(--ambient-node-base-filter, none); }
   21.694%, 27.333% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   41.995% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-14 { 
+@keyframes archify-relay-node-15 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   20.915% { filter: var(--ambient-node-base-filter, none); }
   23.171%, 28.81% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   43.473% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-15 { 
+@keyframes archify-relay-node-16 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   25.548% { filter: var(--ambient-node-base-filter, none); }
   27.803%, 33.443% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   48.105% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-16 { 
+@keyframes archify-relay-node-17 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   30.18% { filter: var(--ambient-node-base-filter, none); }
   32.436%, 38.075% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   52.737% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-17 { 
+@keyframes archify-relay-node-18 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   34.812% { filter: var(--ambient-node-base-filter, none); }
   37.068%, 42.707% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   57.369% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-18 { 
+@keyframes archify-relay-node-19 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   35.785% { filter: var(--ambient-node-base-filter, none); }
   38.041%, 43.68% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   58.342% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-19 { 
+@keyframes archify-relay-node-20 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   37.263% { filter: var(--ambient-node-base-filter, none); }
   39.518%, 45.158% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   59.82% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-20 { 
+@keyframes archify-relay-node-21 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   41.895% { filter: var(--ambient-node-base-filter, none); }
   44.151%, 49.79% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   64.452% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-21 { 
+@keyframes archify-relay-node-22 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   46.527% { filter: var(--ambient-node-base-filter, none); }
   48.783%, 54.422% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   69.084% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-22 { 
+@keyframes archify-relay-node-23 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   51.16% { filter: var(--ambient-node-base-filter, none); }
   53.415%, 59.055% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   73.717% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-23 { 
+@keyframes archify-relay-node-24 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   36.759% { filter: var(--ambient-node-base-filter, none); }
   39.014%, 44.654% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   59.316% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-24 { 
+@keyframes archify-relay-node-25 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   38.236% { filter: var(--ambient-node-base-filter, none); }
   40.492%, 46.131% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   60.793% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-25 { 
+@keyframes archify-relay-node-26 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   42.868% { filter: var(--ambient-node-base-filter, none); }
   45.124%, 50.763% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   65.426% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-26 { 
+@keyframes archify-relay-node-27 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   47.501% { filter: var(--ambient-node-base-filter, none); }
   49.756%, 55.396% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   70.058% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-27 { 
+@keyframes archify-relay-node-28 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   52.133% { filter: var(--ambient-node-base-filter, none); }
   54.389%, 60.028% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   74.69% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-28 { 
+@keyframes archify-relay-node-29 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   56.765% { filter: var(--ambient-node-base-filter, none); }
   59.021%, 64.66% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   79.323% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-29 { 
+@keyframes archify-relay-node-30 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   37.971% { filter: var(--ambient-node-base-filter, none); }
   40.227%, 45.866% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   60.529% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-30 { 
+@keyframes archify-relay-node-31 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   39.449% { filter: var(--ambient-node-base-filter, none); }
   41.705%, 47.344% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   62.006% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-31 { 
+@keyframes archify-relay-node-32 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   44.081% { filter: var(--ambient-node-base-filter, none); }
   46.337%, 51.976% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   66.638% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-32 { 
+@keyframes archify-relay-node-33 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   48.713% { filter: var(--ambient-node-base-filter, none); }
   50.969%, 56.608% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   71.271% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-33 { 
+@keyframes archify-relay-node-34 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   53.346% { filter: var(--ambient-node-base-filter, none); }
   55.601%, 61.241% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   75.903% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-34 { 
+@keyframes archify-relay-node-35 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   37.971% { filter: var(--ambient-node-base-filter, none); }
   40.227%, 45.866% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   60.529% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-35 { 
+@keyframes archify-relay-node-36 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   39.449% { filter: var(--ambient-node-base-filter, none); }
   41.705%, 47.344% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   62.006% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-36 { 
+@keyframes archify-relay-node-37 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   44.081% { filter: var(--ambient-node-base-filter, none); }
   46.337%, 51.976% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
@@ -1167,7 +1184,7 @@ svg[data-tree-ui] [data-tree-expand-all]:is(:hover, :focus-visible) rect { strok
 svg[data-tree-ui]:not([data-tree-any-collapsed]) [data-tree-expand-all] { display: none; }
 svg[data-tree-ui] [data-node-id][data-emphasis] &gt; :is(.tree-root, .tree-branch, .tree-leaf) { stroke-width: 2.4; }
 :root, svg { --bg: #edf7fa; --grid: #b5d5e1; --canvas-dot: #e2e7ec; --text: #123344; --text-muted: #4e7486; --text-dim: #86a6b4; --text-faint: #577786; --text-heading: color-mix(in srgb,#4e7486 70%,#123344); --panel: rgba(249,253,255,0.94); --panel-border: #78aabd; --lane-fill: rgba(210,232,240,0.42); --lane-stroke: #83b2c4; --arrow: #6d93a5; --arrow-emphasis: #087f69; --arrow-security: #b32f50; --arrow-dashed: #6757a8; --edge-label: #4e7486; --mask: #f9fdff; --sigil-fill-mix: 13%; --sigil-stroke-mix: 93%; --frontend-fill: rgba(8,145,178,0.08); --frontend-stroke: #087f9c; --backend-fill: rgba(5,128,101,0.08); --backend-stroke: #08755f; --database-fill: rgba(100,75,180,0.08); --database-stroke: #6757a8; --cloud-fill: rgba(181,120,15,0.08); --cloud-stroke: #a86609; --security-fill: rgba(190,48,80,0.07); --security-stroke: #b32f50; --messagebus-fill: rgba(196,81,22,0.07); --messagebus-stroke: #b65120; --external-fill: rgba(79,112,128,0.08); --external-stroke: #506f7e; --frontend-card-fill: color-mix(in srgb,#087f9c 6%,#f9fdff); --backend-card-fill: color-mix(in srgb,#08755f 6%,#f9fdff); --database-card-fill: color-mix(in srgb,#6757a8 5%,#f9fdff); --cloud-card-fill: color-mix(in srgb,#a86609 5%,#f9fdff); --security-card-fill: color-mix(in srgb,#b32f50 5%,#f9fdff); --messagebus-card-fill: color-mix(in srgb,#b65120 6%,#f9fdff); --external-card-fill: color-mix(in srgb,#506f7e 6%,#f9fdff); --toolbar-bg: rgba(247,252,254,0.94); --toolbar-border: #8ab5c5; --toolbar-text: #294f61; --toolbar-hover: #ffffff; --toolbar-menu-bg: #f9fdff; --reader-accent: #077f9c; --sketch-region-fill: ; --sketch-region-stroke: ; --sketch-sg-fill: ; --sketch-sg-stroke: ; --sketch-hachure-opacity: ; --sketch-hachure-fill-opacity: ; --sketch-hachure-extra-display: ; --sketch-hachure-extra-fill-opacity: ; --sketch-edge-width: ; --sketch-soft-shadow-color: ; --sketch-soft-shadow-opacity: ; --sketch-shadow: ; --sketch-ink: ; --archify-active-label-clip: ; --archify-read-pill: ; --flow-cycle: ; --flow-halo-peak: ; --flow-glow-peak: ; --flow-tail-peak: ; --flow-head-peak: ; --flow-wake-peak: ; --flow-ripple-peak: ; --flow-peak: ; --tree-hue: ; --tree-wash: ; }
-</style><rect x="0" y="0" width="1488" height="686" fill="#edf7fa"/><metadata id="archify-software-notices">NOTICE
+</style><rect x="0" y="0" width="1488" height="755" fill="#edf7fa"/><metadata id="archify-software-notices">NOTICE
 Archify
 Copyright (c) 2026 tt-a1i (Archify)
 Copyright (c) 2025 Cocoon AI
@@ -1640,21 +1657,22 @@ opened. The complete license is preserved in
         <path data-edge-from="m4" data-edge-to="m4_3" data-edge-key="23" data-tree-ancestors="m4 root" data-composition-points="770,210;770,474.5;786,474.5" d="M 770 210 L 770 466.82 Q 770 474.5 777.68 474.5 L 786 474.5" class="a-default tree-edge tree-edge-hued tree-hue-frontend" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
         <path data-edge-from="m4" data-edge-to="m4_4" data-edge-key="24" data-tree-ancestors="m4 root" data-composition-points="770,210;770,543.5;786,543.5" d="M 770 210 L 770 535.82 Q 770 543.5 777.68 543.5 L 786 543.5" class="a-default tree-edge tree-edge-hued tree-hue-frontend" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
         <path data-edge-from="m4" data-edge-to="m4_5" data-edge-key="25" data-tree-ancestors="m4 root" data-composition-points="770,210;770,612.5;786,612.5" d="M 770 210 L 770 604.82 Q 770 612.5 777.68 612.5 L 786 612.5" class="a-default tree-edge tree-edge-hued tree-hue-frontend" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
-        <path data-edge-from="root" data-edge-to="m5" data-edge-key="26" data-tree-ancestors="root" data-composition-points="739,123;739,137;1103.5,137;1103.5,151" d="M 739 123 L 739 130.28 Q 739 137 745.72 137 L 1096.78 137 Q 1103.5 137 1103.5 143.72 L 1103.5 151" class="a-default tree-edge tree-edge-trunk" data-animate="edge" style="--step: 1;" stroke-width="1.8"/>
-        <path data-edge-from="m5" data-edge-to="m5_0" data-edge-key="27" data-tree-ancestors="m5 root" data-composition-points="1003,210;1003,267.5;1019,267.5" d="M 1003 210 L 1003 259.82 Q 1003 267.5 1010.68 267.5 L 1019 267.5" class="a-default tree-edge tree-edge-hued tree-hue-messagebus" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
-        <path data-edge-from="m5" data-edge-to="m5_1" data-edge-key="28" data-tree-ancestors="m5 root" data-composition-points="1003,210;1003,336.5;1019,336.5" d="M 1003 210 L 1003 328.82 Q 1003 336.5 1010.68 336.5 L 1019 336.5" class="a-default tree-edge tree-edge-hued tree-hue-messagebus" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
-        <path data-edge-from="m5" data-edge-to="m5_2" data-edge-key="29" data-tree-ancestors="m5 root" data-composition-points="1003,210;1003,405.5;1019,405.5" d="M 1003 210 L 1003 397.82 Q 1003 405.5 1010.68 405.5 L 1019 405.5" class="a-default tree-edge tree-edge-hued tree-hue-messagebus" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
-        <path data-edge-from="m5" data-edge-to="m5_3" data-edge-key="30" data-tree-ancestors="m5 root" data-composition-points="1003,210;1003,474.5;1019,474.5" d="M 1003 210 L 1003 466.82 Q 1003 474.5 1010.68 474.5 L 1019 474.5" class="a-default tree-edge tree-edge-hued tree-hue-messagebus" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
-        <path data-edge-from="m5" data-edge-to="m5_4" data-edge-key="31" data-tree-ancestors="m5 root" data-composition-points="1003,210;1003,543.5;1019,543.5" d="M 1003 210 L 1003 535.82 Q 1003 543.5 1010.68 543.5 L 1019 543.5" class="a-default tree-edge tree-edge-hued tree-hue-messagebus" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
-        <path data-edge-from="root" data-edge-to="m6" data-edge-key="32" data-tree-ancestors="root" data-composition-points="739,123;739,137;1348,137;1348,151" d="M 739 123 L 739 130.28 Q 739 137 745.72 137 L 1341.28 137 Q 1348 137 1348 143.72 L 1348 151" class="a-default tree-edge tree-edge-trunk" data-animate="edge" style="--step: 1;" stroke-width="1.8"/>
-        <path data-edge-from="m6" data-edge-to="m6_0" data-edge-key="33" data-tree-ancestors="m6 root" data-composition-points="1272,210;1272,267.5;1288,267.5" d="M 1272 210 L 1272 259.82 Q 1272 267.5 1279.68 267.5 L 1288 267.5" class="a-default tree-edge tree-edge-hued tree-hue-external" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
-        <path data-edge-from="m6" data-edge-to="m6_1" data-edge-key="34" data-tree-ancestors="m6 root" data-composition-points="1272,210;1272,336.5;1288,336.5" d="M 1272 210 L 1272 328.82 Q 1272 336.5 1279.68 336.5 L 1288 336.5" class="a-default tree-edge tree-edge-hued tree-hue-external" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
-        <path data-edge-from="m6" data-edge-to="m6_2" data-edge-key="35" data-tree-ancestors="m6 root" data-composition-points="1272,210;1272,405.5;1288,405.5" d="M 1272 210 L 1272 397.82 Q 1272 405.5 1279.68 405.5 L 1288 405.5" class="a-default tree-edge tree-edge-hued tree-hue-external" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
+        <path data-edge-from="m4" data-edge-to="m4_6" data-edge-key="26" data-tree-ancestors="m4 root" data-composition-points="770,210;770,681.5;786,681.5" d="M 770 210 L 770 673.82 Q 770 681.5 777.68 681.5 L 786 681.5" class="a-default tree-edge tree-edge-hued tree-hue-frontend" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
+        <path data-edge-from="root" data-edge-to="m5" data-edge-key="27" data-tree-ancestors="root" data-composition-points="739,123;739,137;1103.5,137;1103.5,151" d="M 739 123 L 739 130.28 Q 739 137 745.72 137 L 1096.78 137 Q 1103.5 137 1103.5 143.72 L 1103.5 151" class="a-default tree-edge tree-edge-trunk" data-animate="edge" style="--step: 1;" stroke-width="1.8"/>
+        <path data-edge-from="m5" data-edge-to="m5_0" data-edge-key="28" data-tree-ancestors="m5 root" data-composition-points="1003,210;1003,267.5;1019,267.5" d="M 1003 210 L 1003 259.82 Q 1003 267.5 1010.68 267.5 L 1019 267.5" class="a-default tree-edge tree-edge-hued tree-hue-messagebus" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
+        <path data-edge-from="m5" data-edge-to="m5_1" data-edge-key="29" data-tree-ancestors="m5 root" data-composition-points="1003,210;1003,336.5;1019,336.5" d="M 1003 210 L 1003 328.82 Q 1003 336.5 1010.68 336.5 L 1019 336.5" class="a-default tree-edge tree-edge-hued tree-hue-messagebus" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
+        <path data-edge-from="m5" data-edge-to="m5_2" data-edge-key="30" data-tree-ancestors="m5 root" data-composition-points="1003,210;1003,405.5;1019,405.5" d="M 1003 210 L 1003 397.82 Q 1003 405.5 1010.68 405.5 L 1019 405.5" class="a-default tree-edge tree-edge-hued tree-hue-messagebus" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
+        <path data-edge-from="m5" data-edge-to="m5_3" data-edge-key="31" data-tree-ancestors="m5 root" data-composition-points="1003,210;1003,474.5;1019,474.5" d="M 1003 210 L 1003 466.82 Q 1003 474.5 1010.68 474.5 L 1019 474.5" class="a-default tree-edge tree-edge-hued tree-hue-messagebus" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
+        <path data-edge-from="m5" data-edge-to="m5_4" data-edge-key="32" data-tree-ancestors="m5 root" data-composition-points="1003,210;1003,543.5;1019,543.5" d="M 1003 210 L 1003 535.82 Q 1003 543.5 1010.68 543.5 L 1019 543.5" class="a-default tree-edge tree-edge-hued tree-hue-messagebus" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
+        <path data-edge-from="root" data-edge-to="m6" data-edge-key="33" data-tree-ancestors="root" data-composition-points="739,123;739,137;1348,137;1348,151" d="M 739 123 L 739 130.28 Q 739 137 745.72 137 L 1341.28 137 Q 1348 137 1348 143.72 L 1348 151" class="a-default tree-edge tree-edge-trunk" data-animate="edge" style="--step: 1;" stroke-width="1.8"/>
+        <path data-edge-from="m6" data-edge-to="m6_0" data-edge-key="34" data-tree-ancestors="m6 root" data-composition-points="1272,210;1272,267.5;1288,267.5" d="M 1272 210 L 1272 259.82 Q 1272 267.5 1279.68 267.5 L 1288 267.5" class="a-default tree-edge tree-edge-hued tree-hue-external" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
+        <path data-edge-from="m6" data-edge-to="m6_1" data-edge-key="35" data-tree-ancestors="m6 root" data-composition-points="1272,210;1272,336.5;1288,336.5" d="M 1272 210 L 1272 328.82 Q 1272 336.5 1279.68 336.5 L 1288 336.5" class="a-default tree-edge tree-edge-hued tree-hue-external" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
+        <path data-edge-from="m6" data-edge-to="m6_2" data-edge-key="36" data-tree-ancestors="m6 root" data-composition-points="1272,210;1272,405.5;1288,405.5" d="M 1272 210 L 1272 397.82 Q 1272 405.5 1279.68 405.5 L 1288 405.5" class="a-default tree-edge tree-edge-hued tree-hue-external" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
         <g data-graph-role="connector-junctions" aria-hidden="true" pointer-events="none">
           <circle data-connector-junction="branch" data-junction-keys="0 6" data-junction-vertex="360 137" data-junction-back="-1 0" data-junction-limit="14" data-tree-ancestors="root" cx="366.72" cy="137" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
           <circle data-connector-junction="branch" data-junction-keys="0 13 6" data-junction-vertex="618 137" data-junction-back="-1 0" data-junction-limit="14" data-tree-ancestors="root" cx="624.72" cy="137" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
-          <circle data-connector-junction="branch" data-junction-keys="19 26 32" data-junction-vertex="846 137" data-junction-back="1 0" data-junction-limit="14" data-tree-ancestors="root" cx="839.28" cy="137" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
-          <circle data-connector-junction="branch" data-junction-keys="26 32" data-junction-vertex="1103.5 137" data-junction-back="1 0" data-junction-limit="14" data-tree-ancestors="root" cx="1096.78" cy="137" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
+          <circle data-connector-junction="branch" data-junction-keys="19 27 33" data-junction-vertex="846 137" data-junction-back="1 0" data-junction-limit="14" data-tree-ancestors="root" cx="839.28" cy="137" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
+          <circle data-connector-junction="branch" data-junction-keys="27 33" data-junction-vertex="1103.5 137" data-junction-back="1 0" data-junction-limit="14" data-tree-ancestors="root" cx="1096.78" cy="137" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
         </g>
 
         <!-- Nodes -->
@@ -1682,7 +1700,7 @@ opened. The complete license is preserved in
           
 
           <rect x="70" y="238" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="70" y="238" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-29;" stroke-width="1"/>
+          <rect x="70" y="238" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-30;" stroke-width="1"/>
           <path class="tree-accent" d="M 74.5 247 V 288" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="70" cy="267.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="86" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="86" y="262.5">认识 DSH</tspan></text>
@@ -1692,7 +1710,7 @@ opened. The complete license is preserved in
           
 
           <rect x="70" y="307" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="70" y="307" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-30;" stroke-width="1"/>
+          <rect x="70" y="307" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-31;" stroke-width="1"/>
           <path class="tree-accent" d="M 74.5 316 V 357" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="70" cy="336.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="86" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="86" y="331.5">安装与启动</tspan></text>
@@ -1702,7 +1720,7 @@ opened. The complete license is preserved in
           
 
           <rect x="70" y="376" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="70" y="376" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-31;" stroke-width="1"/>
+          <rect x="70" y="376" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-32;" stroke-width="1"/>
           <path class="tree-accent" d="M 74.5 385 V 426" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="70" cy="405.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="86" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="86" y="400.5">桌面版使用</tspan></text>
@@ -1712,7 +1730,7 @@ opened. The complete license is preserved in
           
 
           <rect x="70" y="445" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="70" y="445" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-32;" stroke-width="1"/>
+          <rect x="70" y="445" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-33;" stroke-width="1"/>
           <path class="tree-accent" d="M 74.5 454 V 495" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="70" cy="474.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="86" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="86" y="469.5">模型与凭据</tspan></text>
@@ -1722,7 +1740,7 @@ opened. The complete license is preserved in
           
 
           <rect x="70" y="514" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="70" y="514" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-33;" stroke-width="1"/>
+          <rect x="70" y="514" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-34;" stroke-width="1"/>
           <path class="tree-accent" d="M 74.5 523 V 564" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="70" cy="543.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="86" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="86" y="538.5">Python SDK</tspan></text>
@@ -1738,21 +1756,21 @@ opened. The complete license is preserved in
           <text data-node-label="" x="360" class="t-primary tree-label" font-size="13" font-weight="700" text-anchor="middle"><tspan x="360" y="175.5">模块二：DSH 核心功能</tspan></text>
           <text x="360" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="360" y="194.5">6 篇 · 主线</tspan></text>
         </g>
-        <g id="node-m2_0" data-node-id="m2_0" data-node-label="文件与代码上下文" tabindex="0" role="button" aria-label="聚焦文件与代码上下文，DSH-201, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-201" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m2 root" class="tree-hue-database"><title>文件与代码上下文 · DSH-201 · 叶子节点</title>
+        <g id="node-m2_0" data-node-id="m2_0" data-node-label="插件查找与安装" tabindex="0" role="button" aria-label="聚焦插件查找与安装，DSH-201, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-201" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m2 root" class="tree-hue-database"><title>插件查找与安装 · DSH-201 · 叶子节点</title>
           
 
           <rect x="300" y="238" width="188" height="59" rx="10" class="c-mask"/>
-          <rect x="300" y="238" width="188" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-23;" stroke-width="1"/>
+          <rect x="300" y="238" width="188" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-24;" stroke-width="1"/>
           <path class="tree-accent" d="M 304.5 247 V 288" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="300" cy="267.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
-          <text data-node-label="" x="316" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="316" y="262.5">文件与代码上下文</tspan></text>
+          <text data-node-label="" x="316" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="316" y="262.5">插件查找与安装</tspan></text>
           <text x="316" class="t-muted tree-sublabel" font-size="11" text-anchor="start"><tspan x="316" y="281.5">DSH-201</tspan></text>
         </g>
         <g id="node-m2_1" data-node-id="m2_1" data-node-label="Bash 与后台任务" tabindex="0" role="button" aria-label="聚焦Bash 与后台任务，DSH-202, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-202" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m2 root" class="tree-hue-database"><title>Bash 与后台任务 · DSH-202 · 叶子节点</title>
           
 
           <rect x="300" y="307" width="188" height="59" rx="10" class="c-mask"/>
-          <rect x="300" y="307" width="188" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-24;" stroke-width="1"/>
+          <rect x="300" y="307" width="188" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-25;" stroke-width="1"/>
           <path class="tree-accent" d="M 304.5 316 V 357" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="300" cy="336.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="316" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="316" y="331.5">Bash 与后台任务</tspan></text>
@@ -1762,7 +1780,7 @@ opened. The complete license is preserved in
           
 
           <rect x="300" y="376" width="188" height="59" rx="10" class="c-mask"/>
-          <rect x="300" y="376" width="188" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-25;" stroke-width="1"/>
+          <rect x="300" y="376" width="188" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-26;" stroke-width="1"/>
           <path class="tree-accent" d="M 304.5 385 V 426" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="300" cy="405.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="316" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="316" y="400.5">计划、Goal 与待办</tspan></text>
@@ -1772,7 +1790,7 @@ opened. The complete license is preserved in
           
 
           <rect x="300" y="445" width="188" height="59" rx="10" class="c-mask"/>
-          <rect x="300" y="445" width="188" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-26;" stroke-width="1"/>
+          <rect x="300" y="445" width="188" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-27;" stroke-width="1"/>
           <path class="tree-accent" d="M 304.5 454 V 495" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="300" cy="474.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="316" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="316" y="469.5">Subagent 与 Teams</tspan></text>
@@ -1782,7 +1800,7 @@ opened. The complete license is preserved in
           
 
           <rect x="300" y="514" width="188" height="59" rx="10" class="c-mask"/>
-          <rect x="300" y="514" width="188" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-27;" stroke-width="1"/>
+          <rect x="300" y="514" width="188" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-28;" stroke-width="1"/>
           <path class="tree-accent" d="M 304.5 523 V 564" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="300" cy="543.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="316" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="316" y="538.5">联网、视觉与 Office</tspan></text>
@@ -1792,7 +1810,7 @@ opened. The complete license is preserved in
           
 
           <rect x="300" y="583" width="188" height="59" rx="10" class="c-mask"/>
-          <rect x="300" y="583" width="188" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-28;" stroke-width="1"/>
+          <rect x="300" y="583" width="188" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-29;" stroke-width="1"/>
           <path class="tree-accent" d="M 304.5 592 V 633" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="300" cy="612.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="316" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="316" y="607.5">Schedule 自动化</tspan></text>
@@ -1812,7 +1830,7 @@ opened. The complete license is preserved in
           
 
           <rect x="550" y="238" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="550" y="238" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-13;" stroke-width="1"/>
+          <rect x="550" y="238" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-14;" stroke-width="1"/>
           <path class="tree-accent" d="M 554.5 247 V 288" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="550" cy="267.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="566" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="566" y="262.5">插件管理</tspan></text>
@@ -1822,7 +1840,7 @@ opened. The complete license is preserved in
           
 
           <rect x="550" y="307" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="550" y="307" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-14;" stroke-width="1"/>
+          <rect x="550" y="307" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-15;" stroke-width="1"/>
           <path class="tree-accent" d="M 554.5 316 V 357" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="550" cy="336.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="566" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="566" y="331.5">编写工具插件</tspan></text>
@@ -1832,7 +1850,7 @@ opened. The complete license is preserved in
           
 
           <rect x="550" y="376" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="550" y="376" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-15;" stroke-width="1"/>
+          <rect x="550" y="376" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-16;" stroke-width="1"/>
           <path class="tree-accent" d="M 554.5 385 V 426" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="550" cy="405.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="566" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="566" y="400.5">Skills 与预设</tspan></text>
@@ -1842,7 +1860,7 @@ opened. The complete license is preserved in
           
 
           <rect x="550" y="445" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="550" y="445" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-16;" stroke-width="1"/>
+          <rect x="550" y="445" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-17;" stroke-width="1"/>
           <path class="tree-accent" d="M 554.5 454 V 495" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="550" cy="474.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="566" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="566" y="469.5">MCP 扩展</tspan></text>
@@ -1852,13 +1870,13 @@ opened. The complete license is preserved in
           
 
           <rect x="550" y="514" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="550" y="514" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-17;" stroke-width="1"/>
+          <rect x="550" y="514" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-18;" stroke-width="1"/>
           <path class="tree-accent" d="M 554.5 523 V 564" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="550" cy="543.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="566" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="566" y="538.5">自动电脑操作</tspan></text>
           <text x="566" class="t-muted tree-sublabel" font-size="11" text-anchor="start"><tspan x="566" y="557.5">DSH-305</tspan></text>
         </g>
-        <g id="node-m4" data-node-id="m4" data-node-label="模块四：DSH 项目实战" tabindex="0" role="button" aria-label="聚焦模块四：DSH 项目实战，6 篇 · 主线, 分支" aria-pressed="false" data-node-kind="backend" data-node-sublabel="6 篇 · 主线" data-node-context="分支" data-tree-depth="1" data-tree-ancestors="root" class="tree-hue-frontend"><title>模块四：DSH 项目实战 · 6 篇 · 主线 · 分支</title>
+        <g id="node-m4" data-node-id="m4" data-node-label="模块四：DSH 项目实战" tabindex="0" role="button" aria-label="聚焦模块四：DSH 项目实战，7 篇 · 主线, 分支" aria-pressed="false" data-node-kind="backend" data-node-sublabel="7 篇 · 主线" data-node-context="分支" data-tree-depth="1" data-tree-ancestors="root" class="tree-hue-frontend"><title>模块四：DSH 项目实战 · 7 篇 · 主线 · 分支</title>
           
           <rect data-tree-stack="" x="753" y="156" width="196" height="59" rx="10" class="tree-stack-backend" stroke-width="1.2"/>
           <rect x="748" y="151" width="196" height="59" rx="10" class="c-mask"/>
@@ -1866,67 +1884,77 @@ opened. The complete license is preserved in
 
           <circle cx="846" cy="151" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="846" class="t-primary tree-label" font-size="13" font-weight="700" text-anchor="middle"><tspan x="846" y="175.5">模块四：DSH 项目实战</tspan></text>
-          <text x="846" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="846" y="194.5">6 篇 · 主线</tspan></text>
+          <text x="846" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="846" y="194.5">7 篇 · 主线</tspan></text>
         </g>
-        <g id="node-m4_0" data-node-id="m4_0" data-node-label="缺陷修复" tabindex="0" role="button" aria-label="聚焦缺陷修复，DSH-401, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-401" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m4 root" class="tree-hue-frontend"><title>缺陷修复 · DSH-401 · 叶子节点</title>
+        <g id="node-m4_0" data-node-id="m4_0" data-node-label="个人工作台" tabindex="0" role="button" aria-label="聚焦个人工作台，DSH-401, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-401" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m4 root" class="tree-hue-frontend"><title>个人工作台 · DSH-401 · 叶子节点</title>
           
 
           <rect x="786" y="238" width="171" height="59" rx="10" class="c-mask"/>
           <rect x="786" y="238" width="171" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-7;" stroke-width="1"/>
           <path class="tree-accent" d="M 790.5 247 V 288" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="786" cy="267.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
-          <text data-node-label="" x="802" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="802" y="262.5">缺陷修复</tspan></text>
+          <text data-node-label="" x="802" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="802" y="262.5">个人工作台</tspan></text>
           <text x="802" class="t-muted tree-sublabel" font-size="11" text-anchor="start"><tspan x="802" y="281.5">DSH-401</tspan></text>
         </g>
-        <g id="node-m4_1" data-node-id="m4_1" data-node-label="Agent Teams 重构" tabindex="0" role="button" aria-label="聚焦Agent Teams 重构，DSH-402, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-402" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m4 root" class="tree-hue-frontend"><title>Agent Teams 重构 · DSH-402 · 叶子节点</title>
+        <g id="node-m4_1" data-node-id="m4_1" data-node-label="缺陷修复" tabindex="0" role="button" aria-label="聚焦缺陷修复，DSH-402, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-402" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m4 root" class="tree-hue-frontend"><title>缺陷修复 · DSH-402 · 叶子节点</title>
           
 
           <rect x="786" y="307" width="171" height="59" rx="10" class="c-mask"/>
           <rect x="786" y="307" width="171" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-8;" stroke-width="1"/>
           <path class="tree-accent" d="M 790.5 316 V 357" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="786" cy="336.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
-          <text data-node-label="" x="802" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="802" y="331.5">Agent Teams 重构</tspan></text>
+          <text data-node-label="" x="802" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="802" y="331.5">缺陷修复</tspan></text>
           <text x="802" class="t-muted tree-sublabel" font-size="11" text-anchor="start"><tspan x="802" y="350.5">DSH-402</tspan></text>
         </g>
-        <g id="node-m4_2" data-node-id="m4_2" data-node-label="Office 周报" tabindex="0" role="button" aria-label="聚焦Office 周报，DSH-403, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-403" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m4 root" class="tree-hue-frontend"><title>Office 周报 · DSH-403 · 叶子节点</title>
+        <g id="node-m4_2" data-node-id="m4_2" data-node-label="Agent Teams 重构" tabindex="0" role="button" aria-label="聚焦Agent Teams 重构，DSH-403, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-403" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m4 root" class="tree-hue-frontend"><title>Agent Teams 重构 · DSH-403 · 叶子节点</title>
           
 
           <rect x="786" y="376" width="171" height="59" rx="10" class="c-mask"/>
           <rect x="786" y="376" width="171" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-9;" stroke-width="1"/>
           <path class="tree-accent" d="M 790.5 385 V 426" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="786" cy="405.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
-          <text data-node-label="" x="802" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="802" y="400.5">Office 周报</tspan></text>
+          <text data-node-label="" x="802" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="802" y="400.5">Agent Teams 重构</tspan></text>
           <text x="802" class="t-muted tree-sublabel" font-size="11" text-anchor="start"><tspan x="802" y="419.5">DSH-403</tspan></text>
         </g>
-        <g id="node-m4_3" data-node-id="m4_3" data-node-label="每日项目巡检" tabindex="0" role="button" aria-label="聚焦每日项目巡检，DSH-404, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-404" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m4 root" class="tree-hue-frontend"><title>每日项目巡检 · DSH-404 · 叶子节点</title>
+        <g id="node-m4_3" data-node-id="m4_3" data-node-label="Office 周报" tabindex="0" role="button" aria-label="聚焦Office 周报，DSH-404, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-404" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m4 root" class="tree-hue-frontend"><title>Office 周报 · DSH-404 · 叶子节点</title>
           
 
           <rect x="786" y="445" width="171" height="59" rx="10" class="c-mask"/>
           <rect x="786" y="445" width="171" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-10;" stroke-width="1"/>
           <path class="tree-accent" d="M 790.5 454 V 495" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="786" cy="474.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
-          <text data-node-label="" x="802" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="802" y="469.5">每日项目巡检</tspan></text>
+          <text data-node-label="" x="802" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="802" y="469.5">Office 周报</tspan></text>
           <text x="802" class="t-muted tree-sublabel" font-size="11" text-anchor="start"><tspan x="802" y="488.5">DSH-404</tspan></text>
         </g>
-        <g id="node-m4_4" data-node-id="m4_4" data-node-label="可安装插件包" tabindex="0" role="button" aria-label="聚焦可安装插件包，DSH-405, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-405" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m4 root" class="tree-hue-frontend"><title>可安装插件包 · DSH-405 · 叶子节点</title>
+        <g id="node-m4_4" data-node-id="m4_4" data-node-label="每日项目巡检" tabindex="0" role="button" aria-label="聚焦每日项目巡检，DSH-405, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-405" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m4 root" class="tree-hue-frontend"><title>每日项目巡检 · DSH-405 · 叶子节点</title>
           
 
           <rect x="786" y="514" width="171" height="59" rx="10" class="c-mask"/>
           <rect x="786" y="514" width="171" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-11;" stroke-width="1"/>
           <path class="tree-accent" d="M 790.5 523 V 564" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="786" cy="543.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
-          <text data-node-label="" x="802" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="802" y="538.5">可安装插件包</tspan></text>
+          <text data-node-label="" x="802" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="802" y="538.5">每日项目巡检</tspan></text>
           <text x="802" class="t-muted tree-sublabel" font-size="11" text-anchor="start"><tspan x="802" y="557.5">DSH-405</tspan></text>
         </g>
-        <g id="node-m4_5" data-node-id="m4_5" data-node-label="Python SDK 流水线" tabindex="0" role="button" aria-label="聚焦Python SDK 流水线，DSH-406, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-406" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m4 root" class="tree-hue-frontend"><title>Python SDK 流水线 · DSH-406 · 叶子节点</title>
+        <g id="node-m4_5" data-node-id="m4_5" data-node-label="可安装插件包" tabindex="0" role="button" aria-label="聚焦可安装插件包，DSH-406, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-406" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m4 root" class="tree-hue-frontend"><title>可安装插件包 · DSH-406 · 叶子节点</title>
           
 
           <rect x="786" y="583" width="171" height="59" rx="10" class="c-mask"/>
           <rect x="786" y="583" width="171" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-12;" stroke-width="1"/>
           <path class="tree-accent" d="M 790.5 592 V 633" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="786" cy="612.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
-          <text data-node-label="" x="802" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="802" y="607.5">Python SDK 流水线</tspan></text>
+          <text data-node-label="" x="802" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="802" y="607.5">可安装插件包</tspan></text>
           <text x="802" class="t-muted tree-sublabel" font-size="11" text-anchor="start"><tspan x="802" y="626.5">DSH-406</tspan></text>
+        </g>
+        <g id="node-m4_6" data-node-id="m4_6" data-node-label="Python SDK 流水线" tabindex="0" role="button" aria-label="聚焦Python SDK 流水线，DSH-407, 叶子节点" aria-pressed="false" data-node-kind="external" data-node-sublabel="DSH-407" data-node-context="叶子节点" data-tree-depth="2" data-tree-ancestors="m4 root" class="tree-hue-frontend"><title>Python SDK 流水线 · DSH-407 · 叶子节点</title>
+          
+
+          <rect x="786" y="652" width="171" height="59" rx="10" class="c-mask"/>
+          <rect x="786" y="652" width="171" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-13;" stroke-width="1"/>
+          <path class="tree-accent" d="M 790.5 661 V 702" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <circle cx="786" cy="681.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
+          <text data-node-label="" x="802" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="802" y="676.5">Python SDK 流水线</tspan></text>
+          <text x="802" class="t-muted tree-sublabel" font-size="11" text-anchor="start"><tspan x="802" y="695.5">DSH-407</tspan></text>
         </g>
         <g id="node-m5" data-node-id="m5" data-node-label="模块五：技术架构与源码分析" tabindex="0" role="button" aria-label="聚焦模块五：技术架构与源码分析，5 篇 · 进阶 / 可选, 分支" aria-pressed="false" data-node-kind="backend" data-node-sublabel="5 篇 · 进阶 / 可选" data-node-context="分支" data-tree-depth="1" data-tree-ancestors="root" class="tree-hue-messagebus"><title>模块五：技术架构与源码分析 · 5 篇 · 进阶 / 可选 · 分支</title>
           
@@ -1942,7 +1970,7 @@ opened. The complete license is preserved in
           
 
           <rect x="1019" y="238" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="1019" y="238" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-18;" stroke-width="1"/>
+          <rect x="1019" y="238" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-19;" stroke-width="1"/>
           <path class="tree-accent" d="M 1023.5 247 V 288" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="1019" cy="267.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1035" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="1035" y="262.5">Cordis 与插件树</tspan></text>
@@ -1952,7 +1980,7 @@ opened. The complete license is preserved in
           
 
           <rect x="1019" y="307" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="1019" y="307" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-19;" stroke-width="1"/>
+          <rect x="1019" y="307" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-20;" stroke-width="1"/>
           <path class="tree-accent" d="M 1023.5 316 V 357" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="1019" cy="336.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1035" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="1035" y="331.5">Agent Loop</tspan></text>
@@ -1962,7 +1990,7 @@ opened. The complete license is preserved in
           
 
           <rect x="1019" y="376" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="1019" y="376" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-20;" stroke-width="1"/>
+          <rect x="1019" y="376" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-21;" stroke-width="1"/>
           <path class="tree-accent" d="M 1023.5 385 V 426" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="1019" cy="405.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1035" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="1035" y="400.5">工具流水线</tspan></text>
@@ -1972,7 +2000,7 @@ opened. The complete license is preserved in
           
 
           <rect x="1019" y="445" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="1019" y="445" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-21;" stroke-width="1"/>
+          <rect x="1019" y="445" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-22;" stroke-width="1"/>
           <path class="tree-accent" d="M 1023.5 454 V 495" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="1019" cy="474.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1035" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="1035" y="469.5">会话日志与恢复</tspan></text>
@@ -1982,7 +2010,7 @@ opened. The complete license is preserved in
           
 
           <rect x="1019" y="514" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="1019" y="514" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-22;" stroke-width="1"/>
+          <rect x="1019" y="514" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-23;" stroke-width="1"/>
           <path class="tree-accent" d="M 1023.5 523 V 564" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="1019" cy="543.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1035" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="1035" y="538.5">多智能体运行时</tspan></text>
@@ -2002,7 +2030,7 @@ opened. The complete license is preserved in
           
 
           <rect x="1288" y="238" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="1288" y="238" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-34;" stroke-width="1"/>
+          <rect x="1288" y="238" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-35;" stroke-width="1"/>
           <path class="tree-accent" d="M 1292.5 247 V 288" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="1288" cy="267.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1304" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="1304" y="262.5">项目上下文</tspan></text>
@@ -2012,7 +2040,7 @@ opened. The complete license is preserved in
           
 
           <rect x="1288" y="307" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="1288" y="307" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-35;" stroke-width="1"/>
+          <rect x="1288" y="307" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-36;" stroke-width="1"/>
           <path class="tree-accent" d="M 1292.5 316 V 357" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="1288" cy="336.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1304" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="1304" y="331.5">模型与成本</tspan></text>
@@ -2022,7 +2050,7 @@ opened. The complete license is preserved in
           
 
           <rect x="1288" y="376" width="168" height="59" rx="10" class="c-mask"/>
-          <rect x="1288" y="376" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-36;" stroke-width="1"/>
+          <rect x="1288" y="376" width="168" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-37;" stroke-width="1"/>
           <path class="tree-accent" d="M 1292.5 385 V 426" stroke-width="3" stroke-linecap="round" fill="none"/>
           <circle cx="1288" cy="405.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1304" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="start"><tspan x="1304" y="400.5">安全与可复现交付</tspan></text>
@@ -2030,14 +2058,14 @@ opened. The complete license is preserved in
         </g>
 
         <!-- Branch toggles -->
-        <g data-tree-toggle="root" data-tree-count="36" data-tree-label-collapse="收起 DSH 学习路线（下方 36 项）" data-tree-label-expand="展开 DSH 学习路线（已隐藏 36 项）" role="button" tabindex="0" aria-expanded="true" aria-label="收起 DSH 学习路线（下方 36 项）" class="tree-hue-root">
+        <g data-tree-toggle="root" data-tree-count="37" data-tree-label-collapse="收起 DSH 学习路线（下方 37 项）" data-tree-label-expand="展开 DSH 学习路线（已隐藏 37 项）" role="button" tabindex="0" aria-expanded="true" aria-label="收起 DSH 学习路线（下方 37 项）" class="tree-hue-root">
           <circle cx="739" cy="123" r="14.5" class="tree-toggle-hit"/>
           <circle cx="739" cy="123" r="7.5" class="tree-toggle-disc" stroke-width="1.2"/>
           <path class="tree-toggle-glyph" d="M 735.85 123 H 742.15" stroke-width="1.5" stroke-linecap="round"/>
           <path class="tree-toggle-glyph tree-toggle-plus" d="M 739 119.85 V 126.15" stroke-width="1.5" stroke-linecap="round"/>
           <g class="tree-toggle-count">
             <rect x="749.5" y="115.5" width="23.4" height="15" rx="7.5" class="tree-count-pill"/>
-            <text x="761.2" y="126.6" class="t-primary" font-size="10" font-weight="700" text-anchor="middle">36</text>
+            <text x="761.2" y="126.6" class="t-primary" font-size="10" font-weight="700" text-anchor="middle">37</text>
           </g>
         </g>
         <g data-tree-toggle="m1" data-tree-count="5" data-tree-ancestors="root" data-tree-label-collapse="收起 模块一：DSH 快速入门（下方 5 项）" data-tree-label-expand="展开 模块一：DSH 快速入门（已隐藏 5 项）" role="button" tabindex="0" aria-expanded="true" aria-label="收起 模块一：DSH 快速入门（下方 5 项）" class="tree-hue-backend">
@@ -2070,14 +2098,14 @@ opened. The complete license is preserved in
             <text x="553.1" y="213.6" class="t-primary" font-size="10" font-weight="700" text-anchor="middle">5</text>
           </g>
         </g>
-        <g data-tree-toggle="m4" data-tree-count="6" data-tree-ancestors="root" data-tree-label-collapse="收起 模块四：DSH 项目实战（下方 6 项）" data-tree-label-expand="展开 模块四：DSH 项目实战（已隐藏 6 项）" role="button" tabindex="0" aria-expanded="true" aria-label="收起 模块四：DSH 项目实战（下方 6 项）" class="tree-hue-frontend">
+        <g data-tree-toggle="m4" data-tree-count="7" data-tree-ancestors="root" data-tree-label-collapse="收起 模块四：DSH 项目实战（下方 7 项）" data-tree-label-expand="展开 模块四：DSH 项目实战（已隐藏 7 项）" role="button" tabindex="0" aria-expanded="true" aria-label="收起 模块四：DSH 项目实战（下方 7 项）" class="tree-hue-frontend">
           <circle cx="770" cy="210" r="14.5" class="tree-toggle-hit"/>
           <circle cx="770" cy="210" r="7.5" class="tree-toggle-disc" stroke-width="1.2"/>
           <path class="tree-toggle-glyph" d="M 766.85 210 H 773.15" stroke-width="1.5" stroke-linecap="round"/>
           <path class="tree-toggle-glyph tree-toggle-plus" d="M 770 206.85 V 213.15" stroke-width="1.5" stroke-linecap="round"/>
           <g class="tree-toggle-count">
             <rect x="780.5" y="202.5" width="17.2" height="15" rx="7.5" class="tree-count-pill"/>
-            <text x="789.1" y="213.6" class="t-primary" font-size="10" font-weight="700" text-anchor="middle">6</text>
+            <text x="789.1" y="213.6" class="t-primary" font-size="10" font-weight="700" text-anchor="middle">7</text>
           </g>
         </g>
         <g data-tree-toggle="m5" data-tree-count="5" data-tree-ancestors="root" data-tree-label-collapse="收起 模块五：技术架构与源码分析（下方 5 项）" data-tree-label-expand="展开 模块五：技术架构与源码分析（已隐藏 5 项）" role="button" tabindex="0" aria-expanded="true" aria-label="收起 模块五：技术架构与源码分析（下方 5 项）" class="tree-hue-messagebus">

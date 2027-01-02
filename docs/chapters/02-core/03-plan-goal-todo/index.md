@@ -62,7 +62,7 @@ Goal 适合“完成一次迁移”或“修复所有失败门禁”这类需要
 
 - 已完成 [DSH-103](../../01-quick-start/03-dsh-desktop-usage/)，能在标准模式会话中完成一个小任务。
 - 使用支持斜杠命令的 Web UI；Goal 与待办工具需当前 preset 实际提供。
-- 准备一个只读示例仓库；本章实测复用 [DSH-201 的 examples](https://github.com/java2coffee/deepseek-harness-101/blob/main/chapters/02-core/01-files-and-code-context/examples/README.md)。不要直接在教程仓库中运行任务，先复制到独立工作区，以免计划或 Goal 测试意外修改文件。
+- 准备一个只读示例仓库，例如一个已有测试的小型仓库；本章实测使用了一份 `slugify` 练习仓库。不要直接在教程仓库中运行任务，先复制到独立工作区，以免计划或 Goal 测试意外修改文件。
 
 ### 1. 进入计划模式并提交计划
 
@@ -108,19 +108,19 @@ Goal 的持久状态来自会话日志中的 `goal/change` 事件；每次变更
 
 ## 技术图表
 
-![计划评审卡片](imges/01-plan-review.png)
+![计划评审卡片](images/01-plan-review.png)
 
 *图 1：计划模式提交后的真实 Plan review 卡片。本版本按钮为 Request changes 与 Approve；官方 README 写作 Keep planning / Approve。*
 
-![右侧的完整计划](imges/02-plan-document.png)
+![右侧的完整计划](images/02-plan-document.png)
 
 *图 2：同一会话右侧显示的计划全文，含目标、五个步骤和验收标准。受控模型没有在批准后继续修改文件。*
 
-![Goal 条带与上限后的状态](imges/03-goal-blocked.png)
+![Goal 条带与上限后的状态](images/03-goal-blocked.png)
 
 *图 3：Goal 创建后发生一次 Continuing goal，达到设定的 1 轮上限后，composer 上方显示 Blocked Goal。完整工具结果见 [公开证据](../../../evidence/dsh203-plan-goal-todo.txt)。*
 
-![展开的待办清单](imges/04-todo-list.png)
+![展开的待办清单](images/04-todo-list.png)
 
 *图 4：待办清单展开后的真实界面。三项任务中一项 in progress、两项 pending；它显示步骤进度，不是权限或验收结论。*
 

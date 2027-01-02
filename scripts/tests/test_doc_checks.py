@@ -83,8 +83,8 @@ def make_fixture(root: Path) -> None:
     (root / "README.md").write_text("# 测试项目\n\n根目录。\n", encoding="utf-8")
     for row in ROWS:
         chapter = root / row["path"]
-        (chapter / "imges").mkdir(parents=True)
-        (chapter / "imges" / ".gitkeep").write_text("", encoding="utf-8")
+        (chapter / "images").mkdir(parents=True)
+        (chapter / "images" / ".gitkeep").write_text("", encoding="utf-8")
         if row["examples"] == "有":
             (chapter / "examples").mkdir()
             (chapter / "examples" / ".gitkeep").write_text("", encoding="utf-8")
@@ -104,16 +104,16 @@ def complete_chapter(
         raise ValueError(f"unsupported fixture status: {status}")
     row = ROWS[index]
     chapter = root / row["path"]
-    imges = chapter / "imges"
-    archify = imges / "archify"
+    images = chapter / "images"
+    archify = images / "archify"
     archify.mkdir(exist_ok=True)
-    (imges / "diagram.svg").write_text(SVG, encoding="utf-8")
-    (imges / "shot.png").write_bytes(PNG)
+    (images / "diagram.svg").write_text(SVG, encoding="utf-8")
+    (images / "shot.png").write_bytes(PNG)
     if with_source:
         source = {
             "schema_version": 1,
             "diagram_type": "architecture",
-            "meta": {"title": "测试架构", "output": "imges/archify/diagram.html"},
+            "meta": {"title": "测试架构", "output": "images/archify/diagram.html"},
             "layout": {"mode": "grid"},
             "components": [],
         }
@@ -134,7 +134,7 @@ def complete_chapter(
         next_nav = f"[下一篇 →]({next_rel})"
     else:
         next_nav = "下一篇：无"
-    second = "![真实截图](imges/shot.png)\n" if second_image else ""
+    second = "![真实截图](images/shot.png)\n" if second_image else ""
     text = f"""# {row['id']} · 完整章节测试样例
 
 > **文章状态：{status}**  
@@ -165,7 +165,7 @@ def complete_chapter(
 
 ## 技术图表
 
-![架构示意](imges/diagram.svg)
+![架构示意](images/diagram.svg)
 {second}
 ## 实际案例
 
@@ -244,7 +244,7 @@ class CheckFixtureTests(unittest.TestCase):
         self.assertEqual(check_images.run(self.root), [])
         self.assertEqual(check_links.run(self.root), [])
         # No images or Archify sources exist yet; this must not be treated as a failure.
-        self.assertEqual(list((self.root / ROWS[0]["path"] / "imges").glob("*.png")), [])
+        self.assertEqual(list((self.root / ROWS[0]["path"] / "images").glob("*.png")), [])
 
     def test_completed_chapter_with_valid_images_sources_and_nav_passes(self) -> None:
         complete_chapter(self.root)
@@ -329,11 +329,11 @@ class CheckFixtureTests(unittest.TestCase):
         (chapter / "README.md").unlink()
         errors = check_chapters.run(self.root)
         self.assertTrue(any("缺少 README.md" in error for error in errors))
-        (chapter / "imges").rename(chapter / "images")
+        (chapter / "images").rename(chapter / "imges")
         (chapter / "README.md").write_text("# DSH-101 · 计划章节\n\n> **文章状态：规划完成，正文未编写**  \n> 任务编号：`DSH-101`｜所属模块：测试\n", encoding="utf-8")
         errors = check_chapters.run(self.root) + check_images.run(self.root)
-        self.assertTrue(any("缺少独立 imges" in error for error in errors))
-        self.assertTrue(any("错误拼写目录 images" in error for error in errors))
+        self.assertTrue(any("缺少独立 images" in error for error in errors))
+        self.assertTrue(any("错误拼写目录 imges" in error for error in errors))
 
     def test_completed_chapter_requires_sections_and_no_placeholders(self) -> None:
         chapter = complete_chapter(self.root)
@@ -368,33 +368,33 @@ class CheckFixtureTests(unittest.TestCase):
         complete_chapter(self.root, second_image=False)
         errors = check_images.run(self.root)
         self.assertTrue(any("至少需要 2 张有效图片" in error for error in errors))
-        (self.root / ROWS[0]["path"] / "imges" / "shot.png").write_bytes(b"not a png")
+        (self.root / ROWS[0]["path"] / "images" / "shot.png").write_bytes(b"not a png")
         simple = '<svg xmlns="http://www.w3.org/2000/svg"><rect></svg>'
-        (self.root / ROWS[0]["path"] / "imges" / "diagram.svg").write_text(simple, encoding="utf-8")
+        (self.root / ROWS[0]["path"] / "images" / "diagram.svg").write_text(simple, encoding="utf-8")
         errors = check_images.run(self.root)
         self.assertTrue(any("PNG 签名" in error for error in errors))
         self.assertTrue(any("SVG XML 解析失败" in error for error in errors))
 
-    def test_image_outside_chapter_imges_is_rejected(self) -> None:
+    def test_image_outside_chapter_images_is_rejected(self) -> None:
         chapter = complete_chapter(self.root)
-        shot = chapter / "imges" / "shot.png"
+        shot = chapter / "images" / "shot.png"
         moved = chapter / "shot.png"
         shot.rename(moved)
         readme = chapter / "README.md"
-        readme.write_text(readme.read_text(encoding="utf-8").replace("imges/shot.png", "shot.png"), encoding="utf-8")
-        self.assertTrue(any("不在本章 imges" in error for error in check_images.run(self.root)))
+        readme.write_text(readme.read_text(encoding="utf-8").replace("images/shot.png", "shot.png"), encoding="utf-8")
+        self.assertTrue(any("不在本章 images" in error for error in check_images.run(self.root)))
 
     def test_archify_source_and_html_are_required(self) -> None:
         chapter = complete_chapter(self.root)
-        (chapter / "imges" / "archify" / "diagram.json").unlink()
-        (chapter / "imges" / "archify" / "diagram.html").unlink()
+        (chapter / "images" / "archify" / "diagram.json").unlink()
+        (chapter / "images" / "archify" / "diagram.html").unlink()
         errors = check_images.run(self.root)
         self.assertTrue(any("缺少 Archify 源文件" in error for error in errors))
         self.assertTrue(any("缺少 Archify HTML" in error for error in errors))
 
     def test_archify_source_requires_supported_type_and_output_target(self) -> None:
         chapter = complete_chapter(self.root)
-        source_path = chapter / "imges" / "archify" / "diagram.json"
+        source_path = chapter / "images" / "archify" / "diagram.json"
         source = json.loads(source_path.read_text(encoding="utf-8"))
         source["meta"]["output"] = "elsewhere.html"
         source["diagram_type"] = "not-a-diagram"
@@ -405,32 +405,32 @@ class CheckFixtureTests(unittest.TestCase):
 
     def test_archify_accepts_branded_final_image(self) -> None:
         chapter = complete_chapter(self.root)
-        (chapter / "imges" / "diagram.svg").unlink()
-        (chapter / "imges" / "java2coffee-diagram.png").write_bytes(PNG)
+        (chapter / "images" / "diagram.svg").unlink()
+        (chapter / "images" / "java2coffee-diagram.png").write_bytes(PNG)
         readme = chapter / "README.md"
         readme.write_text(
-            readme.read_text(encoding="utf-8").replace("imges/diagram.svg", "imges/java2coffee-diagram.png"),
+            readme.read_text(encoding="utf-8").replace("images/diagram.svg", "images/java2coffee-diagram.png"),
             encoding="utf-8",
         )
         self.assertEqual(check_images.run(self.root), [])
 
     def test_archify_accepts_branded_final_svg(self) -> None:
         chapter = complete_chapter(self.root)
-        (chapter / "imges" / "diagram.svg").rename(chapter / "imges" / "java2coffee-diagram.svg")
+        (chapter / "images" / "diagram.svg").rename(chapter / "images" / "java2coffee-diagram.svg")
         readme = chapter / "README.md"
         readme.write_text(
-            readme.read_text(encoding="utf-8").replace("imges/diagram.svg", "imges/java2coffee-diagram.svg"),
+            readme.read_text(encoding="utf-8").replace("images/diagram.svg", "images/java2coffee-diagram.svg"),
             encoding="utf-8",
         )
         self.assertEqual(check_images.run(self.root), [])
 
     def test_archify_rejects_unrecognized_final_image_prefix(self) -> None:
         chapter = complete_chapter(self.root)
-        (chapter / "imges" / "diagram.svg").unlink()
-        (chapter / "imges" / "other-diagram.png").write_bytes(PNG)
+        (chapter / "images" / "diagram.svg").unlink()
+        (chapter / "images" / "other-diagram.png").write_bytes(PNG)
         readme = chapter / "README.md"
         readme.write_text(
-            readme.read_text(encoding="utf-8").replace("imges/diagram.svg", "imges/other-diagram.png"),
+            readme.read_text(encoding="utf-8").replace("images/diagram.svg", "images/other-diagram.png"),
             encoding="utf-8",
         )
         errors = check_images.run(self.root)

@@ -17,7 +17,7 @@ URL：https://www.runoob.com/deepseek-harness/deepseek-harness-python-sdk.html
 二、图片映射、尺寸与哈希
 ------------------------
 0) 维护者提供的概览图
-   本地文件：chapters/01-quick-start/05-dsh-python-sdk/imges/java2coffee-dsh-python-sdk.png
+   本地文件：chapters/01-quick-start/05-dsh-python-sdk/images/java2coffee-dsh-python-sdk.png
    文件属性：1672×941 PNG，3,270,841 字节，SHA-256 78f08a65df2d1d16b0ca8b9d6ff90a3ed8256d4ef6e845aeef61ebf095a97a93
    加入时间：2026-12-30 15:57:32（Step 65 工作期间由维护者加入）
    内容：DeepSeek Harness Python SDK 能力与调用流程概览，包含 Python 应用、内置 DSH 运行时、Agent 执行、返回结果、快速上手、运行时与会话等区域。
@@ -25,7 +25,7 @@ URL：https://www.runoob.com/deepseek-harness/deepseek-harness-python-sdk.html
 
 1) 原图：https://www.runoob.com/wp-content/uploads/2026/08/runoob_1787307872508.png
    原图 SHA-256：dd308d2c28bb5be4f39f364d236f9803c30dd8f6e3bf9f3e17f0802875dd0ae1
-   本地文件：chapters/01-quick-start/05-dsh-python-sdk/imges/python-sdk-minimal-example.png
+   本地文件：chapters/01-quick-start/05-dsh-python-sdk/images/python-sdk-minimal-example.png
    本地 SHA-256：dd308d2c28bb5be4f39f364d236f9803c30dd8f6e3bf9f3e17f0802875dd0ae1
    尺寸：1236×1032 PNG
    内容：GitHub 仓库文件树，展示 deepseek-ai/deepseek-harness 的 examples/jsonrpc-agent 目录与最小 minimal.py 入口。
@@ -33,7 +33,7 @@ URL：https://www.runoob.com/deepseek-harness/deepseek-harness-python-sdk.html
 
 2) 原图：https://www.runoob.com/wp-content/uploads/2026/08/runoob-20261025-1.svg
    原 SVG SHA-256：927e7bbad9d684224e5180224f43c4f5ffb9a6b4e991f9cf7a664b0e5841c1cb
-   本地文件：chapters/01-quick-start/05-dsh-python-sdk/imges/python-sdk-flow.png
+   本地文件：chapters/01-quick-start/05-dsh-python-sdk/images/python-sdk-flow.png
    本地 SHA-256：af181bd9b3249f3f994299801bd7f2168147b7b60fc65b935dba8f7051512be6
    尺寸：1720×860 PNG（由原 SVG 以 rsvg-convert 按 2 倍尺寸转为 PNG，未改写内容）
    内容：Python SDK 调用流程（sdk-minimal profile），包含 Python 程序、内置运行时、Agent Loop、JSON-RPC、默认工具、可选 str_replace_editor 与会话日志。
@@ -46,7 +46,7 @@ URL：https://www.runoob.com/deepseek-harness/deepseek-harness-python-sdk.html
 - DeepSeekHarness 程序调用、session id 复用、str_replace_editor patch、会话日志上传开关：保留页面代码结构，按当前官方文档核对后整理。
 - sdk-minimal 组合表：保留页面的系统提示词、模型、工具、超时、上下文压缩、持久化检查点、会话持久化与权限项目；工具行按当前官方文档改为持久 bash/pwsh 与 read_image，并补充工作目录由用户上下文提供、可选运行时上下文不存在。
 - 会话日志、危险权限边界与三条小结自测：保留页面内容并整理为“会话日志上传与关闭”“danger-full-access 的边界”与“常见问题”。
-- 页面提到 OpenAI 兼容代理时需设置 DEEPSEEK_BASE_URL；正文改为“兼容代理”，并在常见问题中链接 DSH-406 实测的 /v1/messages 协议差异，避免把任何 OpenAI 兼容端点都写成可直接使用。
+- 页面提到 OpenAI 兼容代理时需设置 DEEPSEEK_BASE_URL；正文改为“兼容代理”，并在常见问题中链接 DSH-407 实测的 /v1/messages 协议差异，避免把任何 OpenAI 兼容端点都写成可直接使用。
 - 章节当前共 3 张图片：1 张维护者提供的概览图（图 0）、2 张页面图片（图 1、图 2）；正文、图注、来源与哈希均已同步。
 
 四、官方交叉核对
