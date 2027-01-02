@@ -55,9 +55,9 @@
       },
       {
         "id": "DSH-203",
-        "short": "长任务管理",
-        "title": "长任务管理：计划模式、Goal 与待办清单",
-        "url": "/chapters/02-core/03-plan-goal-todo/"
+        "short": "多模态",
+        "title": "多模态：视觉理解模型、图片输入与多模态 API",
+        "url": "/chapters/02-core/03-multimodal/"
       },
       {
         "id": "DSH-204",

@@ -45,11 +45,11 @@ DeepSeek Harness 101 只讨论 DSH 本身：入口、功能、扩展方式、项
 
 ### 2. 再掌握核心工作方式
 
-模块二围绕 DSH 的日常协作能力展开：插件查找与安装、自动化任务、长任务管理、委派与协作、联网与 Office。学完这部分，至少应该能解释：
+模块二围绕 DSH 的日常协作能力展开：插件查找与安装、自动化任务、多模态、委派与协作、联网与 Office。学完这部分，至少应该能解释：
 
 - 插件如何查找、安装、开发与验证；
 - 自动化任务如何按规则创建、查看、修改和删除，以及投递记录与模型执行结果的区别；
-- 计划模式、Goal 和待办清单分别解决什么问题；
+- 多模态模型如何接收图片，以及三种 API 格式和三种图片传入方式的区别；
 - Subagent 与 Agent Teams 的上下文和共享任务板边界。
 
 对应章节：[DSH-201](https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/01-plugins-and-verification/) 至 [DSH-205](https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/05-web-image-office/)。

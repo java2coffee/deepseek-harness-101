@@ -154,4 +154,4 @@ Team 会注入任务板工具与协作提示，增加 token 成本，也会改�
 
 ## 章节导航
 
-[← 上一篇](../03-plan-goal-todo/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../05-web-image-office/README.md)
+[← 上一篇](../03-multimodal/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../05-web-image-office/README.md)

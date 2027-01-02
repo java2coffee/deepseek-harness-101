@@ -197,4 +197,4 @@ DSH桌面版本默认包含宿主 Schedule 服务与“自动化任务”页面�
 
 ## 章节导航
 
-[← 上一篇](../01-plugins-and-verification/) ｜ [返回目录](../../../) ｜ [下一篇 →](../03-plan-goal-todo/)
+[← 上一篇](../01-plugins-and-verification/) ｜ [返回目录](../../../) ｜ [下一篇 →](../03-multimodal/)

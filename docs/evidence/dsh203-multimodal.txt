@@ -1,0 +1,47 @@
+DSH-203 多模态：当前版本资料集成记录
+整理日期：2027-01-02
+来源页面：https://www.runoob.com/deepseek-harness/deepseek-harness-modality.html
+页面标题：DeepSeek Harness 多模态
+访问结果：HTTP 200，内容长度 94,696 字节
+版权与使用条款：版权归原作者或权利人所有；条款见 https://www.runoob.com/disclaimer
+
+范围与验证状态
+- 当前 DSH-203 正文与配图参考用户明确指定的上述来源页面；正文按教程结构重写，并按“多模态概念→模型更新→DSH 图片输入→API 格式与图片传入方式→计费与限制→操作步骤→技术原理→技术图表”重新组织。
+- 本次只做页面内容整理、图片下载与转换、来源与模型口径核对；没有在本机重新执行 DSH 更新、模型切换、图片/PPT 输入、视觉推理或真实多模态 API 调用，也没有使用真实 API 密钥。
+- 模型口径按用户 2027-01-02 明确说明更新：最新模型为 DeepSeek-V4.1-Flash-1214。它与上一代实验模型 DeepSeek-V4-Flash-Vision-Exp 同属“图文理解”型多模态，能力类型相同；但 DeepSeek-V4-Flash-Vision-Exp 是上一代实验模型，已经下线，DeepSeek-V4.1-Flash-1214 是它的正式继任者，整体更强。
+- 来源页面正文与图片仍以 DeepSeek-V4-Flash-Vision-Exp 为例，页面 API 示例使用 model='deepseek-v4-flash-vision-exp'；DSH-203 正文已将该模型替换为 DeepSeek-V4.1-Flash-1214，并在示例中写明模型 ID 为 deepseek-v4.1-flash-1214、实际以平台控制台显示为准，不再把已下线的 Vision-Exp 当作可用模型。来源页面两张图示保留原图内容，正文与图注均注明图中旧模型名称仅作历史示例。
+- 来源页面截图未标注 DSH 版本；正文中的 `npm install -g @deepseek-ai/dsh@latest` 命令按页面保留，本次未执行。来源页面提到的“价格与 DeepSeek-V4-Flash 模型一致”仅适用于旧实验模型，正文改为“价格随模型而变，DeepSeek-V4.1-Flash-1214 的具体价格以官方平台计费页为准”，不把旧模型价格套用到新模型。
+- 当前正文引用 3 张图片：来源页面的 2 张技术图示（原 SVG 转 PNG）与维护者新增的 1 张概览图 `dsh-multimodel.png`（图 0）。来源页面原有的 2 张界面截图当前不再被正文引用，对应文件已从章节 `images/` 移除。来源页面图示与相应文字的再分发许可未确认，登记为 IMG-007；维护者概览图不属于 IMG-007。
+- 本章为文章级 READY，不表示上述多模态操作或 API 调用已由本项目独立复测。
+
+图片映射与文件核对
+原图 URL → 本地文件名｜正文图号｜尺寸｜字节数｜SHA-256
+- https://www.runoob.com/wp-content/uploads/2026/08/multimodal-pipeline.svg → 03-multimodal-pipeline.png｜图 1｜1960×660｜109,484｜f372deabd5ceadcdfa617bafdb53c9dbd05bbef54a1e0b27332cfa43f812500c（原 SVG 以 rsvg-convert -z 2 转为 PNG，未改写内容）
+- https://www.runoob.com/wp-content/uploads/2026/08/image-input-paths.svg → 04-image-input-paths.png｜图 2｜1920×840｜139,336｜6a5ec02ab436e98397e46716ea61026be28777da503f436a58aaba7f47c842cb（原 SVG 以 rsvg-convert -z 2 转为 PNG，未改写内容）
+
+维护者提供的概览图
+- 本地文件：chapters/02-core/03-multimodal/images/dsh-multimodel.png
+- 文件属性：1672×941 PNG，2,967,194 字节，SHA-256 3e19226b81d22c18ec87e4db7495a7c77ba64f2d26c33a2a568ff850ed5208f5
+- 加入时间：2027-01-02 13:51（维护者在 Step 74 工作期间加入）
+- 内容：DeepSeek Harness 101 · DSH-203 多模态概览，包含视觉编码器/分词器、统一 Token 序列、DeepSeek-V4.1-Flash-1214、图片传入方式（base64、外部 URL、Files API）、API 格式与单张图片最多 384 tokens 等要点。
+- 说明：该图不是从上述来源页面下载，不属于 IMG-007 的第三方图片；正文将其作为图 0 引用，图中模型名称已为当前应使用的 DeepSeek-V4.1-Flash-1214。
+
+原文件 SHA-256（下载时核对，已不再引用的来源页面截图也保留记录）
+- runoob_1787305642290.png：788e14c8f4af1f68adec028024501d4e601e1d18e5e88a48d0c9e5a74fa1abcb（曾作为模型选择器截图，当前已移除）
+- runoob_1787306064002.png：3cb4775f7e6b356e634cbc0820fad8623b65404f8e3095a2a0416f697bb30624（曾作为图片理解截图，当前已移除）
+- multimodal-pipeline.svg：309a9a71477c625baad9374390118f15f99b6e892925ef0fc1402fea1ac96081
+- image-input-paths.svg：cd52417a63a6954ed73e8a4b4f53e520d0d0aa84957e11d203a54010f5cbbd49
+
+说明
+- 页面正文原共引用 4 张文章图片（2 张 PNG 与 2 张 SVG）；当前正文保留并引用其中 2 张 SVG 转成的 PNG（各引用一次），两张界面截图按维护者后续编辑移除；两张 SVG 遵循同项目 DSH-105 的先例转为 PNG 保存，以保持章节图片目录不含非 Archify 源 SVG 的检查规则；未裁剪、重绘或修改画面内容。
+- 页面顶部站点图标、页脚二维码、广告与统计脚本不属于文章图片，未下载。
+- 图 1 的多模态处理流程与图 2 的三种图片传入方式均来自来源页面；原图保留 RUNOOB.COM 标注与旧模型名称示例，不含真实 API 密钥。
+- 正文中的 base64 示例改为从环境变量读取 DEEPSEEK_API_KEY，示例图片名改为通用的 demo.png，避免出现任何真实或形似真实的凭据；代码结构与参数含义按来源页面整理并替换模型字段。
+
+正文对应关系
+- 图 0：维护者提供的多模态概览；正文“核心内容”开头。
+- 图 1：视觉编码器、分词器与统一 token 序列流程；正文“什么是多模态”“技术图表”与“技术原理”。
+- 图 2：base64 内联、外部 URL 与 Files API 对比；正文“多模态 API”与“技术图表”。
+
+历史记录
+- docs/evidence/dsh203-plan-goal-todo.txt 是 DSH-203 原“长任务管理：计划模式、Goal 与待办清单”版本的历史实测记录；当前正文已改为多模态主题，原 4 张计划/Goal/待办截图已从当前树移除。该历史记录不再作为当前正文的验证依据。

@@ -20,7 +20,7 @@ description: "DeepSeek Harness 101 的六个模块、30 篇教程目录。"
 
 - [DSH-201 · 插件：查找、安装、开发与验证](02-core/01-plugins-and-verification/)
 - [DSH-202 · 自动化任务：创建提醒、管理规则与核对投递](02-core/02-automation-tasks/)
-- [DSH-203 · 长任务管理：计划模式、Goal 与待办清单](02-core/03-plan-goal-todo/)
+- [DSH-203 · 多模态：视觉理解模型、图片输入与多模态 API](02-core/03-multimodal/)
 - [DSH-204 · 委派与协作：Subagent、Agent Teams 与共享任务板](02-core/04-subagents-and-agent-teams/)
 - [DSH-205 · 联网、视觉与 Office：网页检索、图像输入和文档处理](02-core/05-web-image-office/)
 

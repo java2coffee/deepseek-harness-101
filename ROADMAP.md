@@ -1,7 +1,7 @@
 # ROADMAP
 
 > 最后更新：2027-01-02  
-> 当前阶段：六个模块 30 篇教程生产与独立验收完成；DSH-202 已于 Step 69 按用户指定页面重写并完成当前版本独立验收，全部章节为 READY  
+> 当前阶段：六个模块 30 篇教程生产与独立验收完成；DSH-203 已于 Step 74 按用户指定多模态页面重写并完成当前版本独立验收，全部章节为 READY  
 > 下一步：按 DSH 版本变化复核受影响章节，并继续扩充可复现实验与读者反馈修正  
 > 章节状态：30 篇全部为 READY；无规划中或待复核章节
 
@@ -40,7 +40,7 @@
 | DSH-105 | 快速入门 | [DSH Python SDK：安装、运行与隔离边界](chapters/01-quick-start/05-dsh-python-sdk/README.md) | `chapters/01-quick-start/05-dsh-python-sdk` | DSH-102 | 2 | 无 | READY |
 | DSH-201 | 核心功能 | [插件：查找、安装、开发与验证](chapters/02-core/01-plugins-and-verification/README.md) | `chapters/02-core/01-plugins-and-verification` | DSH-103 | 2 | 无 | READY |
 | DSH-202 | 核心功能 | [自动化任务：创建提醒、管理规则与核对投递](chapters/02-core/02-automation-tasks/README.md) | `chapters/02-core/02-automation-tasks` | DSH-103 | 2 | 无 | READY |
-| DSH-203 | 核心功能 | [长任务管理：计划模式、Goal 与待办清单](chapters/02-core/03-plan-goal-todo/README.md) | `chapters/02-core/03-plan-goal-todo` | DSH-103 | 2 | 无 | READY |
+| DSH-203 | 核心功能 | [多模态：视觉理解模型、图片输入与多模态 API](chapters/02-core/03-multimodal/README.md) | `chapters/02-core/03-multimodal` | DSH-103 | 2 | 无 | READY |
 | DSH-204 | 核心功能 | [委派与协作：Subagent、Agent Teams 与共享任务板](chapters/02-core/04-subagents-and-agent-teams/README.md) | `chapters/02-core/04-subagents-and-agent-teams` | DSH-103 | 2 | 无 | READY |
 | DSH-205 | 核心功能 | [联网、视觉与 Office：网页检索、图像输入和文档处理](chapters/02-core/05-web-image-office/README.md) | `chapters/02-core/05-web-image-office` | DSH-103、DSH-104 | 3 | 无 | READY |
 | DSH-301 | 扩展与定制 | [Profile、Bundle 与插件管理：安装、启用和回退扩展](chapters/03-extension/01-profiles-and-plugin-management/README.md) | `chapters/03-extension/01-profiles-and-plugin-management` | DSH-102 | 2 | 有 | READY |
@@ -49,7 +49,7 @@
 | DSH-304 | 扩展与定制 | [MCP 扩展：接入外部工具、资源与项目记忆](chapters/03-extension/04-mcp-integration/README.md) | `chapters/03-extension/04-mcp-integration` | DSH-301 | 2 | 有 | READY |
 | DSH-305 | 扩展与定制 | [自动电脑操作：让 DSH 在授权桌面应用中执行任务](chapters/03-extension/05-computer-use/README.md) | `chapters/03-extension/05-computer-use` | DSH-102、DSH-104 | 2 | 有 | READY |
 | DSH-401 | 项目实战 | [项目一：打造你的专属 DeepSeek Harness 工作台](chapters/04-projects/01-personal-workbench/README.md) | `chapters/04-projects/01-personal-workbench` | DSH-102、DSH-103、DSH-104、DSH-301 | 2 | 无 | READY |
-| DSH-402 | 项目实战 | [项目二：接手陌生仓库，完成可复现的缺陷修复](chapters/04-projects/02-bugfix-and-regression/README.md) | `chapters/04-projects/02-bugfix-and-regression` | DSH-103、DSH-203 | 2 | 有 | READY |
+| DSH-402 | 项目实战 | [项目二：接手陌生仓库，完成可复现的缺陷修复](chapters/04-projects/02-bugfix-and-regression/README.md) | `chapters/04-projects/02-bugfix-and-regression` | DSH-103 | 2 | 有 | READY |
 | DSH-403 | 项目实战 | [项目三：用 Agent Teams 完成跨模块重构](chapters/04-projects/03-team-refactor/README.md) | `chapters/04-projects/03-team-refactor` | DSH-204、DSH-402 | 2 | 有 | READY |
 | DSH-404 | 项目实战 | [项目四：用 Office 技能生成并校验项目周报](chapters/04-projects/04-office-weekly-report/README.md) | `chapters/04-projects/04-office-weekly-report` | DSH-205、DSH-402 | 2 | 有 | READY |
 | DSH-405 | 项目实战 | [项目五：用 Schedule 搭建每日项目巡检](chapters/04-projects/05-scheduled-project-audit/README.md) | `chapters/04-projects/05-scheduled-project-audit` | DSH-202、DSH-402 | 2 | 有 | READY |
@@ -64,7 +64,7 @@
 | DSH-602 | 最佳实践 | [模型与成本策略：主模型、辅助模型、推理等级与数据边界](chapters/06-best-practices/02-models-and-cost/README.md) | `chapters/06-best-practices/02-models-and-cost` | DSH-104、DSH-301 | 2 | 有 | READY |
 | DSH-603 | 最佳实践 | [安全与可复现交付：权限、沙箱、凭据和验收证据](chapters/06-best-practices/03-security-and-reproducibility/README.md) | `chapters/06-best-practices/03-security-and-reproducibility` | DSH-103、DSH-402、DSH-602 | 2 | 有 | READY |
 
-当前规模：**30 篇 READY 文章、30 个独立章节目录、30 个独立 `images/` 目录、15 个 `examples/` 目录、61 项下限配图计划**。实际交付 147 张章节图片文件：模块一 37 张（含 DSH-103 的 11 张桌面版配图、DSH-104 的 9 张模型配置配图、DSH-105 的 3 张 Python SDK 配图）、模块二 27 张（DSH-201 的 9 个图片文件，含 8 张来源页面图片与 1 张维护者概览图；DSH-202 的 8 张来源页面配图；DSH-203 的 4 张；DSH-204、DSH-205 各 3 张）、模块三 13 张、模块四 39 张（DSH-401 的 14 个图片文件，含 1 张维护者概览图、1 张维护者 DSH Desktop 插件市场配图、1 张 Archify 架构图、5 张隔离 Web Profile 界面截图与 6 张维护者 DSH Desktop 实操截图）、模块五 19 张、模块六 12 张。DSH-301 至 DSH-305、DSH-402 至 DSH-407 与 DSH-601 至 DSH-603 共交付 69 张真实界面/工具详情局部裁切截图；DSH-501 至 DSH-505 无 `examples/`。
+当前规模：**30 篇 READY 文章、30 个独立章节目录、30 个独立 `images/` 目录、15 个 `examples/` 目录、61 项下限配图计划**。实际交付 147 张章节图片文件：模块一 37 张（含 DSH-103 的 11 张桌面版配图、DSH-104 的 9 张模型配置配图、DSH-105 的 3 张 Python SDK 配图）、模块二 27 张（DSH-201 的 9 个图片文件，含 8 张来源页面图片与 1 张维护者概览图；DSH-202 的 8 张来源页面配图；DSH-203 的 3 张，含 2 张来源页面图示与 1 张维护者概览图；DSH-204、DSH-205 各 3 张）、模块三 13 张、模块四 39 张（DSH-401 的 14 个图片文件，含 1 张维护者概览图、1 张维护者 DSH Desktop 插件市场配图、1 张 Archify 架构图、5 张隔离 Web Profile 界面截图与 6 张维护者 DSH Desktop 实操截图）、模块五 19 张、模块六 12 张。DSH-301 至 DSH-305、DSH-402 至 DSH-407 与 DSH-601 至 DSH-603 共交付 69 张真实界面/工具详情局部裁切截图；DSH-501 至 DSH-505 无 `examples/`。
 
 ## 发布与推进原则
 
