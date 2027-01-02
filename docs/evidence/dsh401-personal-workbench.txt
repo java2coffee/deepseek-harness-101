@@ -1,9 +1,9 @@
 DSH-401 实测记录：打造你的专属 DeepSeek Harness 工作台
 ====================================================
 
-核验日期：2027-01-01
-DSH：@deepseek-ai/dsh 0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
-环境：macOS 27.3.1 arm64；Node.js v26.14.0；Chrome 159.0.8154.113；DSH Web UI 英文界面
+核验日期：2027-01-01（隔离 Web Profile）；2027-01-02 增补维护者提供的 DSH Desktop 实操截图
+DSH：隔离验证为 @deepseek-ai/dsh 0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）；DSH Desktop 截图中 agnes-plugin.png 可见“预览版”标记，未记录具体安装版本
+环境：macOS 27.3.1 arm64；Node.js v26.14.0；Chrome 159.0.8154.113；隔离环境为 DSH Web UI 英文界面
 
 一、隔离与边界
 
@@ -15,6 +15,7 @@ DSH：@deepseek-ai/dsh 0.4.0-rc.1（官方标签 dsh-v0.4.0-rc.1 指向 commit a
 - 受控端点不返回 usage，因此界面中的计费 Token 为 0、费用为 —；这不表示上下文为空，也不是真实模型费用。
 - 页面访问 token 未写入本记录；截图来自隔离环境，已裁切掉浏览器地址栏与无关侧栏。
 - 2027-01-01 修订：章节操作步骤按 DSH Desktop 入口书写；桌面版安装路径按三个插件的官方桌面版说明与 DSH-103 核对，未在 DSH Desktop 中重新执行安装与截图。
+- 2027-01-02 增补：维护者提供 6 张 DSH Desktop 实际操作截图（图片理解 2 张、Agnes 出图 2 张、ego lite 安装与网页任务各 1 张）；这些操作未在本项目的隔离 DSH_HOME 中重新执行，截图中的模型、账号、费用与生成文件位置以界面可见内容为限。
 
 二、插件安装
 
@@ -94,7 +95,10 @@ test/greeting.test.js；在任务前完成一次基线提交。
 
 六、配图与截图
 
-章节引用 7 张配图：1 张维护者提供的概览图、1 张 Archify 架构图与 5 张真实界面截图。
+章节当前引用 14 张配图，images/ 目录共有 14 个图片文件：
+1 张维护者提供的三层能力概览图、1 张维护者提供的 DSH Desktop 插件市场标注截图、
+6 张维护者提供的 DSH Desktop 实操截图、5 张本项目在隔离 Web Profile 中采集的界面截图
+与 1 张 Archify 架构图。
 
 维护者提供的概览图（非实机截图）：
 
@@ -103,7 +107,31 @@ test/greeting.test.js；在任务前完成一次基线提交。
   2027-01-01 由维护者加入，用于概括三层能力与验证边界；图中“CLI 安装已验证”
   与本章隔离验证一致，不代表已在 DSH Desktop 中重新安装。
 
-5 张界面截图为真实 DSH Web UI 截图裁切后等比缩放至 1000px 宽：
+维护者提供的 DSH Desktop 截图（插件市场标注图为 2027-01-01 加入；其余 6 张为 2027-01-02 加入）：
+
+  java2coffee-dsh-market.png  3021×1758，686319 字节，
+  SHA-256 c196f820ba42f9636fe53b86c880d6e3d2d015e28e70bbd6fcc11bb785c6966f。
+  图 3：插件市场与已安装的三个插件，带红框标注。
+  image-analysis-01.png  1137×667，133552 字节，
+  SHA-256 e047435e528a18fccb7282e7b0e41c5e7a594f84fb86c1d3ce1e5554393447db。
+  图 7：上传短视频封面并输入分析要求。
+  image-analysis-02.png  1716×1087，434505 字节，
+  SHA-256 9fe60240d6621acaea297ac6d0f7ccdfa639ddd9aaf974571b3847ca2db40795。
+  图 8：图片分析结果，标注 6 处问题并给出修改建议。
+  agnes-plugin.png  1828×685，111259 字节，
+  SHA-256 7074b408a513f353986e541f6c9dabe689741b82bd135d9755ca1a6f1eb1bd76。
+  图 9：Agnes 出图能力接入请求，提示词要求从环境变量读取 Key。
+  agnes-image-generation.png  2991×1355，1592760 字节，
+  SHA-256 f62114e09f27f82b1131140d7390d35761e910764678b90057ce5ee7b7ebfe6d。
+  图 10：Agnes 生成的窗台橘猫。
+  ego-lite-install.png  1652×1023，297052 字节，
+  SHA-256 dd1a9cf648b02b86afe7f40237f25ffba8820142be235d381049b1f45ac2a115。
+  图 11：ego lite 安装完成回复，可见 ego lite 0.6.6.32、Apple Silicon 原生版与签名校验结果。
+  ego-lite-browser-use.png  2567×1346，558137 字节，
+  SHA-256 9bd3bfd7ec007cd57e61616832eb4131079046ede42b08bf83c0ea58bfc20c34。
+  图 12：ego lite 机械键盘比价任务回复与对比表；界面说明京东登录需本人操作，数据来自公开页面。
+
+5 张隔离界面截图为真实 DSH Web UI 截图裁切后等比缩放至 1000px 宽：
 
   01-plugin-install.png   Plugins / Add plugin（源画布 1440×1100，裁切 (280,0,1440,800)）
   02-plugin-market.png    Plugin Market（源画布 1440×1100，裁切 (280,0,1440,1100)）
@@ -111,17 +139,18 @@ test/greeting.test.js；在任务前完成一次基线提交。
   04-context-tab.png      DSH Context 标签页（源画布 1440×1100，裁切 (280,0,1440,1100)）
   05-context-insights.png Context Insights（源画布 1440×1100，裁切 (280,0,1440,1100)）
 
-未拼接、重绘或伪造界面。架构图为 Archify 3.5.0 从本章原生 JSON 生成并导出；
-全部门禁通过。图表关系表示能力分层与验证边界，不表示调用顺序。
+未拼接、重绘或伪造界面。图 1、图 2、图 4–图 6 为隔离 Web Profile 界面；
+图 3 与图 7–图 12 为维护者提供的 DSH Desktop 界面。架构图为 Archify 3.5.0 从本章原生 JSON 生成并导出，
+JSON、HTML 与生成回执保留在本章 images/archify/；全部门禁通过。图表关系表示能力分层与验证边界，不表示调用顺序。
 
-七、未验证范围
+七、未验证范围与版本边界
 
-- 未使用真实视觉模型上传图片验证识图。
-- 未安装或验证具体 Agnes 插件，未调用 Agnes 生成图片或视频，未产生费用。
-- 未安装或验证 ego lite 的 DSH 集成，未执行网页搜索/浏览任务。
+- 2027-01-01 隔离环境未使用真实视觉模型上传图片验证识图；2027-01-02 维护者提供的 DSH Desktop 截图展示了图片分析结果，但本记录未记录该次会话的模型配置、图片来源与费用。
+- 2027-01-01 隔离环境未安装或验证 Agnes 插件；2027-01-02 维护者截图展示了通过环境变量提供 AGNES_API_KEY、接入并生成一张图片，未验证视频生成，也未记录费用。
+- 2027-01-01 隔离环境未安装或验证 ego lite；2027-01-02 维护者截图展示了 ego lite 0.6.6.32 安装与一次机械键盘比价任务；未验证登录流程、其他平台或其他网页任务。
 - 未验证 DSH Computer Use 对 Notes、Calendar 或 Finder 的操作；DSH-305 也只做能力查询，没有执行应用操作。
-- 未在 DSH Desktop 中重新安装三个插件，未验证桌面版 Profile 安装、Windows、Linux、其他 DSH 版本或其他 Node 版本；桌面版操作路径按插件官方说明与 DSH-103 核对。
-- 受控测试模型不能代表真实模型的生成质量、识图能力或诊断质量。
+- 本项目的隔离验证未在 DSH Desktop 中重新安装三个核心插件；图 3 显示维护者 DSH Desktop 中 dshmarket、dsh-better-sidebar 与 dsh-context 均已安装，但本记录未核对安装时间、版本与过程。未验证 Windows、Linux、其他 DSH 版本或其他 Node 版本；桌面版操作路径按插件官方说明与 DSH-103 核对。
+- 受控测试模型不能代表真实模型的生成质量、识图能力或诊断质量；维护者截图中的结果是该次运行的单次示例，不代表所有模型或账号的稳定表现。
 
 八、公开来源
 
@@ -132,3 +161,4 @@ test/greeting.test.js；在任务前完成一次基线提交。
 - Agnes AI 官方模型目录：https://github.com/AgnesAI-Labs/AgnesAI-Models
 - ego lite：https://github.com/citrolabs/ego-lite
 - DSH 官方工具目录与 Computer Use 文档（commit a27af8b2726eccfcbdbffc1c79b5100248bb81bc）
+- DSH Desktop 实操截图：维护者提供（2027-01-02）

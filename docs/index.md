@@ -101,7 +101,7 @@ DSH 运行在 Cordis 插件框架之上，模型适配器、工具注册表、�
 
 | 编号 | 文章 | 学习重点 |
 | --- | --- | --- |
-| DSH-401 | [项目一：打造你的专属 DeepSeek Harness 工作台](chapters/04-projects/01-personal-workbench/) | 插件市场、Better Sidebar、DSH Context 与扩展能力验证边界 |
+| DSH-401 | [项目一：打造你的专属 DeepSeek Harness 工作台](chapters/04-projects/01-personal-workbench/) | 插件市场、Better Sidebar、DSH Context，以及图片理解、Agnes 与 ego lite 的实际使用 |
 | DSH-402 | [项目二：接手陌生仓库，完成可复现的缺陷修复](chapters/04-projects/02-bugfix-and-regression/) | 复现、定位、回归测试、最小修复和验收证据 |
 | DSH-403 | [项目三：用 Agent Teams 完成跨模块重构](chapters/04-projects/03-team-refactor/) | 任务拆分、共享任务板、集成复核和测试回归 |
 | DSH-404 | [项目四：用 Office 技能生成并校验项目周报](chapters/04-projects/04-office-weekly-report/) | 本地项目数据、Word 周报、渲染预览和交付校验 |
