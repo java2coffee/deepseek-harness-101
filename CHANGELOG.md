@@ -6,7 +6,7 @@
 
 ### Removed
 
-- 删除 DSH-206（Schedule 自动化：把提醒和重复任务交给 DSH）章节及其 3 张配图、公开证据与站点页面，移除相关章节导航、前置条件、学习路线、索引、检查器与学习路线图中的引用。当前项目为六个模块 30 篇，实际章节配图 147 张（模块二 27 张），`examples/` 目录 15 个，配图下限计划 61 项。
+- 删除 DSH-206（Schedule 自动化：把提醒和重复任务交给 DSH）章节及其 3 张配图、公开证据与站点页面，移除相关章节导航、前置条件、学习路线、索引、检查器与学习路线图中的引用。当时项目为六个模块 30 篇，实际章节配图 147 张（模块二 27 张），`examples/` 目录 15 个，配图下限计划 61 项。
 
 ### Added
 
@@ -21,7 +21,7 @@
 - 原 DSH-202 · 命令执行与后台任务（历史版本，已于 2027-01-02 按用户要求重写为自动化任务主题）：正文、2 张真实 Job 启动/停止轨迹截图，以及可安全启动和终止的心跳脚本示例；通过独立质量验收，状态为 READY。当前章节见本文件 Changed 条目，旧实测记录保留在 [dsh202-shell-and-jobs.txt](docs/evidence/dsh202-shell-and-jobs.txt)。
 - 原 DSH-203 · 长任务管理（历史版本，已于 2027-01-02 按用户要求重写为多模态主题）：正文与 4 张真实计划评审、计划全文、Goal 条带和待办清单截图；通过独立质量验收，状态为 READY。当前章节见本文件 Changed 条目，旧实测记录保留在 [dsh203-plan-goal-todo.txt](docs/evidence/dsh203-plan-goal-todo.txt)。
 - 原 DSH-204 · 委派与协作（历史版本，已于 2027-01-02 按用户要求重写为运行模式主题）：正文与 3 张真实子代理、Team 开关和共享任务板截图；通过独立质量验收，状态为 READY。当前章节见本文件 Changed 条目，旧实测记录保留在 [dsh204-subagents-and-teams.txt](docs/evidence/dsh204-subagents-and-teams.txt)。
-- 完成 [DSH-205 · 联网、视觉与 Office](chapters/02-core/05-web-image-office/README.md)：正文与 3 张真实网页抓取、图像读取和 Office 渲染工具详情截图；通过独立质量验收，状态为 READY。
+- 原 DSH-205 · 联网、视觉与 Office（历史版本，已于 2027-01-02 按用户要求重写为 Harness 工作原理主题）：正文与 3 张真实网页抓取、图像读取和 Office 渲染工具详情截图；通过独立质量验收，状态为 READY。当前章节见本文件 Changed 条目，旧实测记录保留在 [dsh205-web-image-office.txt](docs/evidence/dsh205-web-image-office.txt)。
 - 完成 DSH-206 · Schedule 自动化（历史版本，已于 2027-01-02 按用户要求删除）：正文与 3 张真实自动化任务、规则操作和投递记录截图；通过独立质量验收，状态为 READY。
 - 完成模块三 [DSH-301 · Profile、Bundle 与插件管理](chapters/03-extension/01-profiles-and-plugin-management/README.md)、[DSH-302 · 插件开发入门](chapters/03-extension/02-first-plugin-and-tool/README.md)、[DSH-303 · Skills 与 Agent 预设](chapters/03-extension/03-skills-and-agent-presets/README.md)、[DSH-304 · MCP 扩展](chapters/03-extension/04-mcp-integration/README.md) 与 [DSH-305 · 自动电脑操作](chapters/03-extension/05-computer-use/README.md)：正文与 13 张真实界面/工具详情截图，交付本地 Bundle、greet 插件、项目 Skill/预设、最小 stdio MCP 服务器与只读 CUA 能力查询 5 个示例；通过独立质量验收，状态为 READY。
 - 完成模块四 [DSH-402 · 可复现缺陷修复](chapters/04-projects/02-bugfix-and-regression/README.md)、[DSH-403 · Agent Teams 跨模块重构](chapters/04-projects/03-team-refactor/README.md)、[DSH-404 · Office 项目周报](chapters/04-projects/04-office-weekly-report/README.md)、[DSH-405 · Schedule 项目巡检](chapters/04-projects/05-scheduled-project-audit/README.md)、[DSH-406 · 可安装插件包](chapters/04-projects/06-plugin-package/README.md) 与 [DSH-407 · Python SDK 流水线](chapters/04-projects/07-python-sdk-pipeline/README.md)：正文与 25 张真实界面/工具详情截图，交付 ledger-demo、ledger-refactor-demo、周报生成、项目巡检、dsh-greeting-bundle 与 Python 流水线 6 个示例；通过独立质量验收，状态为 READY。
@@ -41,6 +41,7 @@
 
 ### Changed
 
+- DSH-205 按用户指定 dshbook 第 14 章《Harness 的工作原理》重写：标题改为“Harness 的工作原理：Agent Loop、会话、工具调用与上下文管理”，目录改为 `chapters/02-core/05-harness-working-principles/`；正文覆盖从聊天助手到 Harness、消息与会话日志、surface 与 `deriveMessages()`、工具调用与结果返回、请求上下文、token 估算、缓存命中率、spill/裁剪/摘要与 `/compact`；引用来源页面全部 5 张图示（原 SVG 以 `rsvg-convert -z 2` 转为 PNG），另引用维护者提供的概览图 `dsh-harness-mechanism.png`（图 0），移除原 3 张联网、图像与 Office 工具详情截图，旧实测记录保留为历史资料。同步相邻导航、DSH-404 前置条件与 ROADMAP 前置列、DSH-401 图片输入交叉引用、README、ROADMAP、THIRD_PARTY_NOTICES、SOURCES、BLOCKERS（`IMG-009`）、公开证据索引、学习路线图、SEO 草稿与站点；当前项目为 30 篇、152 张章节图片文件（模块二 32 张）、15 个 `examples/`。
 - DSH-204 按用户指定运行模式页面重写：标题改为“运行模式：标准、聊天、PTC、极简与创造模式”，目录改为 `chapters/02-core/04-modes/`；正文覆盖模式与插件组合、五种运行模式（标准、聊天、PTC、极简、创造）、模式选择决策表、创造模式首次体验、提示词技巧、演示案例、固化为自定义预设与安全事项，并按维护者提供的最新界面截图将运行模式更新为 5 种（新增聊天模式）；引用来源页面 3 张图片与维护者提供的 2 张图片（五种运行模式概览图 `dsh-5-models.png` 与当前版本模式菜单截图），移除原 3 张 Subagent/Agent Teams 截图，移除较早四项菜单等 3 张未再引用的页面截图。同步相邻导航、DSH-403/DSH-505 前置条件、索引、站点、公开证据、第三方声明与学习路线图；当前项目为 30 篇、149 张章节图片文件、15 个 `examples/`。
 - DSH-203 按用户指定多模态页面重写：标题改为“多模态：视觉理解模型、图片输入与多模态 API”，目录改为 `chapters/02-core/03-multimodal/`；正文覆盖多模态概念、视觉模型选择、图片与 PPT 输入、多模态 API 的三种格式与三种图片传入方式、Files API、计费与限制，并按用户口径将最新模型更新为 DeepSeek-V4.1-Flash-1214（上一代实验模型 DeepSeek-V4-Flash-Vision-Exp 已下线）；引用来源页面 2 张技术图示（SVG 转 PNG）与 1 张维护者概览图 `dsh-multimodel.png`，移除原 4 张计划/Goal/待办截图与来源页面 2 张界面截图。同步相邻导航、DSH-402 前置条件、索引、站点、公开证据、第三方声明与学习路线图；当前项目为 30 篇、147 张章节图片文件、15 个 `examples/`。
 - DSH-401 补充 6 张维护者提供的 DSH Desktop 实操截图（图片理解、Agnes 出图、ego lite 安装与网页任务），补回正文已引用但未嵌入的 3 张隔离界面截图，统一为图 0–图 13 的图号与图注；同步正文验证结论、公开证据、第三方声明与索引。当前项目为 31 篇、150 张章节图片文件、15 个 `examples/`。
@@ -70,14 +71,14 @@
 ### Security
 
 - 首次发布清单不包含内部项目管理记录、本机配置、原始生成回执、API Key、Token、Cookie 或个人信息。DSH-104 当前包含 8 张用户指定资料页面图片与相应文字、表格，来源与再分发许可状态见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)（`IMG-003`）。
-- 本项目自行采集的截图中未配置账号或真实模型凭据；DSH-104 在 Step 11 使用明确非真实的占位值（当前正文已重写）；DSH-205 至 DSH-206 与 DSH-301 至 DSH-305、DSH-402 至 DSH-407、DSH-501 至 DSH-505、DSH-601 至 DSH-603 使用本机回环上的脚本化受控测试模型（无推理）。DSH-103 当前保留 6 张指定教程页面图片（图中可见演示账号名称、模型名称与界面内容，不含密钥），另有 5 张维护者提供的桌面版截图与能力概览图；交付截图中的侧栏、其他工作区名称与账户信息已裁去。DSH-201 当前版本改为插件主题，DSH-202 当前版本改为自动化任务主题，DSH-203 当前版本改为多模态主题，DSH-204 当前版本改为运行模式主题；四章正文与配图来自用户指定的第三方教程页面（DSH-203 另含 1 张维护者概览图，DSH-204 另含 2 张维护者图片（概览图与当前版本模式菜单截图）；图中含演示账号、演示路径、模型名称或工作区名，不含真实 API 密钥），本次未重新执行页面操作。来源与许可状态见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。启动 token 在公开记录中已脱敏。
+- 本项目自行采集的截图中未配置账号或真实模型凭据；DSH-104 在 Step 11 使用明确非真实的占位值（当前正文已重写）；DSH-301 至 DSH-305、DSH-402 至 DSH-407、DSH-501 至 DSH-505、DSH-601 至 DSH-603 使用本机回环上的脚本化受控测试模型（无推理）。DSH-103 当前保留 6 张指定教程页面图片（图中可见演示账号名称、模型名称与界面内容，不含密钥），另有 5 张维护者提供的桌面版截图与能力概览图；交付截图中的侧栏、其他工作区名称与账户信息已裁去。DSH-201 当前版本改为插件主题，DSH-202 当前版本改为自动化任务主题，DSH-203 当前版本改为多模态主题，DSH-204 当前版本改为运行模式主题，DSH-205 当前版本改为 Harness 工作原理主题；五章正文与配图来自用户指定的第三方教程页面（DSH-203 另含 1 张维护者概览图，DSH-204 另含 2 张维护者图片（概览图与当前版本模式菜单截图）；图中含演示账号、演示路径、模型名称或工作区名，不含真实 API 密钥），本次未重新执行页面操作。来源与许可状态见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。启动 token 在公开记录中已脱敏。
 - DSH-102 的两张真实界面截图在 token 换 cookie 后采集，公开启动记录中的 token 已替换为 `[REDACTED]`，未保留未脱敏日志。
-- DSH-205 至 DSH-206 以及 DSH-301 至 DSH-305、DSH-402 至 DSH-407、DSH-501 至 DSH-505、DSH-601 至 DSH-603 使用本机回环上的脚本化受控测试模型（无推理）、隔离目录与临时测试素材；未使用真实模型凭据。DSH-305 只做 CUA 只读能力查询，没有执行桌面输入；DSH-404 的 DOCX/XLSX 是本地生成的测试文档；DSH-603 的凭据扫描失败路径只使用合成字符串，没有放入真实密钥。DSH-205 的网页素材、图片和 DOCX 均为本地生成的测试文件，DSH-206 的测试提醒只存在于隔离存储并已删除；公开记录不包含采集脚本、原始请求日志或本机 profile。
+- DSH-301 至 DSH-305、DSH-402 至 DSH-407、DSH-501 至 DSH-505、DSH-601 至 DSH-603 使用本机回环上的脚本化受控测试模型（无推理）、隔离目录与临时测试素材；未使用真实模型凭据。DSH-305 只做 CUA 只读能力查询，没有执行桌面输入；DSH-404 的 DOCX/XLSX 是本地生成的测试文档；DSH-603 的凭据扫描失败路径只使用合成字符串，没有放入真实密钥。DSH-205 原版本的网页素材、图片和 DOCX 均为本地生成的测试文件，相关记录已保留为历史资料；DSH-206 的测试提醒只存在于隔离存储并已删除；公开记录不包含采集脚本、原始请求日志或本机 profile。
 
 ### Notes
 
 - 当前技术基线为 DSH `0.4.0-rc.1`，对应官方标签 `dsh-v0.4.0-rc.1` 与 commit `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`。
 - 六个模块共 30 篇均已通过独立质量验收并标为 READY；没有仅停留在规划的章节。
-- DSH-202 至 DSH-206 与新增 19 章的模型侧大多使用脚本化受控测试模型，验证的是 DSH 的界面、工具、沙箱、审批、协作、调度、持久化或渲染流程，不代表真实模型的能力或输出质量；DSH-201 当前版本来自用户指定插件页面，DSH-202 当前版本来自用户指定自动化任务页面，DSH-203 当前版本来自用户指定多模态页面，DSH-204 当前版本来自用户指定运行模式页面，四章均未重新执行对应验收流程；DSH-203 的模型口径按用户要求更新为 DeepSeek-V4.1-Flash-1214；DSH-204 按维护者提供的最新界面截图将运行模式更新为 5 种。各章只做了自己声明的部分验证，具体边界见正文与公开证据。
+- DSH-202 至 DSH-206 与新增 19 章的模型侧大多使用脚本化受控测试模型，验证的是 DSH 的界面、工具、沙箱、审批、协作、调度、持久化或渲染流程，不代表真实模型的能力或输出质量；DSH-201 当前版本来自用户指定插件页面，DSH-202 当前版本来自用户指定自动化任务页面，DSH-203 当前版本来自用户指定多模态页面，DSH-204 当前版本来自用户指定运行模式页面，DSH-205 当前版本来自用户指定 dshbook 第 14 章，五章均未重新执行对应验收流程；DSH-203 的模型口径按用户要求更新为 DeepSeek-V4.1-Flash-1214；DSH-204 按维护者提供的最新界面截图将运行模式更新为 5 种。各章只做了自己声明的部分验证，具体边界见正文与公开证据。
 - DSH-407 实际安装 PyPI `deepseek-harness-sdk 0.3.0rc2` 与 runtime `0.3.0rc2`，请求协议、会话格式和权限证据均按该版本的实测记录，与 `0.4.0-rc.1` 文档基线的差异在章内单独说明，未把 0.4.0-rc.1 的描述当作已在该 SDK 上验证。
 - 本项目采用 MIT License，版权持有人为 `java2coffee`；详见 [README.md](README.md#开源许可证)。第三方内容说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

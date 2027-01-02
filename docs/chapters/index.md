@@ -22,7 +22,7 @@ description: "DeepSeek Harness 101 的六个模块、30 篇教程目录。"
 - [DSH-202 · 自动化任务：创建提醒、管理规则与核对投递](02-core/02-automation-tasks/)
 - [DSH-203 · 多模态：视觉理解模型、图片输入与多模态 API](02-core/03-multimodal/)
 - [DSH-204 · 运行模式：标准、聊天、PTC、极简与创造模式](02-core/04-modes/)
-- [DSH-205 · 联网、视觉与 Office：网页检索、图像输入和文档处理](02-core/05-web-image-office/)
+- [DSH-205 · Harness 的工作原理：Agent Loop、会话、工具调用与上下文管理](02-core/05-harness-working-principles/)
 
 ## 模块三：DSH 扩展与定制
 

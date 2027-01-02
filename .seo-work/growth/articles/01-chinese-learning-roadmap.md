@@ -22,7 +22,7 @@ DeepSeek Harness 101 只讨论 DSH 本身：入口、功能、扩展方式、项
 | 模块 | 篇数 | 学习目标 | 入口 |
 | --- | ---: | --- | --- |
 | 模块一：DSH 快速入门 | 5 | 运行 Web UI、配置模型、完成桌面版实战任务、使用 Python SDK | [DSH-101](https://java2coffee.github.io/deepseek-harness-101/chapters/01-quick-start/01-what-is-dsh/) |
-| 模块二：DSH 核心功能 | 5 | 插件查找与安装、自动化任务、计划/Goal、Subagent/Agent Teams、网页/图像/Office | [DSH-201](https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/01-plugins-and-verification/) |
+| 模块二：DSH 核心功能 | 5 | 插件查找与安装、自动化任务、多模态、运行模式、Harness 工作原理 | [DSH-201](https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/01-plugins-and-verification/) |
 | 模块三：DSH 扩展与定制 | 5 | Profile/Bundle/插件、工具插件开发、Skills/预设、MCP、自动电脑操作 | [DSH-301](https://java2coffee.github.io/deepseek-harness-101/chapters/03-extension/01-profiles-and-plugin-management/) |
 | 模块四：DSH 项目实战 | 7 | 个人工作台、缺陷修复、团队重构、Office 周报、定时巡检、可安装插件包、Python SDK 流水线 | [DSH-401](https://java2coffee.github.io/deepseek-harness-101/chapters/04-projects/01-personal-workbench/) |
 | 模块五：技术架构与源码分析 | 5 | Cordis 插件树、Agent Loop、工具流水线、会话日志、多智能体运行时 | [DSH-501](https://java2coffee.github.io/deepseek-harness-101/chapters/05-architecture/01-cordis-profile-bundle/) |
@@ -45,14 +45,15 @@ DeepSeek Harness 101 只讨论 DSH 本身：入口、功能、扩展方式、项
 
 ### 2. 再掌握核心工作方式
 
-模块二围绕 DSH 的日常协作能力展开：插件查找与安装、自动化任务、多模态、运行模式、联网与 Office。学完这部分，至少应该能解释：
+模块二围绕 DSH 的日常协作能力与运行机制展开：插件查找与安装、自动化任务、多模态、运行模式、Harness 工作原理。学完这部分，至少应该能解释：
 
 - 插件如何查找、安装、开发与验证；
 - 自动化任务如何按规则创建、查看、修改和删除，以及投递记录与模型执行结果的区别；
 - 多模态模型如何接收图片，以及三种 API 格式和三种图片传入方式的区别；
-- 标准、聊天、PTC、极简与创造五种运行模式的用途，以及创造模式如何定制插件和预设。
+- 标准、聊天、PTC、极简与创造五种运行模式的用途，以及创造模式如何定制插件和预设；
+- Agent Loop、turn/step、会话日志、工具调用流水线与上下文压缩如何共同推进一次任务。
 
-对应章节：[DSH-201](https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/01-plugins-and-verification/) 至 [DSH-205](https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/05-web-image-office/)。
+对应章节：[DSH-201](https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/01-plugins-and-verification/) 至 [DSH-205](https://java2coffee.github.io/deepseek-harness-101/chapters/02-core/05-harness-working-principles/)。
 
 ### 3. 然后学习扩展与项目交付
 

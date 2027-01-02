@@ -151,4 +151,4 @@ Profile 和 Bundle 的元数据都放在 `package.json` 的 `dsh` 字段，但�
 
 ## 章节导航
 
-[← 上一篇](../../02-core/05-web-image-office/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../02-first-plugin-and-tool/README.md)
+[← 上一篇](../../02-core/05-harness-working-principles/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../02-first-plugin-and-tool/README.md)

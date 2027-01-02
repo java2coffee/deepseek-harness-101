@@ -67,7 +67,7 @@ XLSX 渲染结果显示 `Fonts not installed and substituted: Calibri`。示例�
 
 ### 前置条件
 
-- 已完成 `DSH-205` 与 `DSH-402`，知道如何加载技能、查看工具结果与生成真实证据。
+- 已完成 `DSH-402`，知道如何查看工具结果与生成真实证据；Office 技能会在本章首次加载。
 - DSH 环境挂载了 `office` 技能、Office 套件与文档工具；用 Python 重新生成示例时，需要 `python-docx` 与 `openpyxl`。
 - 使用隔离工作区，避免把教学周报写进真实项目目录。
 

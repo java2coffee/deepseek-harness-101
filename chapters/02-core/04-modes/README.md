@@ -277,4 +277,4 @@ npx @deepseek-ai/dsh web
 
 ## 章节导航
 
-[← 上一篇](../03-multimodal/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../05-web-image-office/README.md)
+[← 上一篇](../03-multimodal/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../05-harness-working-principles/README.md)

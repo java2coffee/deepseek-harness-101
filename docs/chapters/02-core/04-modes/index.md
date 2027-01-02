@@ -283,4 +283,4 @@ npx @deepseek-ai/dsh web
 
 ## 章节导航
 
-[← 上一篇](../03-multimodal/) ｜ [返回目录](../../../) ｜ [下一篇 →](../05-web-image-office/)
+[← 上一篇](../03-multimodal/) ｜ [返回目录](../../../) ｜ [下一篇 →](../05-harness-working-principles/)

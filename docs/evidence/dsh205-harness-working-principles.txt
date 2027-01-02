@@ -1,0 +1,39 @@
+DSH-205 Harness 的工作原理：资料来源与配图核对记录
+整理日期：2027-01-02
+来源页面：https://dshbook.penguin.ooo/chapter14/
+页面标题：第14章 Harness 的工作原理 - 从零开始玩转 DeepSeek Harness
+访问结果：HTTP 200，内容长度 52,250 字节；last-modified 为 Mon, 23 Nov 2026 07:22:46 GMT，etag 为 "6b03e9c6-cc1a"
+来源仓库：https://github.com/Prism-Shadow/dsh-book （页面标注的章节源码为 book/chapter14.md）
+版权与许可：版权归原作者或权利人所有；GitHub API 查询仓库 license 字段为 null，仓库根目录未提供 LICENSE 文件，未确认允许在本项目 MIT 许可下再分发这些图片与正文
+
+范围与验证状态
+- 当前 DSH-205 正文与配图参考用户明确指定的上述来源页面；正文按教程结构重写，并按“从聊天助手到 Harness→消息与会话→工具调用与结果返回→上下文管理→操作步骤→技术原理→技术图表→FAQ→小结”重新组织，未逐段复制页面。
+- 当前正文引用来源页面全部 5 张图示：Agent Loop、会话日志与 surface、工具调用流水线、一次模型请求上下文、历史摘要压缩。原图均为 SVG，使用 rsvg-convert 2.59.2 以 `rsvg-convert -z 2` 转为 2 倍尺寸 PNG，未改写图中文字、颜色、节点或结构。
+- 本次只做页面内容整理、图片下载、SVG 转 PNG、尺寸与 SHA-256 核对、文档与站点同步；没有在本机重新执行 turn/step 计数、callId 对齐、Workspace Write/Read Only 对照或 `/compact` 验证，也没有使用真实模型凭据。
+- 来源页面以 DeepSeek-V4-Flash 与 DeepSeek-V4-Pro 作为上下文窗口示例（1,000,000 token），并给出当前版本的 spill、裁剪、摘要默认值；正文保留这些资料数值，同时注明具体模型与窗口以读者当前配置和官方说明为准，与 DSH-203 的 DeepSeek-V4.1-Flash-1214 口径不冲突。
+- 当前章节 `images/` 共 6 个图片文件，正文均引用且无未引用图片；其中图 0 `dsh-harness-mechanism.png` 由维护者于 2027-01-02 提供（1672×941 PNG，3,278,540 字节，SHA-256 0ed2b8b12c4e0f3f7c34eb01fbe28364a8459ba9a4729467924aa82152fca24b），不是从来源页面下载，不属于 IMG-009；图 1 至图 5 为来源页面 5 张 SVG 转换所得。
+- 原 3 张联网、图像与 Office 实测截图已从当前树移除，原公开证据 `docs/evidence/dsh205-web-image-office.txt` 保留为历史记录。
+- 来源页面图片（图 1 至图 5）与相应改写正文的再分发许可未确认，登记为 IMG-009；维护者提供的图 0 不属于该门禁。本章为文章级 READY，不表示文中验证步骤已由本项目独立复测。
+
+当前图片映射与文件核对
+维护者提供的概览图
+- chapters/02-core/05-harness-working-principles/images/dsh-harness-mechanism.png → 图 0｜1672×941｜3,278,540 字节｜SHA-256 0ed2b8b12c4e0f3f7c34eb01fbe28364a8459ba9a4729467924aa82152fca24b（原 PNG，未改写；不是从来源页面下载，不属于 IMG-009）
+
+来源页面图片
+原图 URL → 本地文件名｜正文图号｜尺寸｜字节数｜SHA-256（原 SVG SHA-256；PNG 为由原 SVG 转换所得）
+- https://dshbook.penguin.ooo/assets/chapter14/14-1-01-agent-loop.svg → 01-agent-loop.png｜图 1｜3200×1000｜129,183｜ba316b4c2dbe8e9557f5bd88c607898b17b431336b6290fe18784ff8e112d456（原 SVG：3,366 字节，SHA-256 e205ed821624cc3e27d9d63a4bafacde2174806aceb30b7faf326a2549d55513；`rsvg-convert -z 2`）
+- https://dshbook.penguin.ooo/assets/chapter14/14-2-01-session-surface.svg → 02-session-surface.png｜图 2｜3200×1400｜186,380｜e3e8b0463ea8cb29888daa4589da2a66c36cf1de04fa791e258ee84607d09ccd（原 SVG：4,195 字节，SHA-256 2e50320c87d344e275d9e7317f24794cf4428e402d5d45690220bac453b09a84；`rsvg-convert -z 2`）
+- https://dshbook.penguin.ooo/assets/chapter14/14-3-01-tool-call-pipeline.svg → 03-tool-call-pipeline.png｜图 3｜3200×1280｜209,701｜40884978f9ceacdd53ca6b12d74ec5ded9d1fed139c09bb3fad9d46f15a47750（原 SVG：4,719 字节，SHA-256 852de8c57e0cbeef4f5eb0b805461f7bfdd0c9616e7134d52cfa80fbc435e63c；`rsvg-convert -z 2`）
+- https://dshbook.penguin.ooo/assets/chapter14/14-4-01-request-context.svg → 04-request-context.png｜图 4｜3040×1360｜172,278｜d34531aa3e94a1404d448629826bc732f7c4c98b1913870ba882397478e0bd65（原 SVG：3,086 字节，SHA-256 fdc53da8d15f1d072305996abe041d4d49d080cb5ae470612e3e94dc18f82b4f；`rsvg-convert -z 2`）
+- https://dshbook.penguin.ooo/assets/chapter14/14-4-02-history-compaction.svg → 05-history-compaction.png｜图 5｜3200×1300｜159,064｜5bbebd0daf1b72ec0b0c4c65f449177c8ae24ff9a795a5eadd65de4c0720735d（原 SVG：4,462 字节，SHA-256 4f65b2b126a6a2748ae70563a8812ba0d993800ba9891a2eca812258aa363006；`rsvg-convert -z 2`）
+
+正文对应关系
+- 图 0：DSH-205 Harness 工作原理概览；正文“核心内容”开头与“技术图表”引用。
+- 图 1：模型与工具在 Agent Loop 中循环交接；正文“从聊天助手到 Harness”与“技术图表”引用。
+- 图 2：DSH 从会话日志投影 surface 再构造下一次模型请求；正文“消息与会话”与“技术图表”引用。
+- 图 3：DSH 处理一次工具调用的完整路径；正文“工具调用与结果返回”与“技术图表”引用。
+- 图 4：一次模型请求中的主要上下文；正文“一次请求包含什么”与“技术图表”引用。
+- 图 5：用摘要替代较早历史并保留近期原文；正文“上下文过长时的处理”与“技术图表”引用。
+
+历史记录
+- docs/evidence/dsh205-web-image-office.txt 是 DSH-205 原“联网、视觉与 Office：网页检索、图像输入和文档处理”版本的隔离实测记录；当前正文已改为 Harness 工作原理主题，原 3 张工具详情截图已从当前树移除。该历史记录不再作为当前正文的验证依据。

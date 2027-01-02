@@ -67,9 +67,9 @@
       },
       {
         "id": "DSH-205",
-        "short": "联网、视觉与 Office",
-        "title": "联网、视觉与 Office：网页检索、图像输入和文档处理",
-        "url": "/chapters/02-core/05-web-image-office/"
+        "short": "Harness 的工作原理",
+        "title": "Harness 的工作原理：Agent Loop、会话、工具调用与上下文管理",
+        "url": "/chapters/02-core/05-harness-working-principles/"
       }
     ]
   },
