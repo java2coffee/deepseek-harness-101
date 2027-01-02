@@ -1,12 +1,12 @@
 ---
 layout: page
 title: "完整章节目录"
-description: "DeepSeek Harness 101 的六个模块、31 篇教程目录。"
+description: "DeepSeek Harness 101 的六个模块、30 篇教程目录。"
 ---
 
 # 完整章节目录
 
-本教程共六个模块、31 篇文章。章节正文与图片来自项目的 `chapters/` 目录。
+本教程共六个模块、30 篇文章。章节正文与图片来自项目的 `chapters/` 目录。
 
 ## 模块一：DSH 快速入门
 
@@ -23,7 +23,6 @@ description: "DeepSeek Harness 101 的六个模块、31 篇教程目录。"
 - [DSH-203 · 长任务管理：计划模式、Goal 与待办清单](02-core/03-plan-goal-todo/)
 - [DSH-204 · 委派与协作：Subagent、Agent Teams 与共享任务板](02-core/04-subagents-and-agent-teams/)
 - [DSH-205 · 联网、视觉与 Office：网页检索、图像输入和文档处理](02-core/05-web-image-office/)
-- [DSH-206 · Schedule 自动化：把提醒和重复任务交给 DSH](02-core/06-schedule-automation/)
 
 ## 模块三：DSH 扩展与定制
 

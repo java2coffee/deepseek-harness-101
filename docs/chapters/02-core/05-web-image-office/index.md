@@ -184,4 +184,4 @@ Office 技能只注册说明与目录摘要，不注册工具；`tool-document` 
 
 ## 章节导航
 
-[← 上一篇](../04-subagents-and-agent-teams/) ｜ [返回目录](../../../) ｜ [下一篇 →](../06-schedule-automation/)
+[← 上一篇](../04-subagents-and-agent-teams/) ｜ [返回目录](../../../) ｜ [下一篇 →](../../03-extension/01-profiles-and-plugin-management/)

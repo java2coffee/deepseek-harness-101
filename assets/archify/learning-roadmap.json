@@ -63,7 +63,7 @@
       "id": "m2",
       "label": "模块二：DSH 核心功能",
       "parent": "root",
-      "sublabel": "6 篇 · 主线"
+      "sublabel": "5 篇 · 主线"
     },
     {
       "id": "m2_0",
@@ -94,12 +94,6 @@
       "label": "联网、视觉与 Office",
       "parent": "m2",
       "sublabel": "DSH-205"
-    },
-    {
-      "id": "m2_5",
-      "label": "Schedule 自动化",
-      "parent": "m2",
-      "sublabel": "DSH-206"
     },
     {
       "id": "m3",

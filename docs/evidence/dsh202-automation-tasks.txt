@@ -10,7 +10,6 @@ DSH-202 自动化任务：当前版本资料集成记录
 - 本次只做页面内容整理、图片下载与整合，并按本机安装版 @deepseek-ai/dsh 0.4.0-rc.2 的随包文档核对工具名与界面行为；没有在隔离 DSH 环境重新执行创建提醒、任务页修改、暂停、删除或投递验证。
 - 来源页面为带“预览版”标记的中文界面（图 5 可见），未标注 DSH 版本；其正文使用的 schedule_update、schedule_delete 与当前安装版 0.4.0-rc.2 的 schedule_view、schedule_edit 不同；截图的筛选为“全部 / 已开启 / 已结束”，未展示暂停。
 - 本机 0.4.0-rc.2 随包 docs/user/guide/schedule.zh.md 与 @deepseek-ai/dsh-tool-schedule、@deepseek-ai/dsh-schedule 的 README.zh.md 核对结果：标准 / Cordis / PTC 声明 schedule_create、schedule_list、schedule_view、schedule_edit 与时钟上下文；极简与聊天不声明；子代理能看到工具但调用被拒绝；schedule_edit 以 update/delete 完成修改、暂停、恢复与删除；自动化任务页支持手动创建、暂停/恢复、立即执行、每次新建会话，并列出“已暂停”筛选。当前指南还包含 RRULE 与“每月”等选项。
-- 项目既有 DSH-206 记录的是 0.4.0-rc.1 的英文界面实测，工具同为 schedule_view/schedule_edit，并记录了暂停/恢复入口、Run now 与 new_once。两章分别以 0.4.0-rc.1 实测和 0.4.0-rc.2 文档为边界；DSH-202 的截图来自未标版本的预览界面，不能当作任一版本的完整界面证明。
 - 本章为文章级 READY，不表示上述自动化任务流程已由本项目独立复测；图片与相应文字的再分发许可未确认，登记为 IMG-006。
 
 图片映射与文件核对

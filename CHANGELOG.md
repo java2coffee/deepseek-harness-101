@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Removed
+
+- 删除 DSH-206（Schedule 自动化：把提醒和重复任务交给 DSH）章节及其 3 张配图、公开证据与站点页面，移除相关章节导航、前置条件、学习路线、索引、检查器与学习路线图中的引用。当前项目为六个模块 30 篇，实际章节配图 147 张（模块二 27 张），`examples/` 目录 15 个，配图下限计划 61 项。
+
 ### Added
 
 - 新增 [DSH-401 · 项目一：打造你的专属 DeepSeek Harness 工作台](chapters/04-projects/01-personal-workbench/README.md)：正文覆盖 dshmarket 插件市场、Better Sidebar 文件/Git 面板、DSH Context 上下文与用量观察，以及图片理解、Agnes、ego lite 与本地应用自动化的验证边界；交付 1 张维护者提供的概览图、1 张 Archify 架构图与 5 张真实界面截图。原 DSH-401 至 DSH-406 顺延为 DSH-402 至 DSH-407；当前项目为六个模块 31 篇、132 张章节图片文件，学习路线图与站点已重建。
@@ -18,7 +22,7 @@
 - 完成 [DSH-203 · 长任务管理](chapters/02-core/03-plan-goal-todo/README.md)：正文与 4 张真实计划评审、计划全文、Goal 条带和待办清单截图；通过独立质量验收，状态为 READY。
 - 完成 [DSH-204 · 委派与协作](chapters/02-core/04-subagents-and-agent-teams/README.md)：正文与 3 张真实子代理、Team 开关和共享任务板截图；通过独立质量验收，状态为 READY。
 - 完成 [DSH-205 · 联网、视觉与 Office](chapters/02-core/05-web-image-office/README.md)：正文与 3 张真实网页抓取、图像读取和 Office 渲染工具详情截图；通过独立质量验收，状态为 READY。
-- 完成 [DSH-206 · Schedule 自动化](chapters/02-core/06-schedule-automation/README.md)：正文与 3 张真实自动化任务、规则操作和投递记录截图；通过独立质量验收，状态为 READY。
+- 完成 DSH-206 · Schedule 自动化（历史版本，已于 2027-01-02 按用户要求删除）：正文与 3 张真实自动化任务、规则操作和投递记录截图；通过独立质量验收，状态为 READY。
 - 完成模块三 [DSH-301 · Profile、Bundle 与插件管理](chapters/03-extension/01-profiles-and-plugin-management/README.md)、[DSH-302 · 插件开发入门](chapters/03-extension/02-first-plugin-and-tool/README.md)、[DSH-303 · Skills 与 Agent 预设](chapters/03-extension/03-skills-and-agent-presets/README.md)、[DSH-304 · MCP 扩展](chapters/03-extension/04-mcp-integration/README.md) 与 [DSH-305 · 自动电脑操作](chapters/03-extension/05-computer-use/README.md)：正文与 13 张真实界面/工具详情截图，交付本地 Bundle、greet 插件、项目 Skill/预设、最小 stdio MCP 服务器与只读 CUA 能力查询 5 个示例；通过独立质量验收，状态为 READY。
 - 完成模块四 [DSH-402 · 可复现缺陷修复](chapters/04-projects/02-bugfix-and-regression/README.md)、[DSH-403 · Agent Teams 跨模块重构](chapters/04-projects/03-team-refactor/README.md)、[DSH-404 · Office 项目周报](chapters/04-projects/04-office-weekly-report/README.md)、[DSH-405 · Schedule 项目巡检](chapters/04-projects/05-scheduled-project-audit/README.md)、[DSH-406 · 可安装插件包](chapters/04-projects/06-plugin-package/README.md) 与 [DSH-407 · Python SDK 流水线](chapters/04-projects/07-python-sdk-pipeline/README.md)：正文与 25 张真实界面/工具详情截图，交付 ledger-demo、ledger-refactor-demo、周报生成、项目巡检、dsh-greeting-bundle 与 Python 流水线 6 个示例；通过独立质量验收，状态为 READY。
 - 完成模块五 [DSH-501 · 整体架构](chapters/05-architecture/01-cordis-profile-bundle/README.md)、[DSH-502 · Agent Loop](chapters/05-architecture/02-agent-loop-turn/README.md)、[DSH-503 · 工具系统](chapters/05-architecture/03-tool-pipeline/README.md)、[DSH-504 · 会话日志与持久化](chapters/05-architecture/04-session-persistence/README.md) 与 [DSH-505 · 多智能体运行时](chapters/05-architecture/05-multi-agent-runtime/README.md)：正文与 19 张真实配置、轨迹、请求、任务板截图，以固定 commit 官方资料与局部实测解释架构；通过独立质量验收，状态为 READY。
@@ -71,7 +75,7 @@
 ### Notes
 
 - 当前技术基线为 DSH `0.4.0-rc.1`，对应官方标签 `dsh-v0.4.0-rc.1` 与 commit `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`。
-- 六个模块共 31 篇均已通过独立质量验收并标为 READY；没有仅停留在规划的章节。
+- 六个模块共 30 篇均已通过独立质量验收并标为 READY；没有仅停留在规划的章节。
 - DSH-202 至 DSH-206 与新增 19 章的模型侧大多使用脚本化受控测试模型，验证的是 DSH 的界面、工具、沙箱、审批、协作、调度、持久化或渲染流程，不代表真实模型的能力或输出质量；DSH-201 当前版本来自用户指定插件页面，DSH-202 当前版本来自用户指定自动化任务页面，两章均未重新执行对应验收流程。各章只做了自己声明的部分验证，具体边界见正文与公开证据。
 - DSH-407 实际安装 PyPI `deepseek-harness-sdk 0.3.0rc2` 与 runtime `0.3.0rc2`，请求协议、会话格式和权限证据均按该版本的实测记录，与 `0.4.0-rc.1` 文档基线的差异在章内单独说明，未把 0.4.0-rc.1 的描述当作已在该 SDK 上验证。
 - 本项目采用 MIT License，版权持有人为 `java2coffee`；详见 [README.md](README.md#开源许可证)。第三方内容说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
