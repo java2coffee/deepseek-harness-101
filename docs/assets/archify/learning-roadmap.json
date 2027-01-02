@@ -85,7 +85,7 @@
     },
     {
       "id": "m2_3",
-      "label": "Subagent 与 Teams",
+      "label": "运行模式与定制",
       "parent": "m2",
       "sublabel": "DSH-204"
     },

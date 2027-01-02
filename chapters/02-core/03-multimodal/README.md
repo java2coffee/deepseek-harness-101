@@ -280,4 +280,4 @@ DSH 把图片送入模型前会经过两层检查：会话或工具通道先完�
 
 ## 章节导航
 
-[← 上一篇](../02-automation-tasks/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../04-subagents-and-agent-teams/README.md)
+[← 上一篇](../02-automation-tasks/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../04-modes/README.md)

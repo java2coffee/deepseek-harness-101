@@ -178,4 +178,4 @@ Office 技能只注册说明与目录摘要，不注册工具；`tool-document` 
 
 ## 章节导航
 
-[← 上一篇](../04-subagents-and-agent-teams/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../../03-extension/01-profiles-and-plugin-management/README.md)
+[← 上一篇](../04-modes/README.md) ｜ [返回目录](../../../README.md) ｜ [下一篇 →](../../03-extension/01-profiles-and-plugin-management/README.md)

@@ -148,6 +148,19 @@ SOFTWARE.
 - 图片画面与版本差异：两张图保留原图模型名示例（包含旧模型名称 DeepSeek-V4-Flash-Vision-Exp，画面可见 RUNOOB.COM 字样），不含真实 API 密钥。正文与图注已说明旧模型已下线，当前应使用 DeepSeek-V4.1-Flash-1214；图示未重绘。维护者概览图中的模型名称为 DeepSeek-V4.1-Flash-1214。
 - 当前树：DSH-203 包含上述 2 张来源页面图示与 1 张维护者概览图；若后续确认授权、替换或移除，应同步章节、站点、证据与本节声明。
 
+## 菜鸟教程运行模式页面图片
+
+- 来源页面：[菜鸟教程《DeepSeek Harness 运行模式》](https://www.runoob.com/deepseek-harness/deepseek-harness-modes.html)，版权归原作者或权利人所有；使用条款见[菜鸟教程免责声明](https://www.runoob.com/disclaimer)。
+- 引用方式：DSH-204 当前保留并引用该页面的 3 张界面截图，按原图下载并重命名保存于 `chapters/02-core/04-modes/images/`。正文不单列来源，出处、图片映射与许可信息统一记录于本声明。原图与本地文件名对应如下：
+  - <https://www.runoob.com/wp-content/uploads/2026/08/runoob4_1793753970271.png> → `04-standard-mode-read.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/11/runooob_1793757263074.png> → `06-creator-prompt.png`
+  - <https://www.runoob.com/wp-content/uploads/2026/11/runoob_1793757559193.png> → `07-pomodoro-result.png`
+- 维护者提供的图片：DSH-204 另引用 `chapters/02-core/04-modes/images/01-five-modes.png`（2068×1161，256,639 字节，SHA-256 `c3da36325fa8c7698e3b54297ec71a7624acc2b76585d5b673b9587e7f3158fb`）作为图 1，以及 `chapters/02-core/04-modes/images/dsh-5-models.png`（1672×941，3,563,908 字节，SHA-256 `dbca87b26633e2166324f54676e8496c52f305a42787d4a98b5d41d0afa716dd`）作为图 0，均由维护者于 2027-01-02 提供。两张图不是从上述来源页面下载，不属于该页面的 3 张图片或 `IMG-008`；图 0 是五种运行模式概览图，不是本项目用 Archify 生成的图表。
+- 文字、表格与示例引用：DSH-204 当前正文围绕模式与插件组合、五种运行模式、模式选择决策表、创造模式首次体验、提示词技巧、演示案例、固化为自定义预设与安全事项展开，内容来自该页面并按教程结构重写；用户明确将最新版本运行模式更新为 5 种（新增聊天模式），并参考维护者截图；正文同时说明来源页面较早截图仅为四项，以及极简模式在来源页面与最新版界面中的描述差异。正文不单列来源。原委派与协作章节、3 张 Subagent/Agent Teams 截图已从当前树移除，旧证据保留为历史资料。
+- 许可状态：该页免责声明只说明内容用于个人学习、研究或欣赏及其他非商业性、非盈利性用途，未确认允许本项目在 MIT 许可下再分发这些图片与正文；已在项目内部发布阻塞记录中登记 `IMG-008`。相关图片与文字不在本项目 MIT 许可范围内。
+- 图片画面与版本差异：来源页面 3 张图保留演示工作区名、演示模型名与红框标注（部分画面可见 RUNOOB.COM 字样），“预览版”标记可见，不含真实 API 密钥；较早四项模式菜单、工作区与模型选择、旧创造模式菜单 3 张页面截图已从当前树移除。维护者截图展示最新五项模式菜单，概览图概括五种模式分工。正文与图注已说明版本差异。
+- 当前树：DSH-204 包含上述 3 张来源页面截图与 2 张维护者图片；若后续确认授权、替换或移除，应同步章节、站点、证据与本节声明。
+
 ## 菜鸟教程 Python SDK 页面图片
 
 - 来源页面：[菜鸟教程《DeepSeek Harness Python SDK 调用》](https://www.runoob.com/deepseek-harness/deepseek-harness-python-sdk.html)，版权归原作者或权利人所有；使用条款见[菜鸟教程免责声明](https://www.runoob.com/disclaimer)。
